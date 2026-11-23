@@ -62,3 +62,23 @@ test.describe("theme stability", () => {
     await expectStoredThemeToStayStable(page, "light")
   })
 })
+
+test("landing surfaces follow the system until a visitor picks a theme", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" })
+  await page.goto("/")
+  const nav = page.locator(".mk-nav")
+  const navFill = () => nav.evaluate(el => getComputedStyle(el).backgroundColor)
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark")
+  const systemDarkFill = await navFill()
+  expect(await page.evaluate(() => localStorage.getItem("phx:theme"))).toBeNull()
+
+  await page.emulateMedia({ colorScheme: "light" })
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light")
+  await expect.poll(navFill).not.toBe(systemDarkFill)
+
+  await page.locator(".mk-theme-toggle").click()
+  await expect.poll(navFill).toBe(systemDarkFill)
+  await page.emulateMedia({ colorScheme: "dark" })
+  await page.emulateMedia({ colorScheme: "light" })
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark")
+})

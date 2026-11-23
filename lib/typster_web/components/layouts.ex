@@ -78,8 +78,8 @@ defmodule TypsterWeb.Layouts do
   def mk_nav(assigns) do
     ~H"""
     <header class="mk-nav">
-      <a href={~p"/"} class="mk-brand">
-        <div class="mk-brand-mark">T</div>
+      <a href={~p"/"} class="mk-brand" aria-label="Typster">
+        <div class="mk-brand-mark" aria-hidden="true">T</div>
         <span>Typster</span>
       </a>
       <nav :if={@nav_links != []} class="mk-nav-links">

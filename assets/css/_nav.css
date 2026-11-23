@@ -114,6 +114,7 @@
 .mk-btn-lg { height: 48px; padding: 0 24px; font-size: 14px; font-weight: 600; border-radius: var(--mk-r); }
 .mk-btn-sm { height: 34px; padding: 0 14px; font-size: 12.5px; }
 .mk-btn-primary { background: var(--mk-pri); color: #fff; }
+[data-theme="dark"] .mk-body .mk-btn-primary { color: var(--mk-bg); }
 .mk-btn-light { background: #fff; color: #09090b; }
 .mk-btn-outline { border-color: var(--mk-bd); color: var(--mk-fg2); background: var(--mk-bg); }
 .mk-btn-ghost { color: var(--mk-fg2); }
@@ -166,5 +167,9 @@
 }
 @media (max-width: 480px) {
   .mk-nav { top: 8px; width: calc(100% - 16px); height: 52px; padding: 0 10px 0 14px; border-radius: 14px; }
-  .mk-brand span { display: none; }
+  .mk-nav .mk-brand span { display: none; }
+}
+@media (max-width: 360px) {
+  .mk-nav-cta { gap: var(--mk-sp-1); }
+  .mk-nav-cta .mk-btn:not(.mk-theme-toggle) { padding-inline: var(--mk-sp-2); }
 }

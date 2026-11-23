@@ -14,6 +14,7 @@
       (() => {
         const key = "phx:theme";
         const root = document.documentElement;
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
         const getStoredTheme = () => {
           try {
@@ -36,17 +37,16 @@
         const setTheme = (theme) => {
           const next = theme === "light" || theme === "dark" ? theme : "system";
 
-          if (next === "system") {
-            root.removeAttribute("data-theme");
-          } else {
-            root.setAttribute("data-theme", next);
-          }
+          root.dataset.theme = next === "system" ? (systemDark.matches ? "dark" : "light") : next;
 
           storeTheme(next);
         };
 
         setTheme(getStoredTheme());
-        window.addEventListener("storage", (e) => e.key === key && setTheme(e.newValue));
+        systemDark.addEventListener("change", () => setTheme(getStoredTheme()));
+        window.addEventListener("storage", (e) => {
+          if (e.key === key || e.key === null) setTheme(getStoredTheme());
+        });
         window.addEventListener("phx:set-theme", (e) => {
           const source = e.target instanceof Element ? e.target.closest("[data-phx-theme]") : null;
           setTheme(source && source.dataset.phxTheme);
