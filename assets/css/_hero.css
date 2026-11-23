@@ -47,7 +47,7 @@
   display: flex;
   gap: 10px;
   justify-content: center;
-  margin-bottom: 60px;
+  margin-bottom: var(--mk-sp-3);
   flex-wrap: wrap;
 }
 
@@ -64,7 +64,8 @@
 }
 .mk-mock {
   display: grid;
-  grid-template-columns: 200px 1fr 1fr;
+  grid-template-columns: 200px repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto minmax(0, 1fr);
   height: 500px;
   font: 12.5px/20px 'JetBrains Mono', monospace;
   background: var(--mk-bg);
@@ -82,7 +83,14 @@
   font: 12px 'Inter', sans-serif;
   color: var(--mk-fg3);
 }
-.mk-mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+.mk-mock-filename {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mk-mock-status { display: flex; gap: var(--mk-sp-1); margin-inline-start: auto; }
+.mk-mock-dot { flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; }
 .mk-mock-side {
   border-right: 1px solid var(--mk-bd);
   background: var(--mk-bg2);
@@ -117,13 +125,13 @@
   border-right: 1px solid var(--mk-bd);
   background: var(--mk-bg);
 }
-.mk-mock-ln { display: flex; gap: 14px; line-height: 22px; }
-.mk-mock-gn { color: var(--mk-fg4); width: 22px; text-align: right; flex-shrink: 0; font-size: 11.5px; }
-.mk-tok-comment { color: #71717a; font-style: italic; }
+.mk-mock-ln { display: flex; white-space: pre; line-height: 22px; }
+.mk-mock-gn { color: var(--mk-fg3); width: 22px; margin-inline-end: var(--mk-sp-3); text-align: right; flex-shrink: 0; font-size: 11.5px; }
+.mk-tok-comment { color: var(--mk-fg3); font-style: italic; }
 .mk-tok-keyword { color: var(--mk-pri); }
-.mk-tok-heading { color: #dc2626; font-weight: 600; }
-.mk-tok-string { color: #16a34a; }
-.mk-tok-em { color: #7c3aed; }
+.mk-tok-heading { color: var(--mk-error-h); font-weight: 600; }
+.mk-tok-string { color: var(--mk-success-h); }
+.mk-tok-em { color: var(--mk-info-h); }
 .mk-mock-pdf { background: #f4f4f5; padding: 20px; overflow: hidden; }
 .mk-mock-pdf-page {
   background: #fff;

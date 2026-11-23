@@ -166,6 +166,17 @@ window.toggleMkTheme = (btn) => {
   update();
 })();
 
+document.querySelector(".mk-demo-tabs")?.addEventListener("click", (event) => {
+  const selected = event.target.closest(".mk-demo-tab")
+  if (!selected) return
+
+  for (const button of event.currentTarget.querySelectorAll(".mk-demo-tab")) {
+    const active = button === selected
+    button.setAttribute("aria-pressed", String(active))
+    document.getElementById(button.getAttribute("aria-controls")).hidden = !active
+  }
+})
+
 // ── Marketing page animations ────────────────────────────────────────────
 (function initMotion() {
   if (!('IntersectionObserver' in window)) return;

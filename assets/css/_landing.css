@@ -211,24 +211,31 @@
   flex-direction: column;
   gap: 8px;
 }
-.mk-faq-item {
-  padding: 18px 22px;
-  cursor: pointer;
-  transition: border-color 180ms;
+.mk-faq-item:focus-within { border-color: var(--mk-pri); }
+@media (hover: hover) and (pointer: fine) {
+  .mk-faq-item:has(summary:hover) { border-color: var(--mk-fg3); }
 }
-.mk-faq-item:hover { border-color: #d4d4d8; }
 .mk-faq-item summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font: 500 15px 'Inter', sans-serif;
+  padding: var(--mk-sp-4) var(--mk-sp-5);
+  border-radius: inherit;
+  cursor: pointer;
+  font: 500 15px/1.5 'Inter', sans-serif;
   color: var(--mk-fg);
   list-style: none;
 }
 .mk-faq-item summary::-webkit-details-marker { display: none; }
 .mk-faq-item[open] summary { color: var(--mk-pri); }
-.mk-faq-icon { color: var(--mk-fg4); font-size: 18px; font-weight: 300; margin-left: 12px; flex-shrink: 0; }
-.mk-faq-item p { font: 14px/1.65 'Inter', sans-serif; color: var(--mk-fg3); margin: 10px 0 0; }
+.mk-faq-icon { color: var(--mk-fg3); margin-inline-start: var(--mk-sp-3); }
+.mk-faq-icon::before { content: "+"; }
+.mk-faq-item[open] .mk-faq-icon::before { content: "−"; }
+.mk-faq-item p {
+  font: 14px/1.65 'Inter', sans-serif;
+  color: var(--mk-fg2);
+  margin: 0 var(--mk-sp-5) var(--mk-sp-4);
+}
 
 /* ── CTA band ───────────────────────────────────────────────────────────── */
 
@@ -324,8 +331,8 @@
 /* Hero fine print */
 .mk-hero-fine {
   font: 12px 'Inter', sans-serif;
-  color: var(--mk-fg4);
-  margin: 0 0 40px;
+  color: var(--mk-fg3);
+  margin: 0 0 var(--mk-sp-12);
   letter-spacing: .02em;
 }
 .mk-art         { animation: fadeSlideUp 0.6s var(--mk-ease-out) both; animation-delay: 300ms; }
@@ -369,7 +376,7 @@
 .mk-hero > * { position: relative; z-index: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .mk-pill, .mk-hero h1, .mk-hero-sub, .mk-hero-ctas, .mk-art {
+  .mk-pill, .mk-hero h1, .mk-hero-sub, .mk-hero-ctas, .mk-hero-fine, .mk-art {
     animation: none;
   }
   .js-motion .mk-reveal,
@@ -435,13 +442,13 @@
   white-space: nowrap;
 }
 .mk-demo-tab:active { transform: scale(0.97); }
-.mk-demo-tab.is-active {
+.mk-demo-tab[aria-pressed="true"] {
   background: var(--mk-bg);
   color: var(--mk-fg);
   box-shadow: var(--mk-sh-sm);
 }
 @media (hover: hover) and (pointer: fine) {
-  .mk-demo-tab:not(.is-active):hover { color: var(--mk-fg2); }
+  .mk-demo-tab[aria-pressed="false"]:hover { color: var(--mk-fg2); }
 }
 .mk-demo-art {
   border: 1px solid var(--mk-bd);
@@ -449,11 +456,9 @@
   overflow: hidden;
   box-shadow: var(--mk-sh-2xl);
 }
-.mk-demo-panel { display: none; }
-.mk-demo-panel.is-active { display: block; }
 .mk-demo-split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   height: 420px;
   overflow: hidden;
   font: 12.5px/22px 'JetBrains Mono', monospace;
@@ -462,7 +467,7 @@
   padding: 20px 16px;
   background: var(--mk-bg);
   border-right: 1px solid var(--mk-bd);
-  overflow: hidden;
+  overflow: auto;
 }
 .mk-demo-preview {
   padding: 20px;
@@ -527,12 +532,14 @@
 @media (max-width: 900px) {
   .mk-hiw-steps { grid-template-columns: 1fr; gap: 32px; }
   .mk-usecase-grid { grid-template-columns: repeat(2, 1fr); }
-  .mk-demo-split { grid-template-columns: 1fr; }
-  .mk-demo-preview { display: none; }
+  .mk-demo-split { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .mk-demo-src { max-height: 15rem; border-right: 0; border-bottom: 1px solid var(--mk-bd); }
+  .mk-demo-preview { padding: var(--mk-sp-4); }
+  .mk-demo-preview .mk-mock-pdf-page { height: auto; min-height: 18rem; padding: var(--mk-sp-6); }
   .mk-feat-grid { grid-template-columns: 1fr; }
   .mk-price-grid { grid-template-columns: 1fr; max-width: 480px; }
   .mk-kb-grid { grid-template-columns: 1fr; }
-  .mk-mock { grid-template-columns: 1fr; height: auto; }
+  .mk-mock { grid-template-columns: minmax(0, 1fr); height: auto; }
   .mk-mock-side { display: none; }
   .mk-mock-src { display: none; }
   .mk-mock-pdf { height: 300px; }
@@ -566,5 +573,12 @@
   .mk-feat { padding: 20px; }
   .mk-art { border-radius: 10px; }
   .mk-usecase-grid { grid-template-columns: 1fr; }
-  .mk-demo-tabs { gap: 6px; }
+  .mk-demo-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mk-demo-tab { min-height: 44px; white-space: normal; }
+}
+
+@media (max-width: 360px) {
+  .mk-mock-bar { flex-wrap: wrap; height: auto; padding-block: var(--mk-sp-2); }
+  .mk-mock-filename { flex: 1; }
+  .mk-mock-status { width: 100%; }
 }

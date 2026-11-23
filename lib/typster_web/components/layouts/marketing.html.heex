@@ -57,15 +57,6 @@
     <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
     <script defer phx-track-static type="module" src={~p"/assets/js/app.js"}>
     </script>
-    <script>
-      (() => {
-        window.mkSwitchTab = function(btn) {
-          const key = btn.dataset.tab;
-          document.querySelectorAll('.mk-demo-tab').forEach(t => t.classList.toggle('is-active', t === btn));
-          document.querySelectorAll('.mk-demo-panel').forEach(p => p.classList.toggle('is-active', p.dataset.panel === key));
-        };
-      })();
-    </script>
   </head>
   <body class="mk-body">
     <.mk_nav current_scope={@current_scope}>

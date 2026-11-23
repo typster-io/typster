@@ -68,13 +68,13 @@ focus ring (`--ring`) derives from `--mk-pri` via `color-mix`, so it retints too
   rubber-band seam between overscroll color and decorative layers.
 
 ### Accent code-token palette (mock editor)
-| Class              | Color       | Token role          |
-| ------------------ | ----------- | ------------------- |
-| `.mk-tok-comment`  | `#71717a`   | Slash-slash comment |
-| `.mk-tok-keyword`  | `#9333ea`   | `#set`, `#datetime` |
-| `.mk-tok-string`   | `#16a34a`   | String literals     |
-| `.mk-tok-heading`  | `#0369a1`   | `=`, `==` headings  |
-| `.mk-tok-em`       | `#dc2626`   | `*bold*`, `_em_`    |
+| Class             | Color token      | Role                     |
+| ----------------- | ---------------- | ------------------------ |
+| `.mk-tok-comment` | `--mk-fg3`       | Slash-slash comment      |
+| `.mk-tok-keyword` | `--mk-pri`       | `#set`, `#datetime`      |
+| `.mk-tok-string`  | `--mk-success-h` | String literals          |
+| `.mk-tok-heading` | `--mk-error-h`   | `=`, `==` headings        |
+| `.mk-tok-em`      | `--mk-info-h`    | `*bold*`, `_em_`         |
 
 ## Typography
 
@@ -157,9 +157,10 @@ brand-50 fill, brand-color stroke, 20px SVG inside).
 keys with subtle shadow + border.
 
 ### Snippet switcher (`.mk-demo-section`)
-Tab bar (`.mk-demo-tab`) over a fixed-height (`420px`) split panel
-showing source ↔ rendered PDF side-by-side. JS `mkSwitchTab` toggles
-`.is-active` between panels; height is fixed to prevent layout jumps.
+Four buttons select a snippet and expose the selection through `aria-pressed`.
+The 420px desktop panel pairs scrollable source with its rendered page. At
+900px and below the page sits beneath the source. At 480px and below the
+buttons form two rows.
 
 ### Use cases (`.mk-usecase-grid`)
 5 cards with emoji icons and short copy. Looser, more conversational
@@ -170,8 +171,8 @@ section.
 flag, brand-tinted border, and bolder shadow.
 
 ### FAQ (`.mk-faq`)
-Native `<details>` accordion, custom `+`/`−` icon, hairline borders,
-generous vertical padding.
+The whole question row toggles its native `<details>` disclosure. A decorative
+`+` changes to `−` when the answer is open.
 
 ### Badge / Status chip (`.mk-badge`)
 
