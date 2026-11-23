@@ -113,8 +113,7 @@
 }
 .mk-btn-lg { height: 48px; padding: 0 24px; font-size: 14px; font-weight: 600; border-radius: var(--mk-r); }
 .mk-btn-sm { height: 34px; padding: 0 14px; font-size: 12.5px; }
-.mk-btn-primary { background: var(--mk-pri); color: #fff; }
-[data-theme="dark"] .mk-body .mk-btn-primary { color: var(--mk-bg); }
+.mk-btn-primary { background: var(--mk-pri); color: var(--mk-on-pri); }
 .mk-btn-light { background: #fff; color: #09090b; }
 .mk-btn-outline { border-color: var(--mk-bd); color: var(--mk-fg2); background: var(--mk-bg); }
 .mk-btn-ghost { color: var(--mk-fg2); }
@@ -161,12 +160,60 @@
 [data-theme="dark"] .mk-icon-sun  { display: block; }
 [data-theme="dark"] .mk-icon-moon { display: none; }
 
+/* The compact header keeps the same destinations in a native popover. */
+.mk-nav-menu, #mk-mobile-links { display: none; }
+.mk-nav-links a[aria-current="page"],
+#mk-mobile-links a[aria-current="page"] {
+  background: var(--mk-bg2);
+  color: var(--mk-fg);
+  font-weight: 600;
+}
+
 /* responsive */
 @media (max-width: 900px) {
   .mk-nav-links { display: none; }
+  .mk-nav-menu {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-inline-start: var(--mk-sp-1);
+    color: var(--mk-fg2);
+    border-radius: var(--mk-r-sm);
+    cursor: pointer;
+    flex: none;
+  }
+  .mk-nav-menu:hover { background: var(--mk-bg2); }
+  #mk-mobile-links:popover-open {
+    display: grid;
+    position: fixed;
+    inset: 76px auto auto var(--mk-sp-3);
+    margin: 0;
+    min-width: 12rem;
+    max-width: calc(100vw - var(--mk-sp-6));
+    padding: var(--mk-sp-1);
+    border: 1px solid var(--mk-bd);
+    border-radius: var(--mk-r);
+    background: var(--mk-bg);
+    box-shadow: var(--mk-sh-lg);
+  }
+  #mk-mobile-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--mk-sp-3);
+    border-radius: var(--mk-r-sm);
+    color: var(--mk-fg2);
+    font-size: 14px;
+  }
+  #mk-mobile-links .mk-nav-menu-account { display: none; }
+  #mk-mobile-links a:hover { background: var(--mk-bg2); }
 }
 @media (max-width: 480px) {
   .mk-nav { top: 8px; width: calc(100% - 16px); height: 52px; padding: 0 10px 0 14px; border-radius: 14px; }
+  #mk-mobile-links:popover-open { top: 66px; }
+  #mk-mobile-links .mk-nav-menu-account { display: flex; border-top: 1px solid var(--mk-bd); }
+  .mk-nav:has(.mk-nav-menu) .mk-nav-account { display: none; }
   .mk-nav .mk-brand span { display: none; }
 }
 @media (max-width: 360px) {

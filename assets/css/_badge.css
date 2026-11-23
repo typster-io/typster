@@ -34,15 +34,13 @@
   border-color: var(--tone-bd);
 }
 
-/* Solid variants — saturated fill, white text. */
+/* Solid variants use the status foreground as their fill. */
 .mk-badge-solid { font-weight: 600; border-color: transparent; }
 .mk-badge-solid.mk-badge-default { background: var(--mk-fg); color: var(--mk-bg); }
 :is(.mk-badge-solid.mk-badge-success,
     .mk-badge-solid.mk-badge-warning,
     .mk-badge-solid.mk-badge-error,
     .mk-badge-solid.mk-badge-info) {
-  background: var(--tone-solid);
-  color: #fff;
+  background: var(--tone-fg);
+  color: var(--mk-on-pri);
 }
-[data-theme="dark"] .mk-badge-solid.mk-badge-warning { color: #18181b; }
-[data-theme="dark"] .mk-badge-solid.mk-badge-default { background: var(--mk-fg); color: var(--mk-bg); }

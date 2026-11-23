@@ -53,3 +53,218 @@
 @media (max-width: 1100px) {
   .ts-editor__panes { grid-template-columns: 200px 1fr 1fr; }
 }
+
+/* ── Editor: compact workspace navigation ──────────────────────────────────
+   A phone cannot make three task panes meaningfully usable side by side. Keep
+   the desktop grid intact, then turn the shell into a one-pane workspace with
+   explicit, keyboard-accessible Files / Source / Preview navigation. */
+.ts-editor__switcher { display: none; }
+
+.ts-tree__dirbtn:focus-visible,
+.ts-tree__open:focus-visible,
+.ts-tree__act:focus-visible {
+  outline: 2px solid var(--mk-pri);
+  outline-offset: -2px;
+}
+
+.ts-tree__dirbtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ts-tree__dirbtn:hover { background: var(--mk-bg3); }
+.ts-tree__open {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+button.ts-tree__open { cursor: pointer; }
+.ts-tree__item:hover .ts-tree__open,
+.ts-tree__item:focus-within .ts-tree__open { color: var(--mk-fg); }
+.ts-tree__item:focus-within .ts-tree__actions { opacity: 1; }
+.ts-tree__item .truncate { min-width: 0; }
+
+@media (hover: none) {
+  .ts-tree__actions { opacity: 1; }
+  .ts-tree__item,
+  .ts-tree__dirbtn { min-height: 40px; }
+}
+
+@media (max-width: 900px) {
+  .ts-editor { --ts-mobile-nav-h: 48px; }
+
+  .ts-editor__switcher {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    height: var(--ts-mobile-nav-h);
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--mk-bd);
+    background: var(--mk-bg);
+  }
+  .ts-editor__switcher button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 36px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--mk-fg2);
+    font: 600 12px/1 Inter, system-ui, sans-serif;
+    cursor: pointer;
+    transition: color 150ms var(--mk-ease), background 150ms var(--mk-ease), border-color 150ms var(--mk-ease);
+  }
+  .ts-editor__switcher button:hover { background: var(--mk-bg2); color: var(--mk-fg); }
+  .ts-editor__switcher button.is-active {
+    border-color: var(--mk-pri-100);
+    background: var(--mk-pri-50);
+    color: var(--mk-pri);
+  }
+  .ts-editor__switcher button:focus-visible {
+    outline: 2px solid var(--mk-pri);
+    outline-offset: 1px;
+  }
+
+  .ts-editor__body { height: calc(100dvh - 44px - var(--ts-mobile-nav-h)); padding: 0; }
+  .ts-editor__panes.ts-window {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .ts-side,
+  .ts-source,
+  .ts-preview {
+    grid-column: 1;
+    grid-row: 1;
+    display: none;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+  }
+  .ts-editor:has(#editor-panel-files[aria-selected="true"]) .ts-side,
+  .ts-editor:has(#editor-panel-source[aria-selected="true"]) .ts-source,
+  .ts-editor:has(#editor-panel-preview[aria-selected="true"]) .ts-preview { display: flex; }
+  .ts-source,
+  .ts-preview { flex-direction: column; }
+  .ts-drawer { grid-column: 1; grid-row: 2; }
+  .ts-statusbar { grid-column: 1; grid-row: 3; }
+  .ts-side { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+  .ts-source__tabs { overflow-x: auto; scrollbar-width: thin; }
+  .ts-formatbar { overflow-x: auto; min-height: 42px; padding: 4px 8px; }
+  .ts-formatbar__hint { display: none; }
+  .ts-preview__bar { min-height: 42px; padding: 0 8px; }
+  .ts-preview__scroll { padding: 12px; }
+  .ts-statusbar { min-height: 28px; }
+  .ts-side__find { min-height: 42px; }
+  .ts-tree__item,
+  .ts-tree__dirbtn { min-height: 40px; }
+  .ts-tree__actions { opacity: 1; }
+  .ts-side__empty { padding: 20px 14px; }
+}
+
+/* Keep the top bar task-complete on phones: switch projects, find a command,
+   share, compile, inspect save state, change locale, and reach the account
+   menu without relying on an undiscoverable keyboard shortcut. */
+.ts-tb__mobile-save { display: none; }
+
+@media (max-width: 560px) {
+  .ts-tb {
+    height: 44px;
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .ts-tb__div,
+  .ts-tb__navbtn,
+  .ts-tb__crumb,
+  .ts-tb__branch,
+  .ts-tb__collab { display: none; }
+  .ts-tb__proj { max-width: 104px; min-width: 32px; padding: 0 5px; gap: 5px; }
+  .ts-tb__proj .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ts-tb__proj > svg { display: none; }
+  .ts-tb__omni,
+  .ts-tb__share,
+  .ts-tb__compile {
+    width: 32px;
+    min-width: 32px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+  }
+  .ts-tb__omni { margin-left: auto; }
+  .ts-tb__omni-ph,
+  .ts-tb__omni-key,
+  .ts-tb__compile-count,
+  .ts-tb__compile-ms,
+  .ts-tb__compile .ts-kbd { display: none; }
+  .ts-tb__compile svg,
+  .ts-tb__share svg { width: 16px; height: 16px; }
+  .ts-tb__right { margin-left: 0; }
+  .ts-tb__util {
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .ts-tb__util button { display: none; }
+  .ts-tb__lang {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--mk-bd);
+    border-radius: 7px;
+    background: var(--mk-bg2);
+  }
+  #editor-save-status-mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 32px;
+  }
+  #editor-save-status-mobile .ts-savestat__dot { flex: 0 0 auto; }
+  .ts-tb__avatar { width: 32px; padding: 3px; justify-content: center; }
+  .ts-tb__avatar > svg { display: none; }
+}
+
+@media (max-width: 420px) {
+  .ts-tb__proj { width: 32px; padding: 0; justify-content: center; }
+  .ts-tb__proj .truncate { display: none; }
+}
+
+@media (max-width: 380px) {
+  .ts-editor__switcher button { gap: 4px; padding: 0 4px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-editor__switcher button { transition: none; }
+}

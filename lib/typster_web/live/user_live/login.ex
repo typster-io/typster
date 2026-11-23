@@ -27,18 +27,17 @@ defmodule TypsterWeb.UserLive.Login do
         </div>
       </div>
 
-      <Layouts.auth_oauth />
-
       <.form
-        :let={f}
         for={@form}
         id="login_form_magic"
+        class="auth-primary"
         action={~p"/users/log-in"}
         phx-submit="submit_magic"
       >
         <.input
           readonly={!!@current_scope}
-          field={f[:email]}
+          field={@form[:email]}
+          id="login_form_magic_email"
           type="email"
           label={gettext("common.email")}
           autocomplete="email"
@@ -47,7 +46,7 @@ defmodule TypsterWeb.UserLive.Login do
           error_class="auth-input auth-input--error"
           phx-mounted={JS.focus()}
         />
-        <button type="submit" class="mk-btn mk-btn-primary">
+        <button id="login_magic_submit" type="submit" class="mk-btn mk-btn-primary">
           {gettext("login.email_link")} <span aria-hidden="true">→</span>
         </button>
       </.form>
@@ -55,16 +54,17 @@ defmodule TypsterWeb.UserLive.Login do
       <div class="auth-divider">{gettext("common.or")}</div>
 
       <.form
-        :let={f}
         for={@form}
         id="login_form_password"
+        class="auth-password"
         action={~p"/users/log-in"}
         phx-submit="submit_password"
         phx-trigger-action={@trigger_submit}
       >
         <.input
           readonly={!!@current_scope}
-          field={f[:email]}
+          field={@form[:email]}
+          id="login_form_password_email"
           type="email"
           label={gettext("common.email")}
           autocomplete="email"
@@ -74,6 +74,7 @@ defmodule TypsterWeb.UserLive.Login do
         />
         <.input
           field={@form[:password]}
+          id="login_form_password_password"
           type="password"
           label={gettext("common.password")}
           autocomplete="current-password"
@@ -83,15 +84,19 @@ defmodule TypsterWeb.UserLive.Login do
         <button
           type="submit"
           class="mk-btn mk-btn-primary"
+          id="login_password_remember_submit"
           name={@form[:remember_me].name}
           value="true"
         >
           {gettext("login.stay_signed_in")}
         </button>
-        <button type="submit" class="mk-btn mk-btn-outline">
+        <button id="login_password_session_submit" type="submit" class="mk-btn mk-btn-outline">
           {gettext("login.session_only")}
         </button>
       </.form>
+
+      <div class="auth-divider auth-divider--alternatives">{gettext("common.or")}</div>
+      <Layouts.auth_oauth show_divider={false} />
     </Layouts.auth>
     """
   end

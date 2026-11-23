@@ -14,9 +14,13 @@ defmodule TypsterWeb.UserLive.Registration do
         <.link navigate={~p"/users/log-in"}>{gettext("auth.log_in")}</.link>
       </p>
 
-      <Layouts.auth_oauth />
-
-      <.form for={@form} id="registration_form" phx-submit="save" phx-change="validate">
+      <.form
+        for={@form}
+        id="registration_form"
+        class="auth-primary"
+        phx-submit="save"
+        phx-change="validate"
+      >
         <.input
           field={@form[:email]}
           type="email"
@@ -28,6 +32,7 @@ defmodule TypsterWeb.UserLive.Registration do
           phx-mounted={JS.focus()}
         />
         <button
+          id="registration_submit"
           type="submit"
           class="mk-btn mk-btn-primary"
           phx-disable-with={gettext("registration.creating")}
@@ -35,6 +40,9 @@ defmodule TypsterWeb.UserLive.Registration do
           {gettext("registration.create_account")}
         </button>
       </.form>
+
+      <div class="auth-divider auth-divider--alternatives">{gettext("common.or")}</div>
+      <Layouts.auth_oauth show_divider={false} />
     </Layouts.auth>
     """
   end

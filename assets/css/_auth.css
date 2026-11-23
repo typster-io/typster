@@ -44,7 +44,8 @@
 }
 
 /* OAuth buttons (inactive placeholders) */
-.auth-oauth { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+.auth-oauth { display: flex; flex-direction: column; gap: var(--mk-sp-2); }
+.auth-oauth .mk-btn:disabled { min-height: 40px; }
 .auth-oauth .mk-btn svg,
 .auth-oauth .mk-btn i { width: 16px; height: 16px; }
 
@@ -69,6 +70,7 @@
 
 .auth-subtitle a { color: var(--mk-pri); text-decoration: none; }
 .auth-subtitle a:hover { text-decoration: underline; }
+.auth-subtitle a:focus-visible { text-underline-offset: 3px; }
 
 /* Neutralize DaisyUI fieldset/label inside auth card */
 .auth-card .fieldset { padding: 0; border: none; margin-bottom: 14px; }
@@ -101,8 +103,8 @@
 /* Input sits one step darker than the card for depth */
 [data-theme="dark"] .auth-input { background: #16161f; }
 
-.auth-input--error { border-color: #ef4444; }
-.auth-input--error:focus { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.1); }
+.auth-input--error { border-color: var(--mk-error); }
+.auth-input--error:focus { border-color: var(--mk-error); box-shadow: 0 0 0 3px var(--mk-error-50); }
 
 /* Auth divider */
 .auth-divider {
@@ -118,6 +120,7 @@
 
 .auth-divider::before,
 .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--mk-bd); }
+.auth-divider--alternatives { margin-top: var(--mk-sp-6); }
 
 /* Auth info alert — uses .mk-alert.mk-alert-info */
 .mk-alert { margin-bottom: 18px; }
@@ -127,6 +130,9 @@
 .auth-card .mk-btn { width: 100%; justify-content: center; }
 .auth-card form .mk-btn + .mk-btn { margin-top: 8px; }
 .auth-card form > .mk-btn { margin-top: 4px; }
+.auth-card .auth-primary .mk-btn { min-height: 44px; }
+.auth-card .auth-password { padding-top: var(--mk-sp-1); }
+.auth-card .auth-password .mk-btn-outline { color: var(--mk-fg2); }
 
 @media (prefers-reduced-motion: reduce) {
   .auth-input { transition: none; }

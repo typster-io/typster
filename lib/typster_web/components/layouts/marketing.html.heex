@@ -10,50 +10,8 @@
     >
       {assigns[:page_title]}
     </.live_title>
-    <script>
-      (() => {
-        const key = "phx:theme";
-        const root = document.documentElement;
-        const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-
-        const getStoredTheme = () => {
-          try {
-            return localStorage.getItem(key);
-          } catch {
-            return null;
-          }
-        };
-
-        const storeTheme = (theme) => {
-          try {
-            if (theme === "system") {
-              localStorage.removeItem(key);
-            } else {
-              localStorage.setItem(key, theme);
-            }
-          } catch {}
-        };
-
-        const setTheme = (theme) => {
-          const next = theme === "light" || theme === "dark" ? theme : "system";
-
-          root.dataset.theme = next === "system" ? (systemDark.matches ? "dark" : "light") : next;
-
-          storeTheme(next);
-        };
-
-        setTheme(getStoredTheme());
-        systemDark.addEventListener("change", () => setTheme(getStoredTheme()));
-        window.addEventListener("storage", (e) => {
-          if (e.key === key || e.key === null) setTheme(getStoredTheme());
-        });
-        window.addEventListener("phx:set-theme", (e) => {
-          const source = e.target instanceof Element ? e.target.closest("[data-phx-theme]") : null;
-          setTheme(source && source.dataset.phxTheme);
-        });
-      })();
+    <script phx-track-static src={~p"/assets/js/theme.js"}>
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
     <script defer phx-track-static type="module" src={~p"/assets/js/app.js"}>
     </script>

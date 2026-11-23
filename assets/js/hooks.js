@@ -135,6 +135,11 @@ export const CodeMirror = {
     }
     window.addEventListener("phx:editor-command", this.commandHandler)
 
+    this.panelHandler = (event) => {
+      if (event.detail?.panel === "source") this.editorInstance?.editor?.requestMeasure()
+    }
+    window.addEventListener("phx:editor-panel-changed", this.panelHandler)
+
     // The Typst worker emits diagnostics for the compiled buffer (reported as
     // "main.typ"); highlight those in the active editor and clear on success.
     this.diagnosticsHandler = (event) => {
@@ -464,6 +469,10 @@ export const CodeMirror = {
       window.removeEventListener("phx:editor-command", this.commandHandler)
       this.commandHandler = null
     }
+    if (this.panelHandler) {
+      window.removeEventListener("phx:editor-panel-changed", this.panelHandler)
+      this.panelHandler = null
+    }
     if (this.diagnosticsHandler) {
       window.removeEventListener("typst:diagnostics", this.diagnosticsHandler)
       this.diagnosticsHandler = null
@@ -506,6 +515,68 @@ export const Preview = {
 
 export const SaveStatus = {
   updated() {}
+}
+
+// Desktop keeps all panes visible. On narrow screens, this roving-tab control
+// exposes one focused workspace at a time and remembers the last choice.
+export const EditorPanelSwitcher = {
+  mounted() {
+    this.buttons = Array.from(this.el.querySelectorAll("[data-editor-panel]"))
+    let saved
+
+    try {
+      saved = localStorage.getItem("typster:editor-panel")
+    } catch (_error) {}
+
+    this.select(this.buttons.some((button) => button.dataset.editorPanel === saved) ? saved : "source")
+
+    this.clickHandler = (event) => this.select(event.currentTarget.dataset.editorPanel)
+    this.keyHandler = (event) => {
+      const index = this.buttons.indexOf(document.activeElement)
+      if (index < 0) return
+
+      const directions = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+      if (event.key in directions) {
+        event.preventDefault()
+        this.buttons[(index + directions[event.key] + this.buttons.length) % this.buttons.length].focus()
+      } else if (event.key === "Home") {
+        event.preventDefault()
+        this.buttons[0].focus()
+      } else if (event.key === "End") {
+        event.preventDefault()
+        this.buttons[this.buttons.length - 1].focus()
+      }
+    }
+
+    this.buttons.forEach((button) => button.addEventListener("click", this.clickHandler))
+    this.el.addEventListener("keydown", this.keyHandler)
+
+    this.openHandler = (event) => {
+      if (event.target.closest("[data-editor-open-files]")) this.select("files")
+      if (event.target.closest(".ts-outline__item")) this.select("source")
+    }
+    document.addEventListener("click", this.openHandler)
+    this.handleEvent("editor_panel", ({ panel }) => this.select(panel))
+  },
+
+  select(panel) {
+    try {
+      localStorage.setItem("typster:editor-panel", panel)
+    } catch (_error) {}
+    this.buttons.forEach((button) => {
+      const active = button.dataset.editorPanel === panel
+      button.classList.toggle("is-active", active)
+      button.setAttribute("aria-selected", String(active))
+      button.tabIndex = active ? 0 : -1
+    })
+    window.dispatchEvent(new CustomEvent("phx:editor-panel-changed", { detail: { panel } }))
+  },
+
+  destroyed() {
+    this.buttons.forEach((button) => button.removeEventListener("click", this.clickHandler))
+    this.el.removeEventListener("keydown", this.keyHandler)
+    document.removeEventListener("click", this.openHandler)
+  }
 }
 
 // Editor shell: captures ⌘K / Ctrl+K (and ⌘P, the sidebar's "Find file" hint)
@@ -619,7 +690,7 @@ export const Palette = {
       } else if (event.key === "ArrowUp") {
         event.preventDefault()
         this.setActive(this.active - 1)
-      } else if (event.key === "Enter") {
+      } else if (event.key === "Enter" && event.target === input) {
         const items = this.items()
         if (items[this.active]) {
           event.preventDefault()

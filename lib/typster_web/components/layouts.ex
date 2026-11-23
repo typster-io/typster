@@ -42,6 +42,8 @@ defmodule TypsterWeb.Layouts do
   "or with email" divider. OAuth is not wired up yet, so the buttons are
   intentionally disabled (visual placeholders).
   """
+  attr :show_divider, :boolean, default: true
+
   def auth_oauth(assigns) do
     ~H"""
     <div class="auth-oauth">
@@ -62,7 +64,7 @@ defmodule TypsterWeb.Layouts do
         <i data-lucide="github" aria-hidden="true"></i> {gettext("auth.oauth.github")}
       </button>
     </div>
-    <div class="auth-divider">{gettext("auth.oauth.or_email")}</div>
+    <div :if={@show_divider} class="auth-divider">{gettext("auth.oauth.or_email")}</div>
     """
   end
 
@@ -82,6 +84,29 @@ defmodule TypsterWeb.Layouts do
         <div class="mk-brand-mark" aria-hidden="true">T</div>
         <span>Typster</span>
       </a>
+      <button
+        :if={@nav_links != []}
+        type="button"
+        class="mk-nav-menu"
+        popovertarget="mk-mobile-links"
+        aria-label={gettext("nav.menu")}
+      >
+        <.icon name="hero-bars-3" class="size-5" />
+      </button>
+      <nav :if={@nav_links != []} popover="auto" id="mk-mobile-links" aria-label={gettext("nav.menu")}>
+        {render_slot(@nav_links)}
+        <%= if !@app_mode do %>
+          <%= if @current_scope && @current_scope.user do %>
+            <.link class="mk-nav-menu-account" href={~p"/users/log-out"} method="delete">
+              {gettext("auth.log_out")}
+            </.link>
+          <% else %>
+            <.link class="mk-nav-menu-account" href={~p"/users/log-in"}>
+              {gettext("auth.log_in")}
+            </.link>
+          <% end %>
+        <% end %>
+      </nav>
       <nav :if={@nav_links != []} class="mk-nav-links">
         {render_slot(@nav_links)}
       </nav>
@@ -91,7 +116,7 @@ defmodule TypsterWeb.Layouts do
             ~p"/locale/#{if Gettext.get_locale(TypsterWeb.Gettext) == "ru", do: "en", else: "ru"}"
           }
           class="mk-btn mk-btn-ghost mk-btn-sm"
-          aria-label="Switch language"
+          aria-label={gettext("editor.topbar.language")}
         >
           {if Gettext.get_locale(TypsterWeb.Gettext) == "ru", do: "EN", else: "RU"}
         </.link>
@@ -117,11 +142,15 @@ defmodule TypsterWeb.Layouts do
             <a href={~p"/projects"} class="mk-btn mk-btn-ghost mk-btn-sm">
               {gettext("nav.my_projects")}
             </a>
-            <.link href={~p"/users/log-out"} method="delete" class="mk-btn mk-btn-ghost mk-btn-sm">
+            <.link
+              href={~p"/users/log-out"}
+              method="delete"
+              class="mk-btn mk-btn-ghost mk-btn-sm mk-nav-account"
+            >
               {gettext("auth.log_out")}
             </.link>
           <% else %>
-            <.link href={~p"/users/log-in"} class="mk-btn mk-btn-ghost mk-btn-sm">
+            <.link href={~p"/users/log-in"} class="mk-btn mk-btn-ghost mk-btn-sm mk-nav-account">
               {gettext("auth.log_in")}
             </.link>
             <.link href={~p"/users/register"} class="mk-btn mk-btn-primary mk-btn-sm">
@@ -154,6 +183,8 @@ defmodule TypsterWeb.Layouts do
     default: nil,
     doc: "the current [scope](https://hexdocs.pm/phoenix/scopes.html)"
 
+  attr :active_page, :atom, default: nil
+
   attr :nav, :boolean,
     default: true,
     doc:
@@ -166,8 +197,14 @@ defmodule TypsterWeb.Layouts do
     <div class="ts-app" data-accent={accent_color(@current_scope)}>
       <.mk_nav :if={@nav} app_mode={true} current_scope={@current_scope}>
         <:nav_links>
-          <.link navigate={~p"/projects"}>{gettext("nav.projects")}</.link>
-          <.link :if={@current_scope && @current_scope.user} navigate={~p"/users/settings"}>
+          <.link navigate={~p"/projects"} aria-current={@active_page == :projects && "page"}>
+            {gettext("nav.projects")}
+          </.link>
+          <.link
+            :if={@current_scope && @current_scope.user}
+            navigate={~p"/users/settings"}
+            aria-current={@active_page == :settings && "page"}
+          >
             {gettext("nav.settings")}
           </.link>
         </:nav_links>

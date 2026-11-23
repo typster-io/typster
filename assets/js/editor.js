@@ -4,6 +4,8 @@
 // decoration-facet identity mismatch and silently dropped Typst highlighting.
 import {
   EditorView,
+  getTooltip,
+  showTooltip,
   keymap,
   lineNumbers,
   highlightActiveLineGutter,
@@ -30,6 +32,7 @@ import { searchPanelExtensions } from "./cm_search_panel"
 import {
   autocompletion,
   completionKeymap,
+  completionStatus,
   closeBrackets,
   closeBracketsKeymap
 } from "@codemirror/autocomplete"
@@ -505,6 +508,20 @@ export function initEditor(container, initialContent, socket, fileId, options = 
     : [
         lintGutter(),
         ...editorV3Extensions,
+        // CodeMirror anchors completions at the start of the word. After a
+        // horizontal scroll the caret can be visible while that anchor is
+        // behind the sticky gutter, which hides an otherwise active popup.
+        EditorView.updateListener.of(({ view, state, startState }) => {
+          if (!view.scrollDOM.scrollLeft || completionStatus(startState) === "active" ||
+              completionStatus(state) !== "active") return
+          requestAnimationFrame(() => {
+            if (!view.dom.isConnected || completionStatus(view.state) !== "active") return
+            const popup = view.state.facet(showTooltip).find(tooltip =>
+              tooltip && getTooltip(view, tooltip)?.dom.classList.contains("cm-tooltip-autocomplete")
+            )
+            if (popup) view.dispatch({ effects: EditorView.scrollIntoView(popup.pos, { xMargin: 16 }) })
+          })
+        }),
         autocompletion(
           language === "typst"
             ? { override: [(ctx) => typstCompletionSource(ctx, options.project)] }

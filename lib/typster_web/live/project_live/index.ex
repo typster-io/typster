@@ -27,6 +27,7 @@ defmodule TypsterWeb.ProjectLive.Index do
      |> assign(:search, "")
      |> assign(:filter, "all")
      |> assign(:show_new_dialog, false)
+     |> assign(:project_form, project_form())
      |> assign(:file_counts, Projects.file_counts(socket.assigns.current_scope))
      |> assign(:templates, Templates.list_templates(socket.assigns.current_scope))
      |> allow_upload(:template,
@@ -64,15 +65,30 @@ defmodule TypsterWeb.ProjectLive.Index do
 
   @impl true
   def handle_event("new_project", _params, socket) do
-    {:noreply, assign(socket, :show_new_dialog, true)}
+    {:noreply,
+     socket
+     |> assign(:show_new_dialog, true)
+     |> assign(:project_form, project_form())}
   end
 
   @impl true
   def handle_event("close_dialog", _params, socket) do
-    {:noreply, assign(socket, :show_new_dialog, false)}
+    {:noreply,
+     socket
+     |> assign(:show_new_dialog, false)
+     |> assign(:project_form, project_form())}
   end
 
   @impl true
+  def handle_event("validate_project", params, socket) do
+    {:noreply,
+     assign(
+       socket,
+       :project_form,
+       project_form(Map.take(params, ["name", "template"]), :validate)
+     )}
+  end
+
   def handle_event("create_project", %{"name" => name} = params, socket) do
     scope = socket.assigns.current_scope
     name = String.trim(name)
@@ -87,8 +103,8 @@ defmodule TypsterWeb.ProjectLive.Index do
          |> assign(:file_counts, Projects.file_counts(scope))
          |> load_projects()}
 
-      {:error, _changeset} ->
-        {:noreply, socket}
+      {:error, changeset} ->
+        {:noreply, assign(socket, :project_form, to_form(changeset, as: nil))}
     end
   end
 
@@ -181,6 +197,12 @@ defmodule TypsterWeb.ProjectLive.Index do
   defp listed_projects(scope, _all), do: Projects.list_projects(scope)
 
   defp file_count(counts, project_id), do: Map.get(counts, project_id, 0)
+
+  defp project_form(params \\ %{}, action \\ nil) do
+    changeset = Projects.change_project(%Typster.Projects.Project{}, params)
+    changeset = if action, do: %{changeset | action: action}, else: changeset
+    to_form(changeset, as: nil)
+  end
 
   # The current user owns this project (vs. reaching it as a collaborator).
   # Drives the "Shared" badge and gates owner-only actions like delete.

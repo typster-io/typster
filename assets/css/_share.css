@@ -27,7 +27,7 @@
 .share-public {
   --accent: var(--mk-pri);
   --accent-soft: var(--mk-pri-50);
-  --accent-text: #fff;
+  --accent-text: var(--mk-on-pri);
   --surface: var(--mk-bg);
   --surface-2: var(--mk-bg2);
   --surface-3: var(--mk-bg3);
@@ -58,6 +58,7 @@
 
 /* ---------- modal shell ---------- */
 .share-shell {
+  min-width: 0;
   width: 100%;
   max-width: 760px;
   background: var(--surface);
@@ -86,6 +87,8 @@
   padding: 16px 18px 14px;
   border-bottom: 1px solid var(--border);
 }
+.share-head > :first-child { min-width: 0; }
+.share-head__actions { display: flex; align-items: center; gap: var(--mk-sp-2); margin-left: auto; flex-shrink: 0; }
 .share-head .ttl {
   font: 600 16px var(--font-sans);
   color: var(--text);
@@ -94,17 +97,22 @@
   gap: 8px;
 }
 .share-head .ttl .proj {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font: 600 14px var(--font-mono);
   color: var(--text-dim);
 }
 .share-head .sub {
-  font: 12.5px var(--font-sans);
+  margin-top: var(--mk-sp-1);
+  font: 13px/1.45 var(--font-sans);
   color: var(--text-mute);
 }
 .share-head .x {
   margin-left: auto;
-  width: 26px;
-  height: 26px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   background: transparent;
@@ -253,6 +261,7 @@
   color: var(--text);
   min-width: 0;
 }
+.invite-row .field:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
 .invite-row .field input::placeholder {
   color: var(--text-mute);
 }
@@ -321,12 +330,13 @@
 }
 .person-row {
   display: grid;
-  grid-template-columns: 28px 1fr auto;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   padding: 8px 4px;
   border-radius: 8px;
 }
+.person-row:has(.pending) { grid-template-columns: 28px minmax(0, 1fr) auto auto; }
 .person-row:hover {
   background: var(--surface-2);
 }
@@ -337,8 +347,9 @@
   display: grid;
   place-items: center;
   font: 600 11px var(--font-sans);
-  color: white;
+  color: var(--mk-presence-ink);
 }
+.person-row .av.owner { background: var(--mk-pri); color: var(--mk-on-pri); }
 .person-row .meta {
   display: grid;
   gap: 1px;
@@ -475,6 +486,8 @@
   gap: 10px;
 }
 .perm-card {
+  position: relative;
+  text-align: start;
   display: grid;
   grid-template-columns: 36px 1fr 20px;
   gap: 12px;
@@ -486,6 +499,11 @@
   align-items: start;
   transition: background 0.12s, border-color 0.12s;
 }
+.perm-card .body .d { display: block; }
+.perm-card__choose { text-align: start; cursor: pointer; }
+.perm-card__choose::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.perm-card .upgrade-banner .cta { position: relative; }
+.perm-card .body .h { flex-wrap: wrap; }
 .perm-card:hover {
   background: var(--surface-2);
 }
@@ -616,6 +634,7 @@
   padding: 8px 0;
   border-top: 1px solid var(--border);
 }
+button.toggle-row { width: 100%; text-align: start; cursor: pointer; }
 .toggle-row:first-of-type {
   border-top: 0;
 }
@@ -759,8 +778,7 @@
 .cfg-chip.on .check {
   background: var(--accent);
   border-color: var(--accent);
-  /* High-contrast checkmark — the white glyph reads clearly on the accent fill. */
-  color: #fff;
+  color: var(--accent-text);
 }
 
 /* segmented control for theme/width */
@@ -1015,7 +1033,7 @@
   height: 16px;
   border-radius: 4px;
   background: linear-gradient(180deg, var(--indigo-500), var(--indigo-600));
-  color: white;
+  color: var(--accent-text);
   display: grid;
   place-items: center;
   font: 700 9px var(--font-sans);
@@ -1299,7 +1317,7 @@
 /* ---------- export / PDF tab ---------- */
 .export-hero {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 16px;
   align-items: center;
   padding: 18px;
@@ -1361,6 +1379,7 @@
   color: var(--accent);
 }
 .export-hero .info .name {
+  overflow-wrap: anywhere;
   font: 600 14px var(--font-mono);
   color: var(--text);
 }
@@ -1900,13 +1919,14 @@
   backdrop-filter: blur(2px);
 }
 .fk-modal {
+  max-height: 100%;
   width: 100%;
   max-width: 420px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   box-shadow: var(--mk-sh-md);
-  overflow: hidden;
+  overflow: auto;
   position: relative;
 }
 .fk-head { padding: 18px 20px 0; display: flex; align-items: flex-start; gap: 12px; }
@@ -2016,6 +2036,8 @@
 /* narrow bar below 720px: the pill is already icon-only, so the file name
    hides first and the action buttons drop their labels into tooltips */
 @media (max-width: 720px) {
+  .share-public:not(.share-public--embed) { padding: var(--mk-sp-2); }
+  .share-public:not(.share-public--embed) .embed-comp { height: calc(100dvh - var(--mk-sp-4)); }
   .share-public .embed-bar .file { display: none; }
   .share-public .embed-bar .bar-act { flex: none; width: 30px; padding: 0; justify-content: center; }
   .share-public .embed-bar .bar-act .lbl { display: none; }
@@ -2071,6 +2093,14 @@
    stretching track. */
 .share-public .shv-seg { display: none; }
 @media (max-width: 640px) {
+  .share-public--embed .embed-comp.embed-comp--split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .share-public--embed .embed-comp--split .embed-source {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
   .share-public .embed-comp--pane-preview,
   .share-public .embed-comp--pane-source {
     display: flex;
@@ -2088,6 +2118,7 @@
     background: var(--surface-3);
   }
   .share-public .shv-seg .opt {
+    min-height: 36px;
     flex: 1;
     padding: 5px 10px;
     border: 0;
@@ -2138,7 +2169,7 @@
   height: 48px;
   border-radius: 12px;
   background: linear-gradient(180deg, var(--indigo-500), var(--indigo-600));
-  color: #fff;
+  color: var(--accent-text);
   display: grid;
   place-items: center;
   font-size: 26px;
@@ -2173,4 +2204,65 @@
 .embed-preview-wrap .embed-preview-doc {
   max-height: 220px;
   overflow: hidden;
+}
+
+/* Keep all four sharing tasks in reach on short windows and phones. */
+.share-head, .share-tabs, .share-foot { flex-shrink: 0; }
+.share-body { overscroll-behavior: contain; }
+#share-permissions { scroll-margin-block: var(--mk-sp-4); }
+
+@media (max-width: 640px) {
+  .share-overlay {
+    position: fixed;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    padding: var(--mk-sp-2);
+  }
+  .share-shell { height: min(100%, 44rem); border-radius: var(--mk-r); }
+  .share-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--mk-sp-1) var(--mk-sp-2);
+  }
+  .share-head > :first-child { display: contents; }
+  .share-head .ttl { grid-area: 1 / 1; display: block; }
+  .share-head .ttl .proj { display: block; margin-top: var(--mk-sp-1); }
+  .share-head__actions { grid-area: 1 / 2; align-self: start; }
+  .share-head .sub { grid-column: 1 / -1; }
+  .share-head, .share-body { padding: var(--mk-sp-4); }
+  .share-tabs { padding-inline: var(--mk-sp-1); }
+  .share-tabs .tab {
+    flex: 1;
+    height: auto;
+    min-height: 44px;
+    justify-content: center;
+    gap: var(--mk-sp-1);
+    padding: var(--mk-sp-2) var(--mk-sp-1);
+    text-align: center;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .share-foot { padding: var(--mk-sp-2) var(--mk-sp-4); }
+  .share-foot .done { min-height: 40px; }
+  .invite-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .invite-row .field { grid-column: 1 / -1; min-height: 40px; }
+  .share-shell .invite-row :is(.role-select, .ts-btn) { height: 40px; justify-content: center; }
+  .export-hero { grid-template-columns: auto minmax(0, 1fr); padding: var(--mk-sp-3); }
+  .export-hero .actions { grid-column: 1 / -1; }
+  .export-hero .primary { min-height: 40px; }
+  .share-shell .cfg-group {
+    flex: 1 1 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cfg-group:last-child { border-bottom: 0; }
+  .cfg-seg { max-width: 100%; height: auto; flex-wrap: wrap; }
+  .cfg-seg .opt { min-height: 32px; white-space: normal; }
+  .share-shell .upgrade-banner { grid-template-columns: auto minmax(0, 1fr); }
+  .share-shell .upgrade-banner .cta { grid-column: 2; justify-self: start; }
+  .share-shell .link-stats { gap: var(--mk-sp-1); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .share-shell .link-stats .stat { padding: var(--mk-sp-2); overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perm-card, .cfg-chip, .toggle-row .switch, .toggle-row .switch::after { transition: none; }
 }

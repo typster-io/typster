@@ -5,8 +5,8 @@
    dark overrides use the descendant combinator and win on specificity. */
 
 [data-accent="violet"]  { --mk-pri: #7c3aed; --mk-pri-h: #6d28d9; --mk-pri-50: #f5f3ff; --mk-pri-100: #ede9fe; }
-[data-accent="sky"]     { --mk-pri: #0ea5e9; --mk-pri-h: #0284c7; --mk-pri-50: #f0f9ff; --mk-pri-100: #e0f2fe; }
-[data-accent="emerald"] { --mk-pri: #10b981; --mk-pri-h: #059669; --mk-pri-50: #ecfdf5; --mk-pri-100: #d1fae5; }
+[data-accent="sky"]     { --mk-pri: #0369a1; --mk-pri-h: #075985; --mk-pri-50: #f0f9ff; --mk-pri-100: #e0f2fe; }
+[data-accent="emerald"] { --mk-pri: #047857; --mk-pri-h: #065f46; --mk-pri-50: #ecfdf5; --mk-pri-100: #d1fae5; }
 [data-accent="rose"]    { --mk-pri: #e11d48; --mk-pri-h: #be123c; --mk-pri-50: #fff1f2; --mk-pri-100: #ffe4e6; }
 
 /* Dark mode — explicit [data-theme="dark"] on <html>, accent on descendant. */

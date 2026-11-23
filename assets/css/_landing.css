@@ -29,21 +29,13 @@
   padding: 96px 28px;
   border-top: 1px solid var(--mk-bd);
 }
-.mk-section-tinted { background: #faf9ff; }
+.mk-section-tinted { background: var(--mk-bg2); }
 .mk-container { max-width: 1100px; margin: 0 auto; }
-.mk-eyebrow {
-  font: 600 11px 'Inter', sans-serif;
-  color: var(--mk-pri);
-  text-transform: uppercase;
-  letter-spacing: .09em;
-  text-align: center;
-  margin: 0 0 10px;
-}
 .mk-section-h {
   font: 700 40px/1.08 'Inter', sans-serif;
   letter-spacing: -.03em;
   text-align: center;
-  margin: 0 0 14px;
+  margin: 0 0 var(--mk-sp-3);
   text-wrap: balance;
   color: var(--mk-fg);
 }
@@ -74,14 +66,13 @@
 }
 .mk-feat {
   padding: 28px;
-  border-top: 2px solid var(--mk-bd);
-  transition: box-shadow 200ms var(--mk-ease-out), transform 200ms var(--mk-ease-out), border-top-color 200ms var(--mk-ease-out);
+  transition: border-color 200ms var(--mk-ease-out), box-shadow 200ms var(--mk-ease-out), transform 200ms var(--mk-ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
   .mk-feat:hover {
     box-shadow: var(--mk-sh-md);
     transform: translateY(-3px);
-    border-top-color: var(--mk-pri);
+    border-color: var(--mk-pri);
   }
 }
 .mk-feat-icon {
@@ -106,7 +97,6 @@
   color: #fafafa;
   border-top: none;
 }
-.mk-kb-band .mk-eyebrow { color: #a5b4fc; }
 .mk-kb-band .mk-section-h { color: #fafafa; }
 .mk-kb-band .mk-section-sub { color: #a1a1aa; }
 .mk-kb-grid {
@@ -158,6 +148,14 @@
   row-gap: 0;
   padding: 28px;
   position: relative;
+  transition: border-color 160ms var(--mk-ease-out), box-shadow 160ms var(--mk-ease-out), transform 160ms var(--mk-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mk-price:not(.mk-price-featured):hover {
+    border-color: var(--mk-fg3);
+    box-shadow: var(--mk-sh-md);
+    transform: translateY(-2px);
+  }
 }
 .mk-price-featured {
   border-color: var(--mk-acc);
@@ -223,7 +221,8 @@
   flex-direction: column;
   gap: 8px;
 }
-.mk-faq-item:focus-within { border-color: var(--mk-pri); }
+.mk-faq-item { transition: border-color 160ms var(--mk-ease-out), box-shadow 160ms var(--mk-ease-out); }
+.mk-faq-item:focus-within { border-color: var(--mk-pri); box-shadow: 0 0 0 3px var(--mk-pri-50); }
 @media (hover: hover) and (pointer: fine) {
   .mk-faq-item:has(summary:hover) { border-color: var(--mk-fg3); }
 }
@@ -231,7 +230,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--mk-sp-4) var(--mk-sp-5);
+  min-height: 52px;
+  padding: var(--mk-sp-3) var(--mk-sp-5);
   border-radius: inherit;
   cursor: pointer;
   font: 500 15px/1.5 'Inter', sans-serif;
@@ -240,9 +240,15 @@
 }
 .mk-faq-item summary::-webkit-details-marker { display: none; }
 .mk-faq-item[open] summary { color: var(--mk-pri); }
-.mk-faq-icon { color: var(--mk-fg3); margin-inline-start: var(--mk-sp-3); }
-.mk-faq-icon::before { content: "+"; }
-.mk-faq-item[open] .mk-faq-icon::before { content: "−"; }
+.mk-faq-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--mk-fg3);
+  flex: 0 0 auto;
+  margin-inline-start: var(--mk-sp-3);
+  transition: color 160ms var(--mk-ease-out), transform 160ms var(--mk-ease-out);
+}
+.mk-faq-item[open] .mk-faq-icon { color: var(--mk-pri); transform: rotate(45deg); }
 .mk-faq-item p {
   font: 14px/1.65 'Inter', sans-serif;
   color: var(--mk-fg2);
@@ -294,7 +300,7 @@
 }
 .mk-foot-cols {
   display: grid;
-  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
   gap: 48px;
 }
 .mk-foot-col h5 {
@@ -308,11 +314,12 @@
   display: block;
   font: 13px 'Inter', sans-serif;
   color: var(--mk-fg3);
-  padding: 4px 0;
+  padding: 5px 0;
   text-decoration: none;
   transition: color 150ms;
 }
 .mk-foot-col a:hover { color: var(--mk-fg); }
+.mk-foot-col a:focus-visible { color: var(--mk-fg); text-underline-offset: 3px; }
 .mk-foot-bottom {
   max-width: 1100px;
   margin: 36px auto 0;
@@ -391,6 +398,8 @@
   .mk-pill, .mk-hero h1, .mk-hero-sub, .mk-hero-ctas, .mk-hero-fine, .mk-art {
     animation: none;
   }
+  .mk-feat, .mk-price, .mk-faq-item, .mk-faq-icon { transition: none; }
+  .mk-feat:hover, .mk-price:not(.mk-price-featured):hover { transform: none; }
   .js-motion .mk-reveal,
   .js-motion .mk-reveal-group > * {
     opacity: 1;
@@ -530,7 +539,6 @@
 
 /* ── Dark mode overrides (landing sections) ─────────────────────────────── */
 
-[data-theme="dark"] .mk-section-tinted { background: #0d0c12; }
 [data-theme="dark"] .mk-foot { background: var(--mk-bg2); }
 [data-theme="dark"] .mk-cta-band {
   background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%);

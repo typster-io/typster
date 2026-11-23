@@ -7,14 +7,16 @@ and `lib/typster_web/controllers/page_html/home.html.heex` (sections).
 
 ## Theming
 
-The landing page follows the system color scheme until the visitor chooses a
-theme. The head bootstrap applies the effective `data-theme` to `<html>`
-before the stylesheet loads. Explicit choices persist in `localStorage["phx:theme"]`.
+Marketing, authentication, the workspace, and the error page share the theme
+bootstrap in `assets/js/theme.js`. Before the stylesheet loads, it sets
+`data-theme` to the effective palette and `data-theme-preference` to the
+selected mode. System follows OS changes. Explicit choices persist in
+`localStorage["phx:theme"]`.
 The theme toggle uses the View Transitions API for a circular reveal centered
 on the button.
 
 ```html
-<html data-theme="dark">
+<html data-theme="dark" data-theme-preference="system">
 ```
 
 Both `:root` and `[data-theme="dark"]` define all `--mk-*` color/shadow
@@ -29,8 +31,9 @@ Defined as CSS custom properties on `:root` (light) and overridden under
 ### Brand
 | Token            | Light       | Dark        | Usage                       |
 | ---------------- | ----------- | ----------- | --------------------------- |
-| `--mk-pri`       | `#4f46e5`   | `#6366f1`   | Primary CTA, brand mark     |
-| `--mk-pri-h`     | `#4338ca`   | `#4f46e5`   | Primary hover               |
+| `--mk-pri`       | `#4f46e5`   | `#818cf8`   | Primary CTA, brand mark     |
+| `--mk-pri-h`     | `#4338ca`   | `#a5b4fc`   | Primary hover               |
+| `--mk-on-pri`    | `#fff`      | `#0a0a0b`   | Text on primary actions     |
 | `--mk-pri-50`    | `#eef2ff`   | rgba indigo | Pill background, soft chips |
 | `--mk-pri-100`   | `#e0e7ff`   |             | Pill border                 |
 
@@ -61,6 +64,8 @@ descendant variants. The app applies it via `data-accent` on the `.ts-app`
 wrapper from `current_scope.user.accent_color`; dark mode wins on specificity
 because `data-theme` lives on `<html>` and `data-accent` on a descendant. The
 focus ring (`--ring`) derives from `--mk-pri` via `color-mix`, so it retints too.
+Collaborator avatars and remote cursor labels use `--mk-presence-ink` on the
+fixed presence palette. The owner chip follows the user’s accent.
 
 ### Page background
 - `html` and `body` share `#eef0f4` (light) / `#15131f` (dark) — solid
@@ -78,15 +83,16 @@ focus ring (`--ring`) derives from `--mk-pri` via `color-mix`, so it retints too
 
 ## Typography
 
-- **Family:** `Inter` (Google Fonts, weights 100–900) with system
-  fallback `system-ui, sans-serif`.
+- **Family:** Inter (weights 100–900) with a system sans fallback. Inter,
+  Instrument Serif, and JetBrains Mono load from local WOFF2 files under
+  `priv/static/fonts/`. Each family includes its license. The font faces in
+  `assets/css/_fonts.css` specify character ranges for browser subsetting.
 - **Base:** `14px / 1.5`, antialiased.
 - **Hero h1:** clamp-style sizing, weight `700`, tight line-height,
-  `<em>` rendered in brand color (no italic).
+  `<em>` set in brand-colored Instrument Serif italic.
 - **Section h2 (`.mk-section-h`):** large display weight on neutral fg.
-- **Eyebrow (`.mk-eyebrow`):** small uppercase tracking-wide muted text
-  above each section heading.
-- **Mono surfaces** (mock editor source) inherit OS monospace.
+- Section headings introduce each landing section directly.
+- **Mono surfaces** use JetBrains Mono with a system monospace fallback.
 
 ## Surface treatment
 
@@ -112,7 +118,9 @@ intentionally removed in favor of a calmer, brushed-silver field.
   shape (`border-radius: 18px`), frosted glass via
   `backdrop-filter: blur(20px) saturate(180%)`, semi-transparent white
   fill, soft inset highlight + outer drop shadow. Adds `.is-scrolled`
-  class after 16px of scroll for elevated state.
+  class after 16px of scroll for elevated state. At 900px and below, a native
+  popover holds the navigation links. The current workspace page has a selected
+  state. On phones, the landing header keeps the primary account action visible.
 
 ## Components
 
@@ -173,8 +181,8 @@ below, cards stack and size to their own content. The featured tier
 (`.mk-price-featured`) has a “Most popular” flag and an accent border.
 
 ### FAQ (`.mk-faq`)
-The whole question row toggles its native `<details>` disclosure. A decorative
-`+` changes to `−` when the answer is open.
+The whole question row toggles its native `<details>` disclosure. Its plus icon
+rotates when the answer opens. The whole row shows keyboard focus.
 
 ### Badge / Status chip (`.mk-badge`)
 
@@ -190,7 +198,8 @@ Small inline status label. Pill-shaped by default.
 - **Sizes:** `.mk-badge-sm` (10px), `.mk-badge-lg` (12px).
 - **`.mk-badge-dot`** — 5px dot in `currentColor` for live-indicator patterns.
 - **Variants:** `-default`, `-primary`, `-accent`, `-success`, `-warning`, `-error`, `-info`.
-  All variants use semantic `--mk-*-50` background, full color for text, `--mk-*-bd` border.
+  Soft status badges use the tinted background and border. Solid status badges
+  use the status foreground as their fill and `--mk-on-pri` for their text.
 
 ### Inline alert (`.mk-alert`)
 
@@ -278,8 +287,8 @@ mkDialogClose(document.getElementById('my-dialog'))
 Full-width brand-color block with white headline + light button.
 
 ### Footer (`.mk-foot`)
-4-column layout: brand block + 3 link columns. Compact bottom row with
-copyright and tagline.
+The brand block sits beside Product and Resources. Both link columns stack
+on phones. The bottom row holds the copyright and tagline.
 
 ## Product UI (`.ts-*`)
 
@@ -312,6 +321,15 @@ italic accent. Key shared primitives added with the product-UI redesign:
 | `.ts-preview__flash` | Accent band (`--mk-pri-100` fill, `--mk-pri` outline) flashed over the rendered run holding the editor caret; placed by JS via `--flash-*` custom properties, fades out on its own (see `docs/preview-sync.md`) |
 | `.ts-prefrow`     | Settings preference row (label + control)                 |
 | `.ts-cm-search`   | Custom CodeMirror find & replace panel (`_codemirror.css`) |
+
+### Compact screens and dialogs
+
+- Project search and filters wrap independently. The creation dialog keeps keyboard focus inside and returns it to its opener. File and project actions are reachable by keyboard and touch.
+- The compact editor switches between Files, Source, and Preview. The file tree, CodeMirror, and the rendered paper stay mounted when switching panes. The account popover exposes appearance and navigation, and Escape returns focus to the avatar.
+- The command palette highlights the active result and shows a localized message when a query has no matches.
+- At 640px and below, sharing uses the viewport width with a small gutter. The header, four tab buttons, and footer stay visible while the body scrolls. The invitation and PDF export actions wrap onto their own rows.
+- Public links offer a Source/Preview switch on phones. Narrow embeds stack the source above the preview so both remain available without a LiveView connection.
+- Authentication presents email before the unavailable social sign-in options. Email-link and password submissions have distinct controls and field labels.
 
 ### Find & replace panel (`.ts-cm-search`)
 Custom CodeMirror search panel supplied by `cm_search_panel.js` via
@@ -462,8 +480,8 @@ Defined as `--mk-sp-*` on `:root` for consistent spacing across components.
 
 - `color-scheme: light/dark` declared on `<html>` so native form
   controls and scrollbars match the active theme.
-- All interactive elements maintain visible focus rings via UA defaults
-  + the `:focus-visible` polyfill behavior.
+- Use a visible `:focus-visible` ring on links, buttons, and keyboard controls.
+  Dialogs contain tab focus and return it to the opener when dismissed.
 - Reduced-motion users get static gradients and instant theme switches.
 
 ## Static preview

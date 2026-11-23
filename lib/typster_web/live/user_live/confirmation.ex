@@ -22,6 +22,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
         <input type="hidden" name={@form[:token].name} value={@form[:token].value} />
         <button
           type="submit"
+          id="confirmation_remember_submit"
           name={@form[:remember_me].name}
           value="true"
           phx-disable-with={gettext("confirmation.confirming")}
@@ -31,6 +32,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
         </button>
         <button
           type="submit"
+          id="confirmation_session_submit"
           phx-disable-with={gettext("confirmation.confirming")}
           class="mk-btn mk-btn-outline"
         >
@@ -41,7 +43,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
       <.form
         :if={@user.confirmed_at}
         for={@form}
-        id="login_form"
+        id="confirmation_login_form"
         phx-submit="submit"
         phx-mounted={JS.focus_first()}
         action={~p"/users/log-in"}
@@ -51,6 +53,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
         <%= if @current_scope do %>
           <button
             type="submit"
+            id="confirmation_reauth_submit"
             phx-disable-with={gettext("auth.logging_in")}
             class="mk-btn mk-btn-primary"
           >
@@ -59,6 +62,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
         <% else %>
           <button
             type="submit"
+            id="confirmation_login_remember_submit"
             name={@form[:remember_me].name}
             value="true"
             phx-disable-with={gettext("auth.logging_in")}
@@ -68,6 +72,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
           </button>
           <button
             type="submit"
+            id="confirmation_login_session_submit"
             phx-disable-with={gettext("auth.logging_in")}
             class="mk-btn mk-btn-outline"
           >

@@ -1,4 +1,4 @@
-<Layouts.app flash={@flash} current_scope={@current_scope}>
+<Layouts.app flash={@flash} current_scope={@current_scope} active_page={:projects}>
   <main class="ts-main">
     <div class="ts-page">
       <header class="ts-pagehead">
@@ -11,7 +11,7 @@
         </div>
         <button
           id="new-project-button"
-          phx-click="new_project"
+          phx-click={JS.push_focus() |> JS.push("new_project")}
           class="ts-btn ts-btn--primary"
         >
           <.icon name="hero-plus" class="size-3.5" /> {gettext("projects.new")}
@@ -23,6 +23,7 @@
           <.icon name="hero-magnifying-glass" class="size-3.5" />
           <input
             id="project-search"
+            aria-label={gettext("projects.search.placeholder")}
             phx-hook="SlashFocus"
             phx-keyup="search"
             phx-debounce="200"
@@ -69,7 +70,7 @@
             {project_initial(project.name)}
           </div>
           <div class="ts-list__main">
-            <div class="ts-list__title">
+            <div class="ts-list__title truncate" title={project.name}>
               {project.name}
               <span :if={!owned?(@current_scope, project)} class="ts-shared-badge">
                 <.icon name="hero-user-group" class="size-4" /> {gettext("projects.row.shared")}
@@ -98,7 +99,7 @@
               id={"delete-project-#{project.id}"}
               phx-click="delete"
               phx-value-id={project.id}
-              phx-confirm={gettext("projects.delete.confirm")}
+              data-confirm={gettext("projects.delete.confirm")}
               class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
               aria-label={gettext("projects.delete.label")}
             >
@@ -115,7 +116,11 @@
       </ul>
 
       <div class="ts-cards">
-        <button type="button" phx-click="new_project" class="ts-card ts-card--action">
+        <button
+          type="button"
+          phx-click={JS.push_focus() |> JS.push("new_project")}
+          class="ts-card ts-card--action"
+        >
           <div class="ts-card__action-icon">
             <.icon name="hero-document-text" class="size-4" />
           </div>
@@ -157,7 +162,7 @@
               class="ts-tree__act ts-tree__act--danger"
               phx-click="delete_template"
               phx-value-id={tpl.id}
-              phx-confirm={gettext("projects.templates.delete_confirm")}
+              data-confirm={gettext("projects.templates.delete_confirm")}
               aria-label={gettext("projects.templates.delete")}
               title={gettext("projects.templates.delete")}
             >
@@ -166,7 +171,7 @@
           </div>
 
           <.form id="template-upload-form" for={%{}} phx-change="validate_template">
-            <.live_file_input upload={@uploads.template} class="hidden" />
+            <.live_file_input upload={@uploads.template} class="sr-only" />
             <label
               for={@uploads.template.ref}
               class="ts-tpl__drop"
@@ -182,31 +187,73 @@
   </main>
 
   <%= if @show_new_dialog do %>
-    <div class="ts-overlay" phx-click="close_dialog">
-      <div class="ts-dialog" phx-click="" phx-window-keydown="close_dialog" phx-key="Escape">
+    <div class="ts-overlay">
+      <.focus_wrap
+        id="new-project-dialog"
+        phx-remove={JS.pop_focus()}
+        class="ts-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="new-project-dialog-title"
+        aria-describedby="new-project-dialog-description"
+        phx-click-away="close_dialog"
+        phx-window-keydown="close_dialog"
+        phx-key="Escape"
+      >
         <div class="ts-dialog__header">
-          <h2 class="ts-dialog__title">{gettext("projects.new")}</h2>
-          <p class="ts-dialog__desc">{gettext("projects.dialog.description")}</p>
+          <div>
+            <h2 id="new-project-dialog-title" class="ts-dialog__title">
+              {gettext("projects.new")}
+            </h2>
+            <p id="new-project-dialog-description" class="ts-dialog__desc">
+              {gettext("projects.dialog.description")}
+            </p>
+          </div>
+          <button
+            type="button"
+            class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+            phx-click="close_dialog"
+            aria-label={gettext("common.cancel")}
+            title={gettext("common.cancel")}
+          >
+            <.icon name="hero-x-mark" class="size-4" />
+          </button>
         </div>
         <div class="ts-dialog__body">
-          <.form for={%{}} id="new-project-form" phx-submit="create_project">
-            <label class="ts-field">
-              <span class="ts-field__label">{gettext("projects.name.label")}</span>
-              <input
-                class="ts-input"
+          <.form
+            for={@project_form}
+            id="new-project-form"
+            phx-change="validate_project"
+            phx-submit="create_project"
+          >
+            <div class="ts-field">
+              <.input
+                field={@project_form[:name]}
+                type="text"
                 name="name"
+                class="ts-input"
+                label={gettext("projects.name.label")}
                 autofocus
                 placeholder={gettext("projects.name.placeholder")}
                 required
+                autocomplete="off"
+                phx-mounted={JS.focus(to: "#project_name")}
               />
-            </label>
-            <label :if={@templates != []} class="ts-field">
-              <span class="ts-field__label">{gettext("projects.templates.start_from")}</span>
-              <select class="ts-input" name="template" id="new-project-template">
-                <option value="">{gettext("projects.templates.blank")}</option>
-                <option :for={tpl <- @templates} value={tpl.id}>{tpl.name}</option>
-              </select>
-            </label>
+            </div>
+            <div :if={@templates != []} class="ts-field">
+              <.input
+                field={@project_form[:template]}
+                type="select"
+                name="template"
+                class="ts-input"
+                label={gettext("projects.templates.start_from")}
+                options={[
+                  {gettext("projects.templates.blank"), ""}
+                  | Enum.map(@templates, &{&1.name, &1.id})
+                ]}
+                id="new-project-template"
+              />
+            </div>
             <div class="ts-dialog__footer">
               <button type="button" phx-click="close_dialog" class="ts-btn ts-btn--ghost">
                 {gettext("common.cancel")}
@@ -217,7 +264,7 @@
             </div>
           </.form>
         </div>
-      </div>
+      </.focus_wrap>
     </div>
   <% end %>
 </Layouts.app>

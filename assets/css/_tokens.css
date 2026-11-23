@@ -1,6 +1,8 @@
 /* ── Design tokens ──────────────────────────────────────────────────────── */
 
 :root {
+  --mk-presence-ink: #000;
+  --mk-on-pri: #fff;
   --mk-pri: #4f46e5;
   --mk-pri-h: #4338ca;
   --mk-pri-50: #eef2ff;
@@ -62,8 +64,9 @@
 }
 
 [data-theme="dark"] {
-  --mk-pri: #6366f1;
-  --mk-pri-h: #4f46e5;
+  --mk-on-pri: #0a0a0b;
+  --mk-pri: #818cf8;
+  --mk-pri-h: #a5b4fc;
   --mk-pri-50: rgba(99,102,241,.12);
   --mk-pri-100: rgba(99,102,241,.25);
   --mk-fg: #fafafa;
@@ -103,8 +106,9 @@
 /* System dark preference fallback — applies when data-theme is absent but OS is dark */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --mk-pri: #6366f1;
-    --mk-pri-h: #4f46e5;
+    --mk-on-pri: #0a0a0b;
+    --mk-pri: #818cf8;
+    --mk-pri-h: #a5b4fc;
     --mk-pri-50: rgba(99,102,241,.12);
     --mk-pri-100: rgba(99,102,241,.25);
     --mk-fg: #fafafa;

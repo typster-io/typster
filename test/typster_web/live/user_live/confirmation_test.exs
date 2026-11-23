@@ -29,7 +29,7 @@ defmodule TypsterWeb.UserLive.ConfirmationTest do
 
       {:ok, lv, html} = live(conn, ~p"/users/log-in/#{token}")
       refute html =~ "Confirm my account"
-      assert has_element?(lv, ~s|#login_form button[name="user[remember_me]"]|)
+      assert has_element?(lv, ~s|#confirmation_login_form button[name="user[remember_me]"]|)
     end
 
     test "renders login page for already logged in user", %{conn: conn, confirmed_user: user} do
@@ -87,7 +87,7 @@ defmodule TypsterWeb.UserLive.ConfirmationTest do
 
       {:ok, lv, _html} = live(conn, ~p"/users/log-in/#{token}")
 
-      form = form(lv, "#login_form", %{"user" => %{"token" => token}})
+      form = form(lv, "#confirmation_login_form", %{"user" => %{"token" => token}})
       render_submit(form)
 
       conn = follow_trigger_action(form, conn)

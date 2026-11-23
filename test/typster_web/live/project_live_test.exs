@@ -48,6 +48,20 @@ defmodule TypsterWeb.ProjectLiveTest do
     assert has_element?(view, "#filter-starred.is-active")
   end
 
+  test "new project dialog keeps an invalid name visible with its field error", %{conn: conn} do
+    user = Typster.AccountsFixtures.user_fixture()
+    conn = log_in_user(conn, user)
+
+    {:ok, view, _html} = live(conn, ~p"/projects")
+    view |> element("#new-project-button") |> render_click()
+    view |> form("#new-project-form", %{name: " "}) |> render_submit()
+
+    assert has_element?(view, "#new-project-dialog")
+    assert has_element?(view, "#project_name[aria-invalid='true']")
+    assert has_element?(view, "#project_name[aria-describedby='project_name-errors']")
+    assert has_element?(view, "#project_name-errors")
+  end
+
   describe "template library" do
     setup %{conn: conn} do
       user = Typster.AccountsFixtures.user_fixture()

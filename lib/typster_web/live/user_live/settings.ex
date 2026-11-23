@@ -8,7 +8,7 @@ defmodule TypsterWeb.UserLive.Settings do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
+    <Layouts.app flash={@flash} current_scope={@current_scope} active_page={:settings}>
       <main class="ts-main">
         <div class="ts-page ts-page--narrow">
           <header class="ts-pagehead">
@@ -47,8 +47,9 @@ defmodule TypsterWeb.UserLive.Settings do
                     phx-value-accent={key}
                     class={["ts-swatch", @current_scope.user.accent_color == key && "is-active"]}
                     style={"--sw: #{hex}"}
-                    aria-label={key}
+                    aria-label={accent_label(key)}
                     aria-pressed={to_string(@current_scope.user.accent_color == key)}
+                    title={accent_label(key)}
                   >
                   </button>
                 </div>
@@ -68,16 +69,16 @@ defmodule TypsterWeb.UserLive.Settings do
                 <p class="ts-p ts-muted">{gettext("settings.email.description")}</p>
               </div>
               <div class="ts-card__c">
-                <label class="ts-field">
-                  <span class="ts-field__label">{gettext("common.email")}</span>
+                <div class="ts-field">
                   <.input
                     field={@email_form[:email]}
                     type="email"
                     class="ts-input"
+                    label={gettext("common.email")}
                     autocomplete="username"
                     required
                   />
-                </label>
+                </div>
               </div>
               <div class="ts-card__f">
                 <button
@@ -115,25 +116,25 @@ defmodule TypsterWeb.UserLive.Settings do
                 </p>
               </div>
               <div class="ts-card__c">
-                <label class="ts-field">
-                  <span class="ts-field__label">{gettext("settings.password.new_label")}</span>
+                <div class="ts-field">
                   <.input
                     field={@password_form[:password]}
                     type="password"
                     class="ts-input"
+                    label={gettext("settings.password.new_label")}
                     autocomplete="new-password"
                     required
                   />
-                </label>
-                <label class="ts-field">
-                  <span class="ts-field__label">{gettext("settings.password.confirm_label")}</span>
+                </div>
+                <div class="ts-field">
                   <.input
                     field={@password_form[:password_confirmation]}
                     type="password"
                     class="ts-input"
+                    label={gettext("settings.password.confirm_label")}
                     autocomplete="new-password"
                   />
-                </label>
+                </div>
               </div>
               <div class="ts-card__f">
                 <button
@@ -177,6 +178,12 @@ defmodule TypsterWeb.UserLive.Settings do
   defp accent_swatches do
     Enum.map(Typster.Accounts.User.accent_colors(), &{&1, Map.fetch!(@accent_hexes, &1)})
   end
+
+  defp accent_label("indigo"), do: gettext("settings.appearance.accent.indigo")
+  defp accent_label("violet"), do: gettext("settings.appearance.accent.violet")
+  defp accent_label("sky"), do: gettext("settings.appearance.accent.sky")
+  defp accent_label("emerald"), do: gettext("settings.appearance.accent.emerald")
+  defp accent_label("rose"), do: gettext("settings.appearance.accent.rose")
 
   @impl true
   def mount(%{"token" => token}, _session, socket) do

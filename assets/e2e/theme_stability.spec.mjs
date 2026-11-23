@@ -82,3 +82,23 @@ test("landing surfaces follow the system until a visitor picks a theme", async (
   await page.emulateMedia({ colorScheme: "light" })
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark")
 })
+
+test("switching theme updates a second open tab", async ({ page, context }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" })
+  await page.goto("/")
+  const other = await context.newPage()
+  await other.emulateMedia({ colorScheme: "light" })
+  await other.goto("/users/log-in")
+  await page.locator(".mk-theme-toggle").click()
+  await expect(other.locator("html")).toHaveAttribute("data-theme", "dark")
+  await expect(other.locator("html")).toHaveAttribute("data-theme-preference", "dark")
+})
+
+test("the landing page loads its three brand typefaces from the app", async ({ page }) => {
+  await page.goto("/")
+  const faces = await page.evaluate(async () => {
+    await document.fonts.ready
+    return [...new Set([...document.fonts].filter(face => face.status === "loaded").map(face => face.family))]
+  })
+  expect(faces).toEqual(expect.arrayContaining(["Inter", "Instrument Serif", "JetBrains Mono"]))
+})

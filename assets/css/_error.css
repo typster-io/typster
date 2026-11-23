@@ -30,7 +30,7 @@
   place-items: center;
   border-radius: 12px;
   background: linear-gradient(180deg, var(--mk-pri) 0%, var(--mk-pri-h) 100%);
-  color: #fff;
+  color: var(--mk-on-pri);
   font-size: 26px;
   line-height: 1;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 8px 24px -8px color-mix(in oklab, var(--mk-pri) 60%, transparent);
@@ -97,7 +97,7 @@
   white-space: pre-wrap;
 }
 .ts-404__err .e { color: var(--mk-error); font-weight: 600; }
-.ts-404__err .m { color: var(--mk-fg4); }
+.ts-404__err .m { color: var(--mk-fg3); }
 .ts-404__err .h { color: var(--mk-info); font-weight: 600; }
 
 .ts-404__cta {
@@ -105,4 +105,8 @@
   gap: 10px;
   justify-content: center;
   flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .ts-404__cta .ts-btn { min-height: 44px; justify-content: center; }
 }

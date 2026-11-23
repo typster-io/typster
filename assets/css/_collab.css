@@ -35,7 +35,7 @@
   font: 600 11px/1 var(--font-sans, "Inter", system-ui, sans-serif);
   padding: 2px 5px;
   border-radius: 4px 4px 4px 0;
-  color: #fff;
+  color: var(--mk-presence-ink);
   white-space: nowrap;
   opacity: 0;
   transition: opacity 0.2s ease-in-out;

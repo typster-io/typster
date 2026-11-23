@@ -23,9 +23,8 @@
 </div>
 
 <%!-- How it works ──────────────────────────────────────────────────── --%>
-<section class="mk-section mk-hiw-section">
+<section id="how-it-works" class="mk-section mk-hiw-section">
   <div class="mk-container">
-    <p class="mk-eyebrow mk-reveal">{gettext("landing.hiw.eyebrow")}</p>
     <h2 class="mk-section-h mk-reveal">{gettext("landing.hiw.h")}</h2>
     <div class="mk-hiw-steps mk-reveal-group">
       <div class="mk-hiw-step">
@@ -56,7 +55,6 @@
 <%!-- Features ─────────────────────────────────────────────────────── --%>
 <section id="features" class="mk-section mk-section-tinted">
   <div class="mk-container">
-    <p class="mk-eyebrow mk-reveal">{gettext("landing.features.eyebrow")}</p>
     <h2 class="mk-section-h mk-reveal">{gettext("landing.features.h")}</h2>
     <p class="mk-section-sub mk-reveal">
       {gettext("landing.features.sub")}
@@ -104,7 +102,6 @@
 
 <%!-- Keyboard band ────────────────────────────────────────────────── --%>
 <section class="mk-section mk-kb-band">
-  <p class="mk-eyebrow">{gettext("landing.kb.eyebrow")}</p>
   <h2 class="mk-section-h">{gettext("landing.kb.h")}</h2>
   <p class="mk-section-sub">
     {gettext("landing.kb.sub")}
@@ -154,7 +151,6 @@
 <%!-- Use cases ─────────────────────────────────────────────────────── --%>
 <section class="mk-section mk-usecase-section">
   <div class="mk-container">
-    <p class="mk-eyebrow mk-reveal">{gettext("landing.usecase.eyebrow")}</p>
     <h2 class="mk-section-h mk-reveal">{raw(gettext("landing.usecase.h"))}</h2>
     <div class="mk-usecase-grid mk-reveal-group">
       <.icon_card class="mk-usecase" icon_class="mk-usecase-icon" icon="graduation-cap">
@@ -192,9 +188,8 @@
 </section>
 
 <%!-- Roadmap ──────────────────────────────────────────────────────── --%>
-<section class="mk-section mk-section-tinted">
+<section id="roadmap" class="mk-section mk-section-tinted">
   <div class="mk-container">
-    <p class="mk-eyebrow mk-reveal">{gettext("landing.roadmap.eyebrow")}</p>
     <h2 class="mk-section-h mk-reveal">{raw(gettext("landing.roadmap.h"))}</h2>
     <p class="mk-section-sub mk-reveal">
       {gettext("landing.roadmap.sub")}
@@ -264,12 +259,11 @@
 <%!-- FAQ ─────────────────────────────────────────────────────────── --%>
 <section id="faq" class="mk-section">
   <div class="mk-container">
-    <p class="mk-eyebrow mk-reveal">{gettext("landing.faq.eyebrow")}</p>
     <h2 class="mk-section-h mk-reveal">{gettext("landing.faq.h")}</h2>
     <div class="mk-faq mk-reveal-group">
       <details class="mk-faq-item">
         <summary>
-          {gettext("landing.faq.q1")} <span class="mk-faq-icon" aria-hidden="true"></span>
+          {gettext("landing.faq.q1")} <.icon name="hero-plus" class="mk-faq-icon" />
         </summary>
         <p>
           {gettext("landing.faq.a1")}
@@ -277,7 +271,7 @@
       </details>
       <details class="mk-faq-item">
         <summary>
-          {gettext("landing.faq.q2")} <span class="mk-faq-icon" aria-hidden="true"></span>
+          {gettext("landing.faq.q2")} <.icon name="hero-plus" class="mk-faq-icon" />
         </summary>
         <p>
           {gettext("landing.faq.a2")}
@@ -285,7 +279,7 @@
       </details>
       <details class="mk-faq-item">
         <summary>
-          {gettext("landing.faq.q3")} <span class="mk-faq-icon" aria-hidden="true"></span>
+          {gettext("landing.faq.q3")} <.icon name="hero-plus" class="mk-faq-icon" />
         </summary>
         <p>
           {raw(gettext("landing.faq.a3"))}
@@ -293,7 +287,7 @@
       </details>
       <details class="mk-faq-item">
         <summary>
-          {gettext("landing.faq.q4")} <span class="mk-faq-icon" aria-hidden="true"></span>
+          {gettext("landing.faq.q4")} <.icon name="hero-plus" class="mk-faq-icon" />
         </summary>
         <p>
           {gettext("landing.faq.a4")}
@@ -301,7 +295,7 @@
       </details>
       <details class="mk-faq-item">
         <summary>
-          {gettext("landing.faq.q5")} <span class="mk-faq-icon" aria-hidden="true"></span>
+          {gettext("landing.faq.q5")} <.icon name="hero-plus" class="mk-faq-icon" />
         </summary>
         <p>
           {gettext("landing.faq.a5")}
@@ -309,7 +303,7 @@
       </details>
       <details class="mk-faq-item">
         <summary>
-          {gettext("landing.faq.q6")} <span class="mk-faq-icon" aria-hidden="true"></span>
+          {gettext("landing.faq.q6")} <.icon name="hero-plus" class="mk-faq-icon" />
         </summary>
         <p>
           {gettext("landing.faq.a6")}
@@ -343,22 +337,15 @@
         <h5>{gettext("landing.foot.product")}</h5>
         <a href="#features">{gettext("landing.foot.features")}</a>
         <a href="#pricing">{gettext("landing.foot.pricing")}</a>
-        <a href="#">{gettext("landing.foot.changelog")}</a>
-        <a href="#">{gettext("landing.foot.roadmap")}</a>
+        <a href="#roadmap">{gettext("landing.foot.roadmap")}</a>
       </div>
       <div class="mk-foot-col">
         <h5>{gettext("landing.foot.resources")}</h5>
-        <a href="https://typst.app/docs" target="_blank">{gettext("landing.foot.docs")}</a>
-        <a href="#">{gettext("landing.foot.guide")}</a>
-        <a href="#">{gettext("landing.foot.templates")}</a>
-        <a href="#">{gettext("landing.foot.status")}</a>
-      </div>
-      <div class="mk-foot-col">
-        <h5>{gettext("landing.foot.company")}</h5>
-        <a href="#">{gettext("landing.foot.about")}</a>
-        <a href="#">{gettext("landing.foot.blog")}</a>
-        <a href="#">{gettext("landing.foot.contact")}</a>
-        <a href="#">{gettext("landing.foot.privacy")}</a>
+        <a href="https://typst.app/docs" target="_blank" rel="noreferrer">
+          {gettext("landing.foot.docs")}
+        </a>
+        <a href="#how-it-works">{gettext("landing.foot.guide")}</a>
+        <.link href={~p"/projects#templates-panel"}>{gettext("landing.foot.templates")}</.link>
       </div>
     </div>
   </div>

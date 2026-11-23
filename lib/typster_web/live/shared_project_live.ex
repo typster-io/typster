@@ -131,7 +131,7 @@ defmodule TypsterWeb.SharedProjectLive do
       ]}>
         <div class="embed-bar">
           <span class="t-glyph ts-serif">T</span>
-          <span class="slug truncate">{@project.name}</span>
+          <span class="slug truncate" title={@project.name}>{@project.name}</span>
           <span :if={@entry} class="file truncate">· {@entry.path}</span>
           <span class="spacer"></span>
           <%!-- Copy is the visitor's main action when the owner allows it, so
@@ -239,7 +239,15 @@ defmodule TypsterWeb.SharedProjectLive do
           phx-window-keydown="close_fork"
           phx-key="escape"
         >
-          <div class="fk-modal" phx-click-away="close_fork">
+          <.focus_wrap
+            id="shared-fork-dialog"
+            class="fk-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="shared-fork-title"
+            phx-click-away="close_fork"
+            phx-remove={JS.focus(to: "#shared-fork-open")}
+          >
             <div
               :if={@fork_busy}
               id="shared-fork-progress"
@@ -249,7 +257,7 @@ defmodule TypsterWeb.SharedProjectLive do
             </div>
             <div class="fk-head">
               <div class="t">
-                <div class="ttl">{gettext("share.join.fork_title")}</div>
+                <h2 class="ttl" id="shared-fork-title">{gettext("share.join.fork_title")}</h2>
                 <div :if={@current_scope && @current_scope.user} class="sub">
                   {gettext("share.join.fork_sub")}
                 </div>
@@ -272,12 +280,15 @@ defmodule TypsterWeb.SharedProjectLive do
                 phx-submit="fork"
               >
                 <div class="fk-body">
-                  <div class="fk-label">{gettext("share.join.fork_name")}</div>
+                  <label class="fk-label" for={@fork_form[:name].id}>
+                    {gettext("share.join.fork_name")}
+                  </label>
                   <.input
                     field={@fork_form[:name]}
                     type="text"
                     class={if(@fork_error, do: "w-full input invalid", else: "w-full input")}
                     aria-invalid={to_string(@fork_error != nil)}
+                    aria-describedby={@fork_error && "shared-fork-error"}
                     phx-hook="SelectOnMount"
                     disabled={@fork_busy != nil}
                     autofocus
@@ -363,7 +374,7 @@ defmodule TypsterWeb.SharedProjectLive do
               </div>
               <div class="fk-anon-note">{gettext("share.fork.anon_note")}</div>
             <% end %>
-          </div>
+          </.focus_wrap>
         </div>
 
         <section :if={show_source?(@scope_kind)} class="embed-source">

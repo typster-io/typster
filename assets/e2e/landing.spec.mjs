@@ -31,10 +31,33 @@ test("the FAQ row opens from its padding and closes with the keyboard", async ({
   await question.click({ position: { x: 6, y: 6 } })
   await expect(answer).toBeVisible()
   const marker = question.locator(".mk-faq-icon")
-  await expect(marker).toHaveCSS("content", '"−"', { pseudo: "before" })
+  await expect.poll(() => marker.evaluate(el => getComputedStyle(el).transform)).not.toBe("none")
   await page.keyboard.press("Space")
   await expect(answer).toBeHidden()
-  await expect(marker).toHaveCSS("content", '"+"', { pseudo: "before" })
+  await expect(marker).toHaveCSS("transform", "none")
+})
+
+test("the footer retains only mapped destinations", async ({ page }) => {
+  await page.goto("/")
+
+  const links = page.locator(".mk-foot a")
+  await expect(links).toHaveCount(6)
+
+  await expect.poll(() => links.evaluateAll(items => items.map(link => link.getAttribute("href")))).toEqual([
+    "#features",
+    "#pricing",
+    "#roadmap",
+    "https://typst.app/docs",
+    "#how-it-works",
+    "/projects#templates-panel",
+  ])
+
+  for (const target of ["#features", "#pricing", "#roadmap", "#how-it-works"]) {
+    await expect(page.locator(target)).toHaveCount(1)
+  }
+
+  await page.locator('.mk-foot a[href="/projects#templates-panel"]').click()
+  await expect(page).toHaveURL(/\/users\/log-in#templates-panel$/)
 })
 
 for (const locale of ["en", "ru"]) {
@@ -54,8 +77,8 @@ for (const locale of ["en", "ru"]) {
     }
 
     await page.setViewportSize({ width: 320, height: 700 })
-    for (const card of await cards.all()) {
-      const action = card.getByRole("link")
+    for (let index = 0; index < await cards.count(); index++) {
+      const action = cards.nth(index).getByRole("link")
       await action.scrollIntoViewIfNeeded()
       await expect(action).toBeInViewport({ ratio: 1 })
     }

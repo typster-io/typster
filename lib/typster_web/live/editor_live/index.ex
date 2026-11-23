@@ -80,7 +80,7 @@ defmodule TypsterWeb.EditorLive.Index do
      |> assign(:collapsed_dirs, MapSet.new())
      |> assign(:assets_open, true)
      |> assign(:show_palette, false)
-     |> assign(:palette_query, "")
+     |> assign(:palette_form, to_form(%{"value" => ""}))
      |> assign(:show_share, false)
      |> assign(:share_tab, "link")
      |> assign(:share_link, nil)
@@ -255,7 +255,7 @@ defmodule TypsterWeb.EditorLive.Index do
 
   @impl true
   def handle_event("open_palette", _params, socket) do
-    {:noreply, assign(socket, show_palette: true, palette_query: "")}
+    {:noreply, assign(socket, show_palette: true, palette_form: to_form(%{"value" => ""}))}
   end
 
   @impl true
@@ -265,7 +265,7 @@ defmodule TypsterWeb.EditorLive.Index do
 
   @impl true
   def handle_event("filter_palette", %{"value" => query}, socket) do
-    {:noreply, assign(socket, :palette_query, query)}
+    {:noreply, assign(socket, :palette_form, to_form(%{"value" => query}))}
   end
 
   @impl true
@@ -443,7 +443,11 @@ defmodule TypsterWeb.EditorLive.Index do
     file = Files.get_file!(scope, file_id)
 
     if Files.editable_file?(file) do
-      {:noreply, socket |> refresh_tree() |> open_file(file, "select")}
+      {:noreply,
+       socket
+       |> refresh_tree()
+       |> open_file(file, "select")
+       |> push_event("editor_panel", %{panel: "source"})}
     else
       {:noreply, put_flash(socket, :error, gettext("editor.flash.binary_asset"))}
     end
@@ -756,7 +760,8 @@ defmodule TypsterWeb.EditorLive.Index do
            language: editor_language(file),
            reason: "create"
          })
-         |> push_event("content_updated", %{content: content})}
+         |> push_event("content_updated", %{content: content})
+         |> push_event("editor_panel", %{panel: "source"})}
 
       {:error, changeset} ->
         message =
@@ -1245,18 +1250,20 @@ defmodule TypsterWeb.EditorLive.Index do
 
   defp perm_card(assigns) do
     ~H"""
-    <div
+    <button
+      type="button"
+      aria-pressed={to_string(@active)}
       class={["perm-card", "tone-#{@tone}", @active && "active"]}
       phx-click="share_scope"
       phx-value-scope={@scope}
     >
-      <div class="ic"><.icon name={@icon} class="size-4" /></div>
-      <div class="body">
-        <div class="h">{@title}<span :if={@badge} class="badge">{@badge}</span></div>
-        <div class="d">{@desc}</div>
-      </div>
-      <div class="radio"></div>
-    </div>
+      <span class="ic"><.icon name={@icon} class="size-4" /></span>
+      <span class="body">
+        <span class="h">{@title}<span :if={@badge} class="badge">{@badge}</span></span>
+        <span class="d">{@desc}</span>
+      </span>
+      <span class="radio"></span>
+    </button>
     """
   end
 
@@ -1272,7 +1279,9 @@ defmodule TypsterWeb.EditorLive.Index do
         <div class="h">{@title}</div>
         <div :if={@desc} class="d">{@desc}</div>
       </div>
-      <button type="button" class="cta">{gettext("share.upgrade.cta")}</button>
+      <a href={~p"/#pricing"} target="_blank" rel="noopener" class="cta">
+        {gettext("share.upgrade.cta")}
+      </a>
     </div>
     """
   end
@@ -1301,7 +1310,10 @@ defmodule TypsterWeb.EditorLive.Index do
   # A toggle chip in the embed Components group. Locked chips are Pro-gated.
   defp cfg_chip(assigns) do
     ~H"""
-    <div
+    <button
+      type="button"
+      aria-pressed={to_string(@on and !@locked)}
+      disabled={@locked}
       class={["cfg-chip", (@on and !@locked) && "on", @locked && "locked"]}
       phx-click="embed_toggle"
       phx-value-key={@key}
@@ -1311,7 +1323,7 @@ defmodule TypsterWeb.EditorLive.Index do
         <.icon :if={!@locked and @on} name="hero-check-solid" class="size-3.5" />
       </span>
       {@label}<span :if={@locked} class="pro-badge">PRO</span>
-    </div>
+    </button>
     """
   end
 
@@ -1323,15 +1335,18 @@ defmodule TypsterWeb.EditorLive.Index do
   defp cfg_seg(assigns) do
     ~H"""
     <div class="cfg-seg">
-      <div
+      <button
         :for={o <- @opts}
+        type="button"
+        aria-pressed={to_string(@value == o.v and !o[:locked])}
+        disabled={o[:locked]}
         class={["opt", (@value == o.v and !o[:locked]) && "active", o[:locked] && "locked"]}
         phx-click="embed_set"
         phx-value-key={@key}
         phx-value-val={o.v}
       >
         {o.label}<span :if={o[:locked]} class="pro-badge">PRO</span>
-      </div>
+      </button>
     </div>
     """
   end

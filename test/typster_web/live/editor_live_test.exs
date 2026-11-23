@@ -272,7 +272,7 @@ defmodule TypsterWeb.EditorLiveTest do
 
       # Selecting from the tree re-reads them too.
       {:ok, _} = Typster.Files.update_file_content(scope, ch1, "Beavers.")
-      view |> element("#select-file-#{ch1.id}") |> render_click()
+      view |> element("#select-file-#{ch1.id} .ts-tree__open") |> render_click()
 
       assert project_sources(view)["ch1.typ"] == "Beavers."
     end

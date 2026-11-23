@@ -88,6 +88,30 @@
   }
 }
 
+/* A shared keyboard indicator for interactive chrome, including icon-only actions. */
+:where(.mk-body, .ts-app, .share-public, .ts-404) :where(a, button, summary, select, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--mk-pri);
+  outline-offset: 2px;
+}
+
+:where(input, textarea) { caret-color: var(--mk-pri); }
+
+.ts-field-error {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mk-sp-1);
+  margin-top: var(--mk-sp-1);
+  color: var(--mk-error-h);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ts-field-error > span { align-self: flex-start; margin-top: 2px; }
+:is(.ts-input, .auth-input)[aria-invalid="true"] { border-color: var(--mk-error); }
+:is(.ts-input, .auth-input)[aria-invalid="true"]:focus {
+  border-color: var(--mk-error);
+  box-shadow: 0 0 0 3px var(--mk-error-50);
+}
+
 /* ── Page Texture ──────────────────────────────────────────────────────── */
 
 @layer effects {

@@ -80,6 +80,7 @@
             collaborators: only the owner can manage sharing (enforced server-side). --%>
       <button
         type="button"
+        id="editor-share-button"
         class={["ts-btn ts-btn--ghost ts-btn--sm ts-tb__share", !@owner? && "is-inactive"]}
         phx-click={@owner? && "open_share"}
         disabled={!@owner?}
@@ -130,6 +131,15 @@
           </button>
       <% end %>
 
+      <div
+        id="editor-save-status-mobile"
+        class={"ts-savestat ts-savestat--#{@save_status} ts-tb__mobile-save"}
+        role="status"
+        aria-label={save_status_label(@save_status)}
+      >
+        <span class="ts-savestat__dot"></span>
+      </div>
+
       <span :if={@collaborators != []} class="ts-tb__div"></span>
       <div
         :if={@collaborators != []}
@@ -172,7 +182,7 @@
           <button
             type="button"
             class="ts-tb__avatar"
-            phx-click={JS.toggle(to: "#tb-account-menu")}
+            popovertarget="tb-account-menu"
             aria-label={gettext("editor.topbar.account")}
           >
             <span>{user_initials(@current_scope)}</span>
@@ -180,8 +190,9 @@
           </button>
           <div
             id="tb-account-menu"
-            class="ts-tb__menu hidden"
-            phx-click-away={JS.hide(to: "#tb-account-menu")}
+            class="ts-tb__menu"
+            popover="auto"
+            aria-label={gettext("editor.topbar.account")}
           >
             <div class="ts-tb__menu-who">
               <div class="ts-tb__menu-name">{user_display_name(@current_scope)}</div>
@@ -191,13 +202,28 @@
             </div>
             <div class="ts-tb__menu-label">{gettext("editor.topbar.appearance")}</div>
             <div class="ts-tb__menu-segs">
-              <button type="button" class="ts-tb__menu-seg" onclick="setMkTheme('light')">
+              <button
+                type="button"
+                class="ts-tb__menu-seg"
+                phx-click={JS.dispatch("phx:set-theme")}
+                data-phx-theme="light"
+              >
                 <i data-lucide="sun" aria-hidden="true"></i> {gettext("layout.theme.light")}
               </button>
-              <button type="button" class="ts-tb__menu-seg" onclick="setMkTheme('dark')">
+              <button
+                type="button"
+                class="ts-tb__menu-seg"
+                phx-click={JS.dispatch("phx:set-theme")}
+                data-phx-theme="dark"
+              >
                 <i data-lucide="moon" aria-hidden="true"></i> {gettext("layout.theme.dark")}
               </button>
-              <button type="button" class="ts-tb__menu-seg" onclick="setMkTheme('system')">
+              <button
+                type="button"
+                class="ts-tb__menu-seg"
+                phx-click={JS.dispatch("phx:set-theme")}
+                data-phx-theme="system"
+              >
                 {gettext("layout.theme.system")}
               </button>
             </div>
@@ -217,6 +243,50 @@
       </div>
     </div>
 
+    <%!-- On narrow screens the editor becomes a single, deliberate workspace.
+          The hook keeps these tabs keyboard-operable and asks CodeMirror to
+          measure itself after Source becomes visible. --%>
+    <nav
+      id="editor-panel-switcher"
+      class="ts-editor__switcher"
+      role="tablist"
+      aria-label={gettext("editor.mobile_panels")}
+      phx-hook="EditorPanelSwitcher"
+      phx-update="ignore"
+    >
+      <button
+        type="button"
+        id="editor-panel-files"
+        data-editor-panel="files"
+        role="tab"
+        aria-selected="false"
+        aria-controls="editor-sidebar"
+      >
+        <.icon name="hero-folder" class="size-4" /> {gettext("editor.files")}
+      </button>
+      <button
+        type="button"
+        id="editor-panel-source"
+        class="is-active"
+        data-editor-panel="source"
+        role="tab"
+        aria-selected="true"
+        aria-controls="editor-source"
+      >
+        <.icon name="hero-code-bracket" class="size-4" /> {gettext("editor.source")}
+      </button>
+      <button
+        type="button"
+        id="editor-panel-preview"
+        data-editor-panel="preview"
+        role="tab"
+        aria-selected="false"
+        aria-controls="editor-preview"
+      >
+        <.icon name="hero-eye" class="size-4" /> {gettext("editor.preview")}
+      </button>
+    </nav>
+
     <%!-- Three-pane window --%>
     <div class="ts-editor__body">
       <div class="ts-window ts-editor__panes">
@@ -224,6 +294,8 @@
         <aside
           class="ts-side"
           id="editor-sidebar"
+          role="tabpanel"
+          aria-labelledby="editor-panel-files"
           phx-hook="LucideIcons"
         >
           <%!-- Shown by CSS while a file from the desktop hovers the window. --%>
@@ -519,7 +591,13 @@
         </aside>
 
         <%!-- Source pane: tab bar + formatting toolbar + CodeMirror --%>
-        <section class="ts-source">
+        <section
+          class="ts-source"
+          id="editor-source"
+          role="tabpanel"
+          aria-labelledby="editor-panel-source"
+          aria-label={gettext("editor.source")}
+        >
           <.form id="dropped-upload-form" for={%{}} phx-change="validate_dropped" class="hidden">
             <.live_file_input upload={@uploads.dropped} />
           </.form>
@@ -672,7 +750,12 @@
             </h3>
             <p class="ts-emptystate__sub">{gettext("editor.empty.sub")}</p>
             <div class="ts-emptystate__actions">
-              <button type="button" phx-click="new_file" class="ts-btn ts-btn--primary ts-btn--sm">
+              <button
+                type="button"
+                phx-click="new_file"
+                class="ts-btn ts-btn--primary ts-btn--sm"
+                data-editor-open-files
+              >
                 <.icon name="hero-plus" class="size-3" /> {gettext("editor.empty.new_file")}
               </button>
               <button
@@ -688,7 +771,13 @@
         </section>
 
         <%!-- Preview pane --%>
-        <section class="ts-preview">
+        <section
+          class="ts-preview"
+          id="editor-preview"
+          role="tabpanel"
+          aria-labelledby="editor-panel-preview"
+          aria-label={gettext("editor.preview")}
+        >
           <div class="ts-preview__bar">
             <span>{gettext("editor.preview")}</span>
             <%= cond do %>
@@ -947,132 +1036,149 @@
   <div
     :if={@show_palette}
     class="ts-overlay"
-    phx-click="close_palette"
-    phx-window-keydown="close_palette"
+    phx-window-keydown={JS.focus(to: ".ts-tb__omni") |> JS.push("close_palette")}
     phx-key="Escape"
   >
-    <div id="command-palette" phx-hook="Palette" class="ts-palette" phx-click="">
-      <div class="ts-palette__input">
-        <.icon name="hero-magnifying-glass" class="size-4" />
-        <input
-          id="palette-input"
-          name="query"
-          value={@palette_query}
-          phx-keyup="filter_palette"
-          phx-debounce="80"
-          placeholder={gettext("editor.palette.placeholder")}
-          autocomplete="off"
-        />
-        <span class="ts-kbd">ESC</span>
+    <.focus_wrap
+      id="command-palette"
+      class="ts-palette"
+      role="dialog"
+      aria-modal="true"
+      aria-label={gettext("editor.command_open")}
+      phx-click-away={JS.focus(to: ".ts-tb__omni") |> JS.push("close_palette")}
+    >
+      <div id="palette-controls" phx-hook="Palette">
+        <.form
+          for={@palette_form}
+          id="palette-search"
+          class="ts-palette__input"
+          phx-change="filter_palette"
+          phx-submit="filter_palette"
+        >
+          <.icon name="hero-magnifying-glass" class="size-4" />
+          <.input
+            id="palette-input"
+            field={@palette_form[:value]}
+            type="text"
+            class="w-full"
+            phx-debounce="80"
+            aria-label={gettext("editor.palette.placeholder")}
+            placeholder={gettext("editor.palette.placeholder")}
+            autocomplete="off"
+          />
+          <span class="ts-kbd">ESC</span>
+        </.form>
+        <% query = @palette_form[:value].value %>
+        <div class="ts-palette__list">
+          <p class="ts-palette__empty" role="status">{gettext("editor.palette.no_matches")}</p>
+          <div
+            :if={
+              palette_match?(query, gettext("editor.palette.compile")) or
+                palette_match?(query, gettext("editor.palette.settings"))
+            }
+            class="ts-palette__group"
+          >
+            {gettext("editor.palette.suggested")}
+          </div>
+          <button
+            :if={palette_match?(query, gettext("editor.palette.compile"))}
+            type="button"
+            class="ts-palette__item"
+            phx-click={
+              JS.dispatch("phx:editor-command", detail: %{cmd: "compile"})
+              |> JS.push("close_palette")
+            }
+          >
+            <.icon name="hero-play" class="size-4" />
+            <span>{gettext("editor.palette.compile")}</span>
+            <span class="ts-kbd ts-kbd--combo">
+              <span class="ts-mac" aria-hidden="true"><i data-lucide="command"></i></span>
+              <span class="ts-other">Ctrl</span>
+              <i data-lucide="corner-down-left" aria-hidden="true"></i>
+            </span>
+          </button>
+          <button
+            :if={palette_match?(query, gettext("editor.palette.settings"))}
+            type="button"
+            class="ts-palette__item"
+            phx-click={JS.navigate(~p"/users/settings")}
+          >
+            <.icon name="hero-cog-6-tooth" class="size-4" />
+            <span>{gettext("editor.palette.settings")}</span>
+          </button>
+
+          <div :if={palette_files(@file_tree, query) != []} class="ts-palette__group">
+            {gettext("editor.palette.files")}
+          </div>
+          <button
+            :for={file <- palette_files(@file_tree, query)}
+            type="button"
+            class="ts-palette__item"
+            phx-click={
+              JS.push("select_file", value: %{"file-id" => file.id})
+              |> JS.push("close_palette")
+            }
+          >
+            <.icon name="hero-document" class="size-4" />
+            <span title={file.path}>{file.path}</span>
+          </button>
+
+          <div
+            :if={palette_headings(@outline_items, query) != []}
+            class="ts-palette__group"
+          >
+            {gettext("editor.palette.headings")}
+          </div>
+          <button
+            :for={heading <- palette_headings(@outline_items, query)}
+            type="button"
+            class="ts-palette__item"
+            phx-click={
+              JS.dispatch("phx:editor-command", detail: %{cmd: "goto", line: heading.line})
+              |> JS.push("close_palette")
+            }
+          >
+            <.icon name="hero-hashtag" class="size-4" />
+            <span :if={heading.num != ""} class="ts-palette__dim">{heading.num}</span>
+            <span>{heading.text}</span>
+          </button>
+
+          <div
+            :if={
+              palette_match?(query, gettext("editor.palette.equation")) or
+                palette_match?(query, gettext("editor.palette.table"))
+            }
+            class="ts-palette__group"
+          >
+            {gettext("editor.palette.insert")}
+          </div>
+          <button
+            :if={palette_match?(query, gettext("editor.palette.equation"))}
+            type="button"
+            class="ts-palette__item"
+            phx-click={
+              JS.dispatch("phx:editor-command", detail: %{cmd: "math"})
+              |> JS.push("close_palette")
+            }
+          >
+            <.icon name="hero-variable" class="size-4" />
+            <span>{gettext("editor.palette.equation")}</span>
+          </button>
+          <button
+            :if={palette_match?(query, gettext("editor.palette.table"))}
+            type="button"
+            class="ts-palette__item"
+            phx-click={
+              JS.dispatch("phx:editor-command", detail: %{cmd: "table"})
+              |> JS.push("close_palette")
+            }
+          >
+            <.icon name="hero-table-cells" class="size-4" />
+            <span>{gettext("editor.palette.table")}</span>
+          </button>
+        </div>
       </div>
-      <div class="ts-palette__list">
-        <div
-          :if={
-            palette_match?(@palette_query, gettext("editor.palette.compile")) or
-              palette_match?(@palette_query, gettext("editor.palette.settings"))
-          }
-          class="ts-palette__group"
-        >
-          {gettext("editor.palette.suggested")}
-        </div>
-        <button
-          :if={palette_match?(@palette_query, gettext("editor.palette.compile"))}
-          type="button"
-          class="ts-palette__item"
-          phx-click={
-            JS.dispatch("phx:editor-command", detail: %{cmd: "compile"})
-            |> JS.push("close_palette")
-          }
-        >
-          <.icon name="hero-play" class="size-4" />
-          <span>{gettext("editor.palette.compile")}</span>
-          <span class="ts-kbd ts-kbd--combo">
-            <span class="ts-mac" aria-hidden="true"><i data-lucide="command"></i></span>
-            <span class="ts-other">Ctrl</span>
-            <i data-lucide="corner-down-left" aria-hidden="true"></i>
-          </span>
-        </button>
-        <button
-          :if={palette_match?(@palette_query, gettext("editor.palette.settings"))}
-          type="button"
-          class="ts-palette__item"
-          phx-click={JS.navigate(~p"/users/settings")}
-        >
-          <.icon name="hero-cog-6-tooth" class="size-4" />
-          <span>{gettext("editor.palette.settings")}</span>
-        </button>
-
-        <div :if={palette_files(@file_tree, @palette_query) != []} class="ts-palette__group">
-          {gettext("editor.palette.files")}
-        </div>
-        <button
-          :for={file <- palette_files(@file_tree, @palette_query)}
-          type="button"
-          class="ts-palette__item"
-          phx-click={
-            JS.push("select_file", value: %{"file-id" => file.id})
-            |> JS.push("close_palette")
-          }
-        >
-          <.icon name="hero-document" class="size-4" />
-          <span>{file.path}</span>
-        </button>
-
-        <div
-          :if={palette_headings(@outline_items, @palette_query) != []}
-          class="ts-palette__group"
-        >
-          {gettext("editor.palette.headings")}
-        </div>
-        <button
-          :for={heading <- palette_headings(@outline_items, @palette_query)}
-          type="button"
-          class="ts-palette__item"
-          phx-click={
-            JS.dispatch("phx:editor-command", detail: %{cmd: "goto", line: heading.line})
-            |> JS.push("close_palette")
-          }
-        >
-          <.icon name="hero-hashtag" class="size-4" />
-          <span :if={heading.num != ""} class="ts-palette__dim">{heading.num}</span>
-          <span>{heading.text}</span>
-        </button>
-
-        <div
-          :if={
-            palette_match?(@palette_query, gettext("editor.palette.equation")) or
-              palette_match?(@palette_query, gettext("editor.palette.table"))
-          }
-          class="ts-palette__group"
-        >
-          {gettext("editor.palette.insert")}
-        </div>
-        <button
-          :if={palette_match?(@palette_query, gettext("editor.palette.equation"))}
-          type="button"
-          class="ts-palette__item"
-          phx-click={
-            JS.dispatch("phx:editor-command", detail: %{cmd: "math"})
-            |> JS.push("close_palette")
-          }
-        >
-          <.icon name="hero-variable" class="size-4" />
-          <span>{gettext("editor.palette.equation")}</span>
-        </button>
-        <button
-          :if={palette_match?(@palette_query, gettext("editor.palette.table"))}
-          type="button"
-          class="ts-palette__item"
-          phx-click={
-            JS.dispatch("phx:editor-command", detail: %{cmd: "table"})
-            |> JS.push("close_palette")
-          }
-        >
-          <.icon name="hero-table-cells" class="size-4" />
-          <span>{gettext("editor.palette.table")}</span>
-        </button>
-      </div>
-    </div>
+    </.focus_wrap>
   </div>
 
   <%!-- Share modal --%>
@@ -1083,19 +1189,30 @@
     phx-window-keydown="close_share"
     phx-key="Escape"
   >
-    <div class="share-shell" id="share-modal" phx-click="">
+    <.focus_wrap
+      class="share-shell"
+      id="share-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="share-title"
+      phx-click=""
+      phx-mounted={JS.focus(to: "#share-close")}
+      phx-remove={JS.focus(to: "#editor-share-button")}
+    >
       <div class="share-head">
         <div>
-          <div class="ttl">
-            {gettext("share.title")} <span class="proj">{@project.name}</span>
-          </div>
+          <h2 class="ttl" id="share-title">
+            {gettext("share.title")}
+            <span class="proj" title={@project.name}>{@project.name}</span>
+          </h2>
           <div class="sub">{gettext("share.subtitle")}</div>
         </div>
-        <div style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+        <div class="share-head__actions">
           <span class="pro-badge subtle">{plan_label(@current_scope)}</span>
           <button
             type="button"
             class="x"
+            id="share-close"
             phx-click="close_share"
             aria-label={gettext("common.close")}
           >
@@ -1116,6 +1233,7 @@
           }
           type="button"
           class={["tab", @share_tab == id && "active"]}
+          aria-pressed={to_string(@share_tab == id)}
           phx-click="share_tab"
           phx-value-tab={id}
         >
@@ -1126,11 +1244,11 @@
         </button>
       </div>
 
-      <div class="share-body">
+      <div class="share-body" id={"share-body-#{@share_tab}"}>
         <%!-- People --%>
         <div :if={@share_tab == "people"}>
           <div class="share-section">
-            <div class="label">{gettext("share.people.invite")}</div>
+            <label class="label" for="share-invite-email">{gettext("share.people.invite")}</label>
             <.form
               for={@invite_form}
               id="invite-form"
@@ -1140,6 +1258,7 @@
               <div class="field">
                 <.icon name="hero-at-symbol" class="size-3.5" />
                 <input
+                  id="share-invite-email"
                   name="invite[email]"
                   type="email"
                   value={@invite_form[:email].value}
@@ -1148,11 +1267,15 @@
                   required
                 />
               </div>
-              <select name="invite[role]" class="role-select">
+              <select
+                name="invite[role]"
+                class="role-select"
+                aria-label={gettext("share.people.role_label")}
+              >
                 <option value="editor">{gettext("share.role.editor")}</option>
                 <option value="viewer">{gettext("share.role.viewer")}</option>
               </select>
-              <button type="submit" class="ts-btn ts-btn--primary" style="height: 36px;">
+              <button type="submit" class="ts-btn ts-btn--primary">
                 <.icon name="hero-paper-airplane" class="size-3" /> {gettext("share.people.send")}
               </button>
             </.form>
@@ -1165,7 +1288,7 @@
             </div>
             <div class="people-list">
               <div class="person-row">
-                <div class="av" style="background: var(--mk-pri);">
+                <div class="av owner">
                   {user_initials(@current_scope)}
                 </div>
                 <div class="meta">
@@ -1242,7 +1365,7 @@
           <% end %>
 
           <div class="share-section">
-            <div class="label">{gettext("share.link.perm_label")}</div>
+            <div id="share-permissions" class="label">{gettext("share.link.perm_label")}</div>
             <div class="perm-cards">
               <.perm_card
                 scope="read"
@@ -1261,16 +1384,12 @@
                 title={gettext("share.perm.output")}
                 desc={gettext("share.perm.output_desc")}
               />
-              <div
-                class={[
-                  "perm-card",
-                  "tone-write",
-                  !Features.can?(@current_scope, :share_write_scoped) && "gated",
-                  @share_write_preview && "active"
-                ]}
-                phx-click="share_scope"
-                phx-value-scope="write"
-              >
+              <div class={[
+                "perm-card",
+                "tone-write",
+                !Features.can?(@current_scope, :share_write_scoped) && "gated",
+                @share_write_preview && "active"
+              ]}>
                 <div class="ic">
                   <.icon
                     name={
@@ -1284,7 +1403,15 @@
                 </div>
                 <div class="body">
                   <div class="h">
-                    {gettext("share.perm.write")}
+                    <button
+                      type="button"
+                      class="perm-card__choose"
+                      phx-click="share_scope"
+                      phx-value-scope="write"
+                      aria-expanded={to_string(@share_write_preview)}
+                    >
+                      {gettext("share.perm.write")}
+                    </button>
                     <span
                       :if={!Features.can?(@current_scope, :share_write_scoped)}
                       class="pro-badge"
@@ -1322,39 +1449,48 @@
 
           <div class="share-section">
             <div class="label">{gettext("share.link.advanced")}</div>
-            <div
+            <button
+              type="button"
+              role="switch"
+              aria-checked={to_string(@share_link && @share_link.allow_download)}
               class={["toggle-row", @share_link && @share_link.allow_download && "on"]}
               phx-click="share_toggle_download"
             >
-              <div class="meta">
-                <div class="h">{gettext("share.adv.download")}</div>
-                <div class="d">{gettext("share.adv.download_sub")}</div>
-              </div>
-              <div class="switch"></div>
-            </div>
-            <div
+              <span class="meta">
+                <span class="h">{gettext("share.adv.download")}</span>
+                <span class="d">{gettext("share.adv.download_sub")}</span>
+              </span>
+              <span class="switch"></span>
+            </button>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={to_string(@share_link && @share_link.allow_fork)}
               id="share-toggle-fork"
               class={["toggle-row", @share_link && @share_link.allow_fork && "on"]}
               phx-click="share_toggle_fork"
             >
-              <div class="meta">
-                <div class="h">{gettext("share.adv.fork")}</div>
-                <div class="d">{gettext("share.adv.fork_sub")}</div>
-              </div>
-              <div class="switch"></div>
-            </div>
+              <span class="meta">
+                <span class="h">{gettext("share.adv.fork")}</span>
+                <span class="d">{gettext("share.adv.fork_sub")}</span>
+              </span>
+              <span class="switch"></span>
+            </button>
             <%= if Features.can?(@current_scope, :share_open_collaboration) do %>
-              <div
+              <button
+                type="button"
+                role="switch"
+                aria-checked={to_string(@share_link && @share_link.open_edit)}
                 id="share-toggle-open-edit"
                 class={["toggle-row", @share_link && @share_link.open_edit && "on"]}
                 phx-click="share_toggle_open_edit"
               >
-                <div class="meta">
-                  <div class="h">{gettext("share.adv.open_edit")}</div>
-                  <div class="d">{gettext("share.adv.open_edit_sub")}</div>
-                </div>
-                <div class="switch"></div>
-              </div>
+                <span class="meta">
+                  <span class="h">{gettext("share.adv.open_edit")}</span>
+                  <span class="d">{gettext("share.adv.open_edit_sub")}</span>
+                </span>
+                <span class="switch"></span>
+              </button>
             <% else %>
               <div class="toggle-row" id="share-toggle-open-edit-locked">
                 <div class="meta">
@@ -1367,9 +1503,9 @@
               </div>
             <% end %>
             <div :if={!Features.can?(@current_scope, :share_advanced_link)} class="locked-section">
-              <button type="button" class="lock-shield">
+              <a href={~p"/#pricing"} target="_blank" rel="noopener" class="lock-shield">
                 <.icon name="hero-lock-closed" class="size-3" /> {gettext("share.upgrade.unlock")}
-              </button>
+              </a>
               <div class="locked-content">
                 <.toggle_row
                   label={gettext("share.adv.signin")}
@@ -1589,12 +1725,23 @@
       </div>
 
       <div class="share-foot">
-        <a class="learn">{gettext("share.learn")}</a>
+        <a :if={@share_tab == "link"} class="learn" href="#share-permissions">
+          {gettext("share.learn")}
+        </a>
+        <button
+          :if={@share_tab != "link"}
+          type="button"
+          class="learn"
+          phx-click="share_tab"
+          phx-value-tab="link"
+        >
+          {gettext("share.learn")}
+        </button>
         <span class="spacer"></span>
         <button type="button" class="done" phx-click="close_share">
           {gettext("common.done")}
         </button>
       </div>
-    </div>
+    </.focus_wrap>
   </div>
 </Layouts.app>

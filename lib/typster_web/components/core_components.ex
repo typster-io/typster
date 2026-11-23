@@ -162,8 +162,11 @@ defmodule TypsterWeb.CoreComponents do
   def input(%{field: %Phoenix.HTML.FormField{} = field} = assigns) do
     errors = if Phoenix.Component.used_input?(field), do: field.errors, else: []
 
+    id = assigns.id || field.id
+
     assigns
-    |> assign(field: nil, id: assigns.id || field.id)
+    |> assign(field: nil, id: id)
+    |> assign(:rest, error_attributes(assigns.rest, id, errors))
     |> assign(:errors, Enum.map(errors, &translate_error(&1)))
     |> assign_new(:name, fn -> if assigns.multiple, do: field.name <> "[]", else: field.name end)
     |> assign_new(:value, fn -> field.value end)
@@ -192,7 +195,7 @@ defmodule TypsterWeb.CoreComponents do
           />{@label}
         </span>
       </label>
-      <.error :for={msg <- @errors}>{msg}</.error>
+      <.field_errors :if={@errors != []} id={@id} errors={@errors} />
     </div>
     """
   end
@@ -213,7 +216,7 @@ defmodule TypsterWeb.CoreComponents do
           {Phoenix.HTML.Form.options_for_select(@options, @value)}
         </select>
       </label>
-      <.error :for={msg <- @errors}>{msg}</.error>
+      <.field_errors :if={@errors != []} id={@id} errors={@errors} />
     </div>
     """
   end
@@ -233,7 +236,7 @@ defmodule TypsterWeb.CoreComponents do
           {@rest}
         >{Phoenix.HTML.Form.normalize_value("textarea", @value)}</textarea>
       </label>
-      <.error :for={msg <- @errors}>{msg}</.error>
+      <.field_errors :if={@errors != []} id={@id} errors={@errors} />
     </div>
     """
   end
@@ -256,18 +259,28 @@ defmodule TypsterWeb.CoreComponents do
           {@rest}
         />
       </label>
-      <.error :for={msg <- @errors}>{msg}</.error>
+      <.field_errors :if={@errors != []} id={@id} errors={@errors} />
     </div>
     """
   end
 
-  # Helper used by inputs to generate form errors
-  defp error(assigns) do
+  defp error_attributes(rest, _id, []), do: rest
+
+  defp error_attributes(rest, id, _errors) do
+    description =
+      Enum.join(Enum.reject([rest[:"aria-describedby"], "#{id}-errors"], &is_nil/1), " ")
+
+    Map.merge(rest, %{:"aria-invalid" => "true", :"aria-describedby" => description})
+  end
+
+  defp field_errors(assigns) do
     ~H"""
-    <p class="mt-1.5 flex gap-2 items-center text-sm text-error">
-      <.icon name="hero-exclamation-circle" class="size-5" />
-      {render_slot(@inner_block)}
-    </p>
+    <div id={@id && "#{@id}-errors"}>
+      <p :for={message <- @errors} class="ts-field-error">
+        <.icon name="hero-exclamation-circle" class="size-4 shrink-0" />
+        {message}
+      </p>
+    </div>
     """
   end
 

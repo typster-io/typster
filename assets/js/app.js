@@ -46,6 +46,7 @@ const liveSocket = new LiveSocket("/live", Socket, {
     CodeMirror: Hooks.CodeMirror,
     Preview: Hooks.Preview,
     SaveStatus: Hooks.SaveStatus,
+    EditorPanelSwitcher: Hooks.EditorPanelSwitcher,
     PreviewZoom: Hooks.PreviewZoom,
     CommandPalette: Hooks.CommandPalette,
     OutlineList: Hooks.OutlineList,
@@ -86,21 +87,25 @@ const mkIcons = (root = document) => {
   createIcons({ icons: mkIconSet, root })
   root.querySelectorAll("svg[data-lucide]").forEach((svg) => svg.removeAttribute("data-lucide"))
 }
+// In-page section links keep the same document, so dismiss their navigation popover.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.("#mk-mobile-links a")
+  if (link) link.closest("[popover]").hidePopover()
+})
+
+// Restore keyboard focus even in browsers that leave focus on the document
+// when a visitor clicks a button inside an open popover.
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || event.defaultPrevented) return
+  const menu = document.querySelector("#mk-mobile-links:popover-open, #tb-account-menu:popover-open")
+  if (!menu) return
+  menu.hidePopover()
+  document.querySelector(`[popovertarget="${menu.id}"]`)?.focus()
+  event.preventDefault()
+})
+
 window.mkIcons = mkIcons
 mkIcons()
-
-// ── Set theme explicitly (account-menu appearance segments) ───────────────
-// Mirrors toggleMkTheme's persistence ("phx:theme" + data-theme on <html>).
-// "system" clears the override so the OS preference wins.
-window.setMkTheme = (theme) => {
-  if (theme === "system") {
-    localStorage.removeItem("phx:theme");
-    document.documentElement.removeAttribute("data-theme");
-  } else {
-    localStorage.setItem("phx:theme", theme);
-    document.documentElement.setAttribute("data-theme", theme);
-  }
-};
 
 // ── Theme toggle (view-transition pour reveal) ────────────────────────────
 // The button "pours" the next theme into the page: a round-shaped clip-path
@@ -113,10 +118,7 @@ window.toggleMkTheme = (btn) => {
     ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   const next = cur === "dark" ? "light" : "dark";
 
-  const apply = () => {
-    localStorage.setItem("phx:theme", next);
-    document.documentElement.setAttribute("data-theme", next);
-  };
+  const apply = () => window.setMkTheme(next);
 
   if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     apply(); return;
@@ -175,7 +177,7 @@ document.querySelector(".mk-demo-tabs")?.addEventListener("click", (event) => {
     button.setAttribute("aria-pressed", String(active))
     document.getElementById(button.getAttribute("aria-controls")).hidden = !active
   }
-})
+});
 
 // ── Marketing page animations ────────────────────────────────────────────
 (function initMotion() {

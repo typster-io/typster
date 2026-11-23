@@ -1,10 +1,10 @@
-<Layouts.app flash={@flash} current_scope={@current_scope}>
+<Layouts.app flash={@flash} current_scope={@current_scope} active_page={:projects}>
   <main class="ts-main">
     <div class="ts-page">
       <header class="ts-pagehead">
         <div>
-          <p class="ts-p ts-muted" style="margin-bottom: 6px;">
-            <.link navigate={~p"/projects"} style="color: var(--fg3);">
+          <p class="ts-breadcrumb">
+            <.link navigate={~p"/projects"}>
               {gettext("nav.projects")}
             </.link>
             &nbsp;/&nbsp;{@project.name}
@@ -22,8 +22,8 @@
       </header>
 
       <section class="ts-card">
-        <div class="ts-card__h">
-          <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div class="ts-card__h ts-card__h--split">
+          <div>
             <h3 class="ts-h3">{gettext("project.files")}</h3>
             <span class="ts-p ts-muted">
               {ngettext(
@@ -34,30 +34,24 @@
             </span>
           </div>
         </div>
-        <div class="ts-card__c" style="padding-top: 8px; padding-bottom: 8px;">
+        <div class="ts-card__c ts-card__c--compact">
           <%= if Enum.empty?(@file_tree) and Enum.empty?(@assets) do %>
-            <div class="ts-empty" style="border: none; padding: 24px 0;">
+            <div class="ts-empty ts-empty--plain">
               <p>{gettext("project.files.empty")}</p>
             </div>
           <% else %>
-            <ul id="project-files" class="ts-tree" style="padding-bottom: 0;">
+            <ul id="project-files" class="ts-tree ts-tree--project">
               <li :for={file <- @file_tree} class="ts-tree__item">
                 <.icon name="hero-document-text" class="size-3.5" />
-                <span
-                  class="flex-1"
-                  style="font-family: 'JetBrains Mono', monospace; font-size: 12px;"
-                >
+                <span class="ts-project-file__name">
                   {file.path}
                 </span>
                 <button
                   phx-click="delete_file"
                   phx-value-id={file.id}
-                  phx-confirm={gettext("project.file.delete.confirm")}
+                  data-confirm={gettext("project.file.delete.confirm")}
                   class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
                   aria-label={gettext("project.file.delete.label")}
-                  style="opacity: 0; transition: opacity 200ms;"
-                  onmouseenter="this.style.opacity='1'"
-                  onmouseleave="this.style.opacity='0'"
                 >
                   <.icon name="hero-trash" class="size-3" />
                 </button>
@@ -68,10 +62,7 @@
                 class="ts-tree__item is-disabled"
               >
                 <.icon name="hero-photo" class="size-3.5" />
-                <span
-                  class="flex-1"
-                  style="font-family: 'JetBrains Mono', monospace; font-size: 12px;"
-                >
+                <span class="ts-project-file__name">
                   {asset.filename}
                 </span>
                 <span class="ts-tree__pill">{asset.content_type}</span>
