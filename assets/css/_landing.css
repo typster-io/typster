@@ -146,12 +146,16 @@
 
 .mk-price-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--mk-sp-5);
   max-width: 980px;
   margin: 0 auto;
 }
 .mk-price {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   padding: 28px;
   position: relative;
 }
@@ -165,19 +169,19 @@
   left: 50%;
   transform: translateX(-50%);
   background: var(--mk-pri);
-  color: #fff;
+  color: var(--mk-bg);
   padding: 3px 12px;
   border-radius: 9999px;
   font: 600 11px 'Inter', sans-serif;
   white-space: nowrap;
 }
-.mk-price-name { font: 600 14px 'Inter', sans-serif; margin: 0 0 4px; color: var(--mk-fg); }
-.mk-price-desc { font: 13px 'Inter', sans-serif; color: var(--mk-fg3); margin: 0 0 24px; }
+.mk-price-name { font: 600 16px/1.5 'Inter', sans-serif; margin: 0 0 var(--mk-sp-1); color: var(--mk-fg); }
+.mk-price-desc { font: 14px/1.5 'Inter', sans-serif; color: var(--mk-fg3); margin: 0 0 var(--mk-sp-6); }
 .mk-price-amt {
   font: 700 44px/1 'Inter', sans-serif;
   letter-spacing: -.03em;
   color: var(--mk-fg);
-  margin: 0 0 6px;
+  margin: 0 0 var(--mk-sp-5);
 }
 .mk-price-amt small {
   font: 500 13px 'Inter', sans-serif;
@@ -185,22 +189,30 @@
   letter-spacing: 0;
   margin-left: 5px;
 }
+.mk-price .mk-btn {
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: var(--mk-sp-2) var(--mk-sp-3);
+  white-space: normal;
+  text-align: center;
+}
 .mk-price-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
   list-style: none;
   padding: 0;
-  margin: 22px 0 0;
+  margin: var(--mk-sp-6) 0 0;
 }
 .mk-price-list li {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  font: 14px 'Inter', sans-serif;
+  align-items: flex-start;
+  gap: var(--mk-sp-2);
+  font: 14px/1.5 'Inter', sans-serif;
   color: var(--mk-fg2);
 }
-.mk-price-check { color: var(--mk-pri); flex-shrink: 0; font-weight: 700; }
+.mk-price-check { color: var(--mk-pri); width: 1em; height: 1em; flex-shrink: 0; margin-top: .25em; }
 
 /* ── FAQ ────────────────────────────────────────────────────────────────── */
 
@@ -537,7 +549,8 @@
   .mk-demo-preview { padding: var(--mk-sp-4); }
   .mk-demo-preview .mk-mock-pdf-page { height: auto; min-height: 18rem; padding: var(--mk-sp-6); }
   .mk-feat-grid { grid-template-columns: 1fr; }
-  .mk-price-grid { grid-template-columns: 1fr; max-width: 480px; }
+  .mk-price-grid { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
+  .mk-price { display: block; grid-row: auto; }
   .mk-kb-grid { grid-template-columns: 1fr; }
   .mk-mock { grid-template-columns: minmax(0, 1fr); height: auto; }
   .mk-mock-side { display: none; }

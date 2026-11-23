@@ -167,8 +167,10 @@ buttons form two rows.
 section.
 
 ### Pricing (`.mk-price-grid`)
-3 columns. Featured tier (`.mk-price-featured`) gains a "Most popular"
-flag, brand-tinted border, and bolder shadow.
+The three plans share rows for names, descriptions, prices, actions, and
+feature lists so visitors can compare them across columns. At 900px and
+below, cards stack and size to their own content. The featured tier
+(`.mk-price-featured`) has a “Most popular” flag and an accent border.
 
 ### FAQ (`.mk-faq`)
 The whole question row toggles its native `<details>` disclosure. A decorative
