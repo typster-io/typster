@@ -6,10 +6,8 @@
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  border-radius: 9999px;
+  border-radius: var(--mk-r-sm);
   font: 500 11px/1 'Inter', sans-serif;
-  letter-spacing: 0.03em;
-  border: 1px solid transparent;
   white-space: nowrap;
   vertical-align: middle;
 }
@@ -24,18 +22,17 @@
   opacity: 0.85;
 }
 
-/* Soft variants — colored text on tinted bg, colored border. */
-.mk-badge-default { background: var(--mk-bd2);    color: var(--mk-fg3);   border-color: var(--mk-bd); }
-.mk-badge-primary { background: var(--mk-pri-50); color: var(--mk-pri);   border-color: var(--mk-pri-100); }
-.mk-badge-accent  { background: var(--mk-acc-50); color: var(--mk-pri-h); border-color: var(--mk-acc); }
+/* Soft variants — colored text on a tinted surface. */
+.mk-badge-default { background: var(--mk-bd2);    color: var(--mk-fg3); }
+.mk-badge-primary { background: var(--mk-pri-50); color: var(--mk-pri); }
+.mk-badge-accent  { background: var(--mk-acc-50); color: var(--mk-pri-h); }
 :is(.mk-badge-success, .mk-badge-warning, .mk-badge-error, .mk-badge-info) {
   background: var(--tone-bg);
   color: var(--tone-fg);
-  border-color: var(--tone-bd);
 }
 
 /* Solid variants use the status foreground as their fill. */
-.mk-badge-solid { font-weight: 600; border-color: transparent; }
+.mk-badge-solid { font-weight: 600; }
 .mk-badge-solid.mk-badge-default { background: var(--mk-fg); color: var(--mk-bg); }
 :is(.mk-badge-solid.mk-badge-success,
     .mk-badge-solid.mk-badge-warning,

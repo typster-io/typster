@@ -182,7 +182,6 @@ defmodule TypsterWeb.SharedProjectLive do
           <span
             class={[
               "ro-pill",
-              scope_pill_tone(@scope_kind),
               @editable? && "ro-pill--edit",
               (@can_fork? or @can_join?) && "ro-pill--compact"
             ]}
@@ -614,9 +613,6 @@ defmodule TypsterWeb.SharedProjectLive do
 
   # The "compiled output only" scope gets its own success tone in the bar pill;
   # read/full share the neutral baseline. (Overridden by --edit on Pro sandboxes.)
-  defp scope_pill_tone(:output), do: "ro-pill--output"
-  defp scope_pill_tone(_), do: nil
-
   defp entry_file(files) do
     Enum.find(files, &(&1.path == "main.typ")) ||
       Enum.find(files, &(Files.editor_language(&1.path) == "typst")) ||

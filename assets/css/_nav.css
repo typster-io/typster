@@ -14,33 +14,22 @@
   height: 56px;
   padding: 0 12px 0 18px;
   border-radius: 18px;
-  background: rgba(255,255,255,.65);
-  border: 1px solid rgba(255,255,255,.5);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: color-mix(in oklab, var(--mk-bg) 94%, transparent);
+  border: 1px solid var(--mk-bd);
   box-shadow:
-    0 1px 0 rgba(255,255,255,.6) inset,
-    0 8px 24px -8px rgba(15,12,40,.18),
-    0 2px 6px -2px rgba(15,12,40,.08);
+    0 6px 18px -14px color-mix(in oklab, var(--mk-fg) 45%, transparent);
   transition: background 250ms var(--mk-ease-out), box-shadow 250ms var(--mk-ease-out);
 }
 .mk-nav.is-scrolled {
-  background: rgba(255,255,255,.82);
+  background: var(--mk-bg);
   box-shadow:
-    0 1px 0 rgba(255,255,255,.7) inset,
-    0 12px 32px -10px rgba(15,12,40,.22),
-    0 3px 8px -3px rgba(15,12,40,.10);
+    0 10px 24px -16px color-mix(in oklab, var(--mk-fg) 55%, transparent);
 }
 [data-theme="dark"] .mk-nav {
-  background: rgba(10,10,11,.88);
-  border-color: rgba(255,255,255,.08);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.06) inset,
-    0 8px 24px -8px rgba(0,0,0,.5),
-    0 2px 6px -2px rgba(0,0,0,.3);
+  background: color-mix(in oklab, var(--mk-bg) 94%, transparent);
 }
 [data-theme="dark"] .mk-nav.is-scrolled {
-  background: rgba(20,18,32,.78);
+  background: var(--mk-bg);
 }
 .mk-nav-links {
   display: flex;
@@ -74,15 +63,13 @@
 .mk-brand-mark {
   width: 28px;
   height: 28px;
-  /* Brand gradient — accent-aware (works for every --mk-pri), the darker
-     stop carries a clear diagonal sheen on the small tile. */
-  background: linear-gradient(135deg, var(--mk-pri) 0%, color-mix(in srgb, var(--mk-pri-h) 72%, #000) 100%);
+  background: var(--mk-pri);
   border-radius: 7px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  font: 700 15px 'JetBrains Mono', monospace;
+  color: var(--mk-on-pri);
+  font: 600 15px 'JetBrains Mono', monospace;
   letter-spacing: -.04em;
   flex-shrink: 0;
 }
@@ -133,24 +120,7 @@
   width: 34px;
   padding: 0;
 }
-.mk-theme-toggle svg { width: 16px; height: 16px; transition: transform 200ms var(--mk-ease-out); }
-/* While the pour is in flight, the toggle tilts like a vessel being emptied
-   and the icon swings back upright. Origin is the button's spout side. */
-.mk-theme-toggle.is-pouring {
-  animation: mk-pour-tilt 760ms cubic-bezier(.4, 0, .2, 1) both;
-  transform-origin: var(--mk-pour-x, 50%) 100%;
-}
-.mk-theme-toggle.is-pouring svg { transform: rotate(8deg); }
-@keyframes mk-pour-tilt {
-  0%   { transform: rotate(0) translateY(0); }
-  18%  { transform: rotate(-14deg) translateY(-1px); }
-  55%  { transform: rotate(-10deg) translateY(0); }
-  100% { transform: rotate(0) translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mk-theme-toggle.is-pouring,
-  .mk-theme-toggle.is-pouring svg { animation: none; transform: none; }
-}
+.mk-theme-toggle svg { width: 16px; height: 16px; }
 .mk-icon-12 { width: 12px; height: 12px; }
 .mk-icon-14 { width: 14px; height: 14px; }
 .mk-icon-16 { width: 16px; height: 16px; }

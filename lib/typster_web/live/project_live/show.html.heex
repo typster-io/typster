@@ -37,7 +37,7 @@
           </div>
         <% else %>
           <ul id="project-files" class="ts-tree ts-tree--project">
-            <li :for={file <- @file_tree} class="ts-tree__item">
+            <li :for={file <- @file_tree} class="ts-project-file">
               <.icon name="hero-document-text" class="size-3.5" />
               <span class="ts-project-file__name">
                 {file.path}
@@ -55,7 +55,7 @@
             <li
               :for={asset <- @assets}
               id={"asset-#{asset.id}"}
-              class="ts-tree__item is-disabled"
+              class="ts-project-file"
             >
               <.icon name="hero-photo" class="size-3.5" />
               <span class="ts-project-file__name">

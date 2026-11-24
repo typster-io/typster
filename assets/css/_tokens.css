@@ -3,18 +3,19 @@
 :root {
   --mk-presence-ink: #000;
   --mk-on-pri: #fff;
-  --mk-pri: #4f46e5;
-  --mk-pri-h: #4338ca;
+  --mk-pri: #504ba3;
+  --mk-pri-h: #403b88;
   --mk-pri-50: #eef2ff;
   --mk-pri-100: #e0e7ff;
-  --mk-fg: #09090b;
+  --mk-fg: #232323;
   --mk-fg2: #3f3f46;
-  --mk-fg3: #71717a;
-  --mk-fg4: #a1a1aa;
+  --mk-fg3: #66666d;
+  --mk-fg4: #6d6c73;
   --mk-bd: #e4e4e7;
+  --mk-input-bd: #8b8b90;
   --mk-bd2: #f4f4f5;
-  --mk-bg: #ffffff;
-  --mk-bg2: #fafafa;
+  --mk-bg: #fcfcfa;
+  --mk-bg2: #f6f6f3;
   --mk-bg3: #f1f1f3;
   --mk-r: 0.75rem;
   --mk-r-sm: 0.5rem;
@@ -64,20 +65,24 @@
 }
 
 [data-theme="dark"] {
-  --mk-on-pri: #0a0a0b;
-  --mk-pri: #818cf8;
-  --mk-pri-h: #a5b4fc;
+  --mk-on-pri: #171719;
+  --mk-pri: #aaa7ed;
+  --mk-pri-h: #c3c0f4;
   --mk-pri-50: rgba(99,102,241,.12);
   --mk-pri-100: rgba(99,102,241,.25);
   --mk-fg: #fafafa;
   --mk-fg2: #d4d4d8;
   --mk-fg3: #a1a1aa;
-  --mk-fg4: #71717a;
-  --mk-bd: #27272a;
+  --mk-fg4: #92929a;
+  --mk-acc: #a78bfa;
+  --mk-acc-h: #8b5cf6;
+  --mk-acc-50: rgba(167,139,250,.12);
+  --mk-input-bd: #74747d;
+  --mk-bd: #333337;
   --mk-bd2: #1f1f23;
-  --mk-bg: #0a0a0b;
-  --mk-bg2: #111114;
-  --mk-bg3: #18181b;
+  --mk-bg: #171719;
+  --mk-bg2: #1d1d20;
+  --mk-bg3: #242428;
   --mk-sh-sm: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px rgba(0,0,0,.35);
   --mk-sh-md: 0 4px 6px -1px rgba(0,0,0,.4), 0 2px 4px -2px rgba(0,0,0,.3);
   --mk-sh-lg: 0 10px 15px -3px rgba(0,0,0,.5), 0 4px 6px -4px rgba(0,0,0,.3);
@@ -106,20 +111,24 @@
 /* System dark preference fallback — applies when data-theme is absent but OS is dark */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --mk-on-pri: #0a0a0b;
-    --mk-pri: #818cf8;
-    --mk-pri-h: #a5b4fc;
+    --mk-on-pri: #171719;
+    --mk-pri: #aaa7ed;
+    --mk-pri-h: #c3c0f4;
     --mk-pri-50: rgba(99,102,241,.12);
     --mk-pri-100: rgba(99,102,241,.25);
     --mk-fg: #fafafa;
     --mk-fg2: #d4d4d8;
     --mk-fg3: #a1a1aa;
-    --mk-fg4: #71717a;
-    --mk-bd: #27272a;
+    --mk-fg4: #92929a;
+    --mk-acc: #a78bfa;
+    --mk-acc-h: #8b5cf6;
+    --mk-acc-50: rgba(167,139,250,.12);
+    --mk-input-bd: #74747d;
+    --mk-bd: #333337;
     --mk-bd2: #1f1f23;
-    --mk-bg: #0a0a0b;
-    --mk-bg2: #111114;
-    --mk-bg3: #18181b;
+    --mk-bg: #171719;
+    --mk-bg2: #1d1d20;
+    --mk-bg3: #242428;
     --mk-sh-sm: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px rgba(0,0,0,.35);
     --mk-sh-md: 0 4px 6px -1px rgba(0,0,0,.4), 0 2px 4px -2px rgba(0,0,0,.3);
     --mk-sh-lg: 0 10px 15px -3px rgba(0,0,0,.5), 0 4px 6px -4px rgba(0,0,0,.3);
@@ -129,27 +138,5 @@
   /* show sun (go-light affordance) when system is dark and no explicit light override */
   :root:not([data-theme="light"]) .mk-icon-sun  { display: block; }
   :root:not([data-theme="light"]) .mk-icon-moon { display: none; }
-  html:not([data-theme="light"]) { background-color: #0c0a14; color-scheme: dark; }
-}
-
-/* Dark mode token overrides scoped to .mk-body (landing page dark mode) */
-[data-theme="dark"] .mk-body {
-  --mk-fg: #fafafa;
-  --mk-fg2: #e4e4e7;
-  --mk-fg3: #a1a1aa;
-  --mk-fg4: #52525b;
-  --mk-bd: #27272a;
-  --mk-bd2: #1c1c1f;
-  --mk-bg: #0a0a0b;
-  --mk-bg2: #111114;
-  --mk-pri: #818cf8;
-  --mk-pri-h: #a5b4fc;
-  --mk-pri-50: rgba(99,102,241,.22);
-  --mk-pri-100: rgba(129,140,248,.40);
-  --mk-acc: #a78bfa;
-  --mk-acc-h: #8b5cf6;
-  --mk-acc-50: rgba(167, 139, 250, 0.12);
-  --mk-sh-md: 0 4px 6px -1px rgba(0,0,0,.5), 0 2px 4px -2px rgba(0,0,0,.35);
-  --mk-sh-2xl: 0 25px 50px -12px rgba(0,0,0,.75);
-  --mk-scrim: rgb(0 0 0 / .6); /* dims the page behind a live drop target */
+  html:not([data-theme="light"]) { background-color: var(--mk-bg); color-scheme: dark; }
 }

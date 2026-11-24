@@ -1,6 +1,6 @@
 defmodule TypsterWeb.Components.UI.Input do
   @moduledoc """
-  Input component following the mira design system.
+  Input component aligned with Typster theme tokens.
   """
   use Phoenix.Component
 
@@ -28,7 +28,7 @@ defmodule TypsterWeb.Components.UI.Input do
     default: "text",
     values: ["text", "email", "password", "number", "search", "tel", "url", "date"]
 
-  attr :value, :any
+  attr :value, :any, default: nil
   attr :placeholder, :string, default: nil
   attr :required, :boolean, default: false
   attr :disabled, :boolean, default: false
@@ -49,9 +49,9 @@ defmodule TypsterWeb.Components.UI.Input do
       required={@required}
       disabled={@disabled}
       class={[
-        "flex h-10 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm",
-        "placeholder:text-gray-400",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2",
+        "flex h-10 w-full rounded-md border border-[var(--mk-input-bd)] bg-[var(--mk-bg)] px-3 py-2 text-sm text-[var(--mk-fg)]",
+        "placeholder:text-[var(--mk-fg4)]",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mk-pri)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mk-bg)]",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "file:border-0 file:bg-transparent file:text-sm file:font-medium",
         @class

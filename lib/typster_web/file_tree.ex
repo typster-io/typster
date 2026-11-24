@@ -296,7 +296,6 @@ defmodule TypsterWeb.FileTree do
               }
               class="size-3"
             />
-            <span class="ts-filechip ts-filechip--folder" aria-hidden="true"></span>
             <span class="truncate flex-1">{node.name}</span>
           </button>
         </li>

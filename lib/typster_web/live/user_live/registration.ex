@@ -9,10 +9,6 @@ defmodule TypsterWeb.UserLive.Registration do
     ~H"""
     <Layouts.auth flash={@flash} current_scope={@current_scope}>
       <h1>{gettext("registration.title_prefix")} <em>Typster</em></h1>
-      <p class="auth-subtitle">
-        {gettext("registration.have_account")}
-        <.link navigate={~p"/users/log-in"}>{gettext("auth.log_in")}</.link>
-      </p>
 
       <.form
         for={@form}
@@ -40,6 +36,10 @@ defmodule TypsterWeb.UserLive.Registration do
           {gettext("registration.create_account")}
         </button>
       </.form>
+      <p class="auth-subtitle">
+        {gettext("registration.have_account")}
+        <.link navigate={~p"/users/log-in"}>{gettext("auth.log_in")}</.link>
+      </p>
     </Layouts.auth>
     """
   end

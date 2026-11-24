@@ -34,7 +34,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
           type="submit"
           id="confirmation_session_submit"
           phx-disable-with={gettext("confirmation.confirming")}
-          class="mk-btn mk-btn-outline"
+          class="mk-btn auth-secondary"
         >
           {gettext("confirmation.confirm_once")}
         </button>
@@ -74,7 +74,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
             type="submit"
             id="confirmation_login_session_submit"
             phx-disable-with={gettext("auth.logging_in")}
-            class="mk-btn mk-btn-outline"
+            class="mk-btn auth-secondary"
           >
             {gettext("confirmation.log_in_once")}
           </button>

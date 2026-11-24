@@ -17,8 +17,8 @@
 .ts-cm-search {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 6px 10px;
+  gap: 6px;
+  padding: 8px 10px;
   font: 13px 'Inter', system-ui, sans-serif;
 }
 
@@ -29,8 +29,7 @@
 }
 
 .ts-cm-search__row--replace {
-  padding-top: 4px;
-  border-top: 1px solid var(--bd);
+  padding-top: 6px;
 }
 
 .ts-cm-search__group {
@@ -45,11 +44,11 @@
   padding: 0 10px;
   border: 1px solid var(--bd);
   border-radius: var(--r-sm);
-  background: var(--bg);
+  background: transparent;
   color: var(--fg);
   outline: none;
   font: 13px 'Inter', system-ui, sans-serif;
-  transition: box-shadow 200ms var(--ease);
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
 }
 .ts-cm-search__input::placeholder {
   color: var(--fg4);
@@ -75,7 +74,7 @@
   font: 600 12px 'JetBrains Mono', ui-monospace, monospace;
 }
 .ts-cm-search__toggle.is-active {
-  background: var(--pri-50);
+  background: transparent;
   color: var(--pri);
   border-color: var(--pri);
 }
@@ -219,5 +218,5 @@
 }
 
 /* Bottom lint panel (opened via the lint keymap) reuses .cm-diagnostic* rows. */
-.cm-panel.cm-panel-lint { background: var(--mk-bg2); border-top: 1px solid var(--mk-bd); }
+.cm-panel.cm-panel-lint { background: var(--mk-bg); border-top: 1px solid var(--mk-bd); }
 .cm-panel.cm-panel-lint ul [aria-selected] { background: var(--mk-bd2); }

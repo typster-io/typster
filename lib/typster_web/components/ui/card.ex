@@ -1,6 +1,6 @@
 defmodule TypsterWeb.Components.UI.Card do
   @moduledoc """
-  Card component following the mira design system.
+  Card component aligned with Typster theme tokens.
   """
   use Phoenix.Component
 
@@ -30,7 +30,10 @@ defmodule TypsterWeb.Components.UI.Card do
     ~H"""
     <div
       id={@id}
-      class={["rounded-lg border border-gray-200 bg-white text-gray-950 shadow-sm", @class]}
+      class={[
+        "rounded-lg border border-[var(--mk-bd)] bg-[var(--mk-bg)] text-[var(--mk-fg)] shadow-[var(--mk-sh-sm)]",
+        @class
+      ]}
     >
       {render_slot(@inner_block)}
     </div>
@@ -73,7 +76,7 @@ defmodule TypsterWeb.Components.UI.Card do
 
   def card_description(assigns) do
     ~H"""
-    <p class={["text-sm text-gray-500", @class]}>
+    <p class={["text-sm text-[var(--mk-fg3)]", @class]}>
       {render_slot(@inner_block)}
     </p>
     """

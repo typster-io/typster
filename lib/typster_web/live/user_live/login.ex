@@ -8,14 +8,7 @@ defmodule TypsterWeb.UserLive.Login do
     ~H"""
     <Layouts.auth flash={@flash} current_scope={@current_scope}>
       <h1>{gettext("login.title_prefix")} <em>Typster</em></h1>
-      <p class="auth-subtitle">
-        <%= if @current_scope do %>
-          {gettext("login.reauth")}
-        <% else %>
-          {gettext("login.no_account")}
-          <.link navigate={~p"/users/register"}>{gettext("auth.sign_up")}</.link>
-        <% end %>
-      </p>
+      <p :if={@current_scope} class="auth-subtitle">{gettext("login.reauth")}</p>
 
       <.form
         for={@form}
@@ -64,6 +57,10 @@ defmodule TypsterWeb.UserLive.Login do
       >
         {if @password?, do: gettext("login.use_email"), else: gettext("login.use_password")}
       </.link>
+      <p :if={!@current_scope} class="auth-subtitle">
+        {gettext("login.no_account")}
+        <.link navigate={~p"/users/register"}>{gettext("auth.sign_up")}</.link>
+      </p>
       <p :if={local_mail_adapter?()} class="auth-note">
         <.link href="/dev/mailbox">{gettext("login.local_mail.open")}</.link>
       </p>

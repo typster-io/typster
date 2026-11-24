@@ -17,7 +17,7 @@
         </button>
       </header>
 
-      <div class="ts-toolbar">
+      <div :if={@project_count > 0 or @search != ""} class="ts-toolbar">
         <div class="ts-search">
           <.icon name="hero-magnifying-glass" class="size-3.5" />
           <input
@@ -102,13 +102,18 @@
         </li>
       </ul>
 
-      <section class="ts-tpl-panel" id="templates-panel">
-        <div class="ts-tpl-panel__head">
-          <h2 class="ts-h3">{gettext("projects.templates.title")}</h2>
+      <details
+        class="ts-tpl-panel"
+        id="project-templates"
+        phx-mounted={JS.ignore_attributes("open")}
+      >
+        <summary class="ts-disclosure">
+          <.icon name="hero-chevron-right" class="size-4" />
+          <span>{gettext("projects.templates.title")}</span>
           <span :if={@templates != []} class="ts-side__count">{length(@templates)}</span>
-        </div>
+        </summary>
         <p class="ts-tpl-panel__sub">{gettext("projects.templates.sub")}</p>
-        <div class="ts-tpl">
+        <div id="templates-panel" class="ts-tpl">
           <div :for={tpl <- @templates} class="ts-tpl__row" id={"template-#{tpl.id}"}>
             <% kind = TypsterWeb.FileTree.file_chip_kind(tpl.name) %>
             <span class={["ts-filechip", "ts-filechip--#{kind}"]}>
@@ -140,7 +145,7 @@
             </label>
           </.form>
         </div>
-      </section>
+      </details>
     </div>
   </main>
 

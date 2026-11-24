@@ -3,9 +3,7 @@
 .mk-dialog-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(9,9,11,.48);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: var(--mk-scrim);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -16,9 +14,6 @@
 .mk-dialog-backdrop.is-leaving {
   animation: mkDialogBdOut 0.18s var(--mk-ease) both;
 }
-[data-theme="dark"] .mk-dialog-backdrop {
-  background: rgba(0,0,0,.65);
-}
 
 .mk-dialog {
   width: 100%;
@@ -26,13 +21,13 @@
   background: var(--mk-bg);
   border: 1px solid var(--mk-bd);
   border-radius: var(--mk-r-lg);
-  box-shadow: var(--mk-sh-2xl);
+  box-shadow: var(--mk-sh-md);
   padding: 28px 32px 32px;
   position: relative;
-  animation: mkDialogIn 0.26s var(--mk-ease-out) both;
+  animation: mkDialogBdIn 0.16s var(--mk-ease-out) both;
 }
 .mk-dialog-backdrop.is-leaving .mk-dialog {
-  animation: mkDialogOut 0.18s var(--mk-ease) both;
+  animation: mkDialogBdOut 0.14s var(--mk-ease) both;
 }
 
 .mk-dialog-sm { max-width: 360px; }
@@ -100,8 +95,6 @@
 
 @keyframes mkDialogBdIn  { from { opacity: 0; } to { opacity: 1; } }
 @keyframes mkDialogBdOut { from { opacity: 1; } to { opacity: 0; } }
-@keyframes mkDialogIn    { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-@keyframes mkDialogOut   { from { opacity: 1; transform: scale(1) translateY(0);      } to { opacity: 0; transform: scale(0.96) translateY(6px); } }
 
 @media (max-width: 480px) {
   .mk-dialog-backdrop { padding: 0; align-items: flex-end; }
@@ -110,8 +103,6 @@
     border-bottom-right-radius: 0;
     max-width: 100%;
   }
-  @keyframes mkDialogIn  { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes mkDialogOut { from { opacity: 1; transform: translateY(0);    } to { opacity: 0; transform: translateY(24px); } }
 }
 @media (prefers-reduced-motion: reduce) {
   .mk-dialog-backdrop, .mk-dialog-backdrop.is-leaving,

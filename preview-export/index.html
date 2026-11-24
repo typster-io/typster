@@ -1,485 +1,802 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Typster — The Typst editor for writing that ships</title>
-<link rel="stylesheet" href="app.css" />
-<script>
-  // Theme bootstrap (must run before paint to avoid flash)
-  (() => {
-    const setTheme = (theme) => {
-      if (theme === "system") {
-        localStorage.removeItem("phx:theme");
-        document.documentElement.removeAttribute("data-theme");
-      } else {
-        localStorage.setItem("phx:theme", theme);
-        document.documentElement.setAttribute("data-theme", theme);
-      }
-    };
-    if (!document.documentElement.hasAttribute("data-theme")) {
-      setTheme(localStorage.getItem("phx:theme") || "system");
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>// Resolve the preference before the stylesheet paints. Keep the selected
+// preference separate from the palette currently supplied by the OS.
+(() => {
+  const key = "phx:theme"
+  const root = document.documentElement
+  const system = window.matchMedia("(prefers-color-scheme: dark)")
+  function syncControls() {
+    for (const control of document.querySelectorAll("button[data-phx-theme]")) {
+      control.setAttribute("aria-pressed", String(control.dataset.phxTheme === root.dataset.themePreference))
     }
-    window.toggleMkTheme = (btn) => {
-      const cur = document.documentElement.getAttribute("data-theme");
-      const next = cur === "dark" ? "light" : "dark";
-      if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setTheme(next);
-        return;
-      }
-      const r = btn ? btn.getBoundingClientRect() : { left: window.innerWidth - 80, top: 18, width: 34, height: 34 };
-      const x = r.left + r.width / 2;
-      const y = r.top + r.height / 2;
-      const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-      const t = document.startViewTransition(() => setTheme(next));
-      t.ready.then(() => {
-        document.documentElement.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          { duration: 480, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" }
-        );
-      });
-    };
-    window.mkSwitchTab = function(btn) {
-      const key = btn.dataset.tab;
-      document.querySelectorAll('.mk-demo-tab').forEach(t => t.classList.toggle('is-active', t === btn));
-      document.querySelectorAll('.mk-demo-panel').forEach(p => p.classList.toggle('is-active', p.dataset.panel === key));
-    };
-  })();
-</script>
-</head>
-<body class="mk-body">
-  <header class="mk-nav">
-    <a href="#" class="mk-brand">
-      <div class="mk-brand-mark">T</div>
-      <span>Typster</span>
+  }
+  function apply(preference) {
+    const explicit = preference === "light" || preference === "dark"
+    root.dataset.themePreference = explicit ? preference : "system"
+    const forced = document.getElementById("typster-embed")?.dataset.theme
+    const effective = explicit ? preference : (system.matches ? "dark" : "light")
+    root.dataset.theme = forced === "light" || forced === "dark" ? forced : effective
+    syncControls()
+  }
+  function readPreference() {
+    try {
+      return localStorage.getItem(key)
+    } catch {
+      return null
+    }
+  }
+  window.setMkTheme = preference => {
+    apply(preference)
+    try {
+      if (root.dataset.themePreference === "system") localStorage.removeItem(key)
+      else localStorage.setItem(key, preference)
+    } catch { /* The preference still applies in this document. */ }
+  }
+  apply(readPreference())
+  document.addEventListener("DOMContentLoaded", syncControls)
+  window.addEventListener("phx:page-loading-stop", syncControls)
+  system.addEventListener("change", () => {
+    if (root.dataset.themePreference === "system") apply("system")
+  })
+  window.addEventListener("storage", event => {
+    if (event.key === key || event.key === null) apply(readPreference())
+  })
+  window.addEventListener("phx:set-theme", event => {
+    const control = event.target.closest?.("[data-phx-theme]")
+    if (control) window.setMkTheme(control.dataset.phxTheme)
+  })
+})()
+</script><title>Typster — The Typst editor for writing that lands · Typster</title>
+    <link rel="stylesheet" href="app.css">
+    </head>
+  <body class="mk-body">
+    <header class="mk-nav">
+  <a href="#" class="mk-brand" aria-label="Typster">
+    <div class="mk-brand-mark" aria-hidden="true">T</div>
+    <span>Typster</span>
+  </a>
+  <button type="button" class="mk-nav-menu" popovertarget="mk-mobile-links" aria-label="Navigation menu">
+    <span class="hero-bars-3 size-5"></span>
+  </button>
+  <nav popover="auto" id="mk-mobile-links" aria-label="Navigation menu">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://typst.app/docs" target="_blank" rel="noreferrer">
+          Docs
+        </a>
+        <a href="http://localhost:4000/users/log-in" class="mk-nav-menu-account">
+          Log in
+        </a>
+  </nav>
+  <nav class="mk-nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://typst.app/docs" target="_blank" rel="noreferrer">
+          Docs
+        </a>
+  </nav>
+  <div class="mk-nav-cta">
+    <a href="http://localhost:4000/locale/ru" class="mk-btn mk-btn-ghost mk-btn-sm" aria-label="Language">
+      RU
     </a>
-    <nav class="mk-nav-links">
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="https://typst.app/docs" target="_blank">Docs</a>
-    </nav>
-    <div class="mk-nav-cta">
-      <button class="mk-btn mk-btn-ghost mk-btn-sm mk-theme-toggle" onclick="toggleMkTheme(this)" aria-label="Toggle theme">
-        <svg class="mk-icon-moon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/></svg>
-        <svg class="mk-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      </button>
-      <a href="#" class="mk-btn mk-btn-ghost mk-btn-sm">Log in</a>
-      <a href="#" class="mk-btn mk-btn-primary mk-btn-sm">Sign up free</a>
-    </div>
-  </header>
-
-  <!-- Hero -->
-  <section class="mk-hero">
-    <div class="mk-pill">
-      <span class="mk-pill-dot"></span>
-      v1.0 · Public beta is live
-    </div>
-    <h1>The <em>Typst</em> editor<br/>for writing that ships.</h1>
-    <p class="mk-hero-sub">
-      A polished, three-pane Typst editor with live preview, keyboard-first UX,
-      and zero setup. Compile beautiful PDFs from your browser.
-    </p>
-    <div class="mk-hero-ctas">
-      <a href="#" class="mk-btn mk-btn-primary mk-btn-lg">
-        Start writing — it's free
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    <button class="mk-btn mk-btn-ghost mk-btn-sm mk-theme-toggle" onclick="toggleMkTheme()" aria-label="Toggle theme">
+      <span class="hero-moon mk-icon-moon size-4"></span>
+      <span class="hero-sun mk-icon-sun size-4"></span>
+    </button>
+      <a href="http://localhost:4000/users/log-in" class="mk-btn mk-btn-ghost mk-btn-sm mk-nav-account">
+        Log in
       </a>
-      <a href="https://github.com/typster-io/typster" class="mk-btn mk-btn-outline mk-btn-lg">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.4 3.6 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.8.1 3.2.7.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-        Star on GitHub
+      <a href="http://localhost:4000/users/register" class="mk-btn mk-btn-primary mk-btn-sm">
+        Sign up
       </a>
-    </div>
-    <p class="mk-hero-fine">No credit card · 3 projects free · 100 MB storage</p>
-
-    <div class="mk-art">
-      <div class="mk-mock">
-        <div class="mk-mock-bar">
-          <span class="mk-mock-dot" style="background:#fb7185"></span>
-          <span class="mk-mock-dot" style="background:#fbbf24"></span>
-          <span class="mk-mock-dot" style="background:#34d399"></span>
-          <span style="margin-left:10px;font-size:12px">quarterly-report / main.typ</span>
-          <span style="margin-left:auto;display:flex;gap:6px">
-            <span style="padding:2px 8px;border-radius:4px;background:#eef2ff;color:#4f46e5;font-size:11px;font-weight:500">Auto-saved</span>
-            <span style="padding:2px 8px;border-radius:4px;background:#f0fdf4;color:#16a34a;font-size:11px;font-weight:500">● Compiled</span>
+  </div>
+</header>
+    <section class="mk-hero">
+  <h1>Write Typst.<br><em>Typster</em> handles the rest.</h1>
+  <p class="mk-hero-sub">
+    Write in Typst, see the page beside your source, and export a PDF from your browser.
+  </p>
+  <div class="mk-hero-ctas">
+    <a href="http://localhost:4000/users/register" class="mk-btn mk-btn-primary mk-btn-lg">
+      Start writing — free <span class="hero-arrow-right mk-icon-14"></span>
+    </a>
+  </div>
+  <p class="mk-hero-fine">
+    <span class="mk-hero-status">v1.0 · Public beta</span>
+    <span>No card · 3 free projects · 100 MB storage</span>
+  </p>
+  <div class="mk-art">
+    <div class="mk-mock">
+      <div class="mk-mock-bar">
+        <span class="mk-mock-filename" dir="ltr">quarterly-report / main.typ</span>
+        <span class="mk-mock-status">
+          <span class="mk-badge mk-badge-primary">Auto-saved</span>
+          <span class="mk-badge mk-badge-success">
+            <span class="mk-badge-dot" aria-hidden="true"></span>
+            Compiled
           </span>
+        </span>
+      </div>
+      <aside class="mk-mock-side">
+        <div class="mk-mock-side-h">Files</div>
+        <div class="mk-mock-row active">
+          <span class="hero-document mk-icon-12"></span> main.typ
         </div>
-        <aside class="mk-mock-side">
-          <div class="mk-mock-side-h">Files</div>
-          <div class="mk-mock-row active"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>main.typ</div>
-          <div class="mk-mock-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>sections/intro.typ</div>
-          <div class="mk-mock-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>sections/data.typ</div>
-          <div class="mk-mock-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>refs.bib</div>
-          <div class="mk-mock-side-h" style="margin-top:12px">Assets</div>
-          <div class="mk-mock-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>cover.png</div>
-        </aside>
-        <div class="mk-mock-src">
-          <div class="mk-mock-ln"><span class="mk-mock-gn">1</span><span class="mk-tok-comment">// main.typ — quarterly report</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">2</span><span class="mk-tok-keyword">#set</span><span> page(margin: </span><span class="mk-tok-string">1in</span><span>, paper: </span><span class="mk-tok-string">"a4"</span><span>)</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">3</span><span class="mk-tok-keyword">#set</span><span> text(font: </span><span class="mk-tok-string">"Inter"</span><span>, size: </span><span class="mk-tok-string">11pt</span><span>)</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">4</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">5</span><span class="mk-tok-heading">= Quarterly Report</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">6</span><span class="mk-tok-keyword">#datetime</span><span>.today().display()</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">7</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">8</span><span class="mk-tok-heading">== Summary</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">9</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">10</span><span>This quarter, </span><span class="mk-tok-em">*Typster*</span><span> shipped</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">11</span><span>its first public beta. We grew</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">12</span><span>to </span><span class="mk-tok-em">_2,400 weekly users_</span><span> and</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">13</span><span>processed 18k compile jobs.</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">14</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">15</span><span class="mk-tok-heading">== Highlights</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">16</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">17</span><span>- Three-pane editor</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">18</span><span>- Live preview</span></div>
-          <div class="mk-mock-ln"><span class="mk-mock-gn">19</span><span>- Magic-link auth</span></div>
+        <div class="mk-mock-row">
+          <span class="hero-document mk-icon-12"></span> sections/intro.typ
         </div>
-        <div class="mk-mock-pdf">
-          <div class="mk-mock-pdf-page">
-            <div class="mk-mock-pdf-h1">Quarterly Report</div>
-            <div class="mk-mock-pdf-date">April 30, 2026</div>
-            <div class="mk-mock-pdf-h2">Summary</div>
-            <p class="mk-mock-pdf-p">This quarter, <b>Typster</b> shipped its first public beta. We grew to <i>2,400 weekly users</i> and processed over 18k compile jobs.</p>
-            <div class="mk-mock-pdf-h2">Highlights</div>
-            <p class="mk-mock-pdf-p">• Three-pane editor with live preview<br/>• Magic-link authentication<br/>• Keyboard-first command palette<br/>• Cloud projects &amp; auto-save</p>
-          </div>
+        <div class="mk-mock-row">
+          <span class="hero-document mk-icon-12"></span> sections/data.typ
+        </div>
+        <div class="mk-mock-row">
+          <span class="hero-document mk-icon-12"></span> refs.bib
+        </div>
+        <div class="mk-mock-side-h" style="margin-top:12px">Assets</div>
+        <div class="mk-mock-row">
+          <span class="hero-photo mk-icon-12"></span> cover.png
+        </div>
+      </aside>
+      <div class="mk-mock-src">
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">1</span><span class="mk-tok-comment">// main.typ — quarterly report</span>
+        </div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">2</span><span class="mk-tok-keyword">#set</span><span> page(margin: </span><span class="mk-tok-string">1in</span><span>, paper: </span><span class="mk-tok-string">"a4"</span><span>)</span>
+        </div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">3</span><span class="mk-tok-keyword">#set</span><span> text(font: </span><span class="mk-tok-string">"Inter"</span><span>, size: </span><span class="mk-tok-string">11pt</span><span>)</span>
+        </div>
+        <div class="mk-mock-ln"><span class="mk-mock-gn">4</span></div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">5</span><span class="mk-tok-heading">= Quarterly Report</span>
+        </div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">6</span><span class="mk-tok-keyword">#datetime</span><span>.today().display()</span>
+        </div>
+        <div class="mk-mock-ln"><span class="mk-mock-gn">7</span></div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">8</span><span class="mk-tok-heading">== Summary</span>
+        </div>
+        <div class="mk-mock-ln"><span class="mk-mock-gn">9</span></div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">10</span><span>This quarter, </span><span class="mk-tok-em">*Typster*</span><span> launched</span>
+        </div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">11</span><span>its first public beta. We grew</span>
+        </div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">12</span><span>to </span><span class="mk-tok-em">_2,400 weekly users_</span><span> and</span>
+        </div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">13</span><span>processed 18k compile jobs.</span>
+        </div>
+        <div class="mk-mock-ln"><span class="mk-mock-gn">14</span></div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">15</span><span class="mk-tok-heading">== Highlights</span>
+        </div>
+        <div class="mk-mock-ln"><span class="mk-mock-gn">16</span></div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">17</span><span>- Three-pane editor</span>
+        </div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">18</span><span>- Live preview</span>
+        </div>
+        <div class="mk-mock-ln">
+          <span class="mk-mock-gn">19</span><span>- Magic-link auth</span>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Stats -->
-  <div class="mk-stats mk-reveal">
-    <div class="mk-stats-grid mk-reveal-group">
-      <div class="mk-stat"><div class="mk-stat-n">2<span>,400</span></div><div class="mk-stat-l">Weekly active writers</div></div>
-      <div class="mk-stat"><div class="mk-stat-n">18<span>k</span></div><div class="mk-stat-l">Compile jobs processed</div></div>
-      <div class="mk-stat"><div class="mk-stat-n"><span>~</span>200ms</div><div class="mk-stat-l">Median compile time</div></div>
-      <div class="mk-stat"><div class="mk-stat-n">100<span>%</span></div><div class="mk-stat-l">Browser-based, zero install</div></div>
+      <div class="mk-mock-pdf">
+        <div class="mk-mock-pdf-page">
+          <div class="mk-mock-pdf-h1">Quarterly Report</div>
+          <div class="mk-mock-pdf-date">April 30, 2026</div>
+          <div class="mk-mock-pdf-h2">Summary</div>
+          <p class="mk-mock-pdf-p">
+            This quarter, <b>Typster</b> launched its first public beta. We grew to <i>2,400 weekly users</i> and processed over 18k compile jobs.
+          </p>
+          <div class="mk-mock-pdf-h2">Highlights</div>
+          <p class="mk-mock-pdf-p">
+            • Three-pane editor with live preview<br>• Magic-link authentication<br>• Keyboard-first command palette<br>• Cloud projects &amp; auto-save
+          </p>
+        </div>
+      </div>
     </div>
   </div>
-
-  <!-- How it works -->
-  <section class="mk-section mk-hiw-section">
-    <div class="mk-container">
-      <p class="mk-eyebrow mk-reveal">How it works</p>
-      <h2 class="mk-section-h mk-reveal">From idea to PDF in seconds.</h2>
-      <div class="mk-hiw-steps mk-reveal-group">
-        <div class="mk-hiw-step"><div class="mk-hiw-num">01</div><h3 class="mk-hiw-title">Write</h3><p class="mk-hiw-desc">Open Typster and start writing Typst markup — no install, no configuration. Just a blank file and your ideas.</p></div>
-        <div class="mk-hiw-step"><div class="mk-hiw-num">02</div><h3 class="mk-hiw-title">Compile</h3><p class="mk-hiw-desc">Hit save. The preview updates live in the right pane. Edge-rendered, typically under 200 ms.</p></div>
-        <div class="mk-hiw-step"><div class="mk-hiw-num">03</div><h3 class="mk-hiw-title">Share</h3><p class="mk-hiw-desc">Download the PDF or copy a read-only link. Recipients open it in their browser — no account needed.</p></div>
-      </div>
+</section>
+<section class="mk-proof" aria-label="Typster in numbers">
+  <div class="mk-container mk-proof-grid">
+    <div class="mk-proof-item">
+      <strong>2<span>,400</span></strong><span>Typsters writing weekly</span>
     </div>
-  </section>
-
-  <!-- Features -->
-  <section id="features" class="mk-section mk-section-tinted">
-    <div class="mk-container">
-      <p class="mk-eyebrow mk-reveal">Why Typster</p>
-      <h2 class="mk-section-h mk-reveal">Built for writers who care about output.</h2>
-      <p class="mk-section-sub mk-reveal">Typst is the new TeX. Typster is the IDE that makes it feel inevitable.</p>
-      <div class="mk-feat-grid mk-reveal-group">
-        <div class="mk-feat"><div class="mk-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3>Compile in milliseconds</h3><p>Edge-rendered Typst compilation. Save → see the PDF before your finger leaves ⌘S.</p></div>
-        <div class="mk-feat"><div class="mk-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg></div><h3>Keyboard-first</h3><p>Every action sits behind ⌘⇧P. New file, save, search, switch project — never reach for the mouse.</p></div>
-        <div class="mk-feat"><div class="mk-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Live three-pane layout</h3><p>Files · source · preview, all on screen at once. Resizable handles, persistent layout.</p></div>
-        <div class="mk-feat"><div class="mk-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0 0-9h-1.8a7 7 0 1 0-13.4 4"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg></div><h3>Cloud projects</h3><p>Auto-saved to the cloud. Works on every device, no install, no setup required.</p></div>
-        <div class="mk-feat"><div class="mk-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div><h3>Shareable links</h3><p>Send a read-only link. Recipients open the PDF in-browser, no account needed.</p></div>
-        <div class="mk-feat"><div class="mk-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></div><h3>Bring your fonts</h3><p>Upload TTF/OTF assets per project. Typst reads them on every compile, exactly as authored.</p></div>
-      </div>
+    <div class="mk-proof-item">
+      <strong>18<span>k</span></strong><span>PDFs rendered this week</span>
     </div>
-  </section>
-
-  <!-- Keyboard band -->
-  <section class="mk-section mk-kb-band">
-    <p class="mk-eyebrow">Keyboard-first</p>
-    <h2 class="mk-section-h">Touch the mouse less.</h2>
-    <p class="mk-section-sub">Every command, two keystrokes away. Designed for writers who think in shortcuts.</p>
-    <div class="mk-kb-grid mk-reveal-group">
-      <div class="mk-kb-row"><span class="mk-kb-label">Save document</span><span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">S</kbd></span></div>
-      <div class="mk-kb-row"><span class="mk-kb-label">Command palette</span><span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">⇧</kbd><kbd class="mk-kb-key">P</kbd></span></div>
-      <div class="mk-kb-row"><span class="mk-kb-label">Toggle sidebar</span><span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">B</kbd></span></div>
-      <div class="mk-kb-row"><span class="mk-kb-label">Toggle preview</span><span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">E</kbd></span></div>
-      <div class="mk-kb-row"><span class="mk-kb-label">Search in file</span><span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">/</kbd></span></div>
-      <div class="mk-kb-row"><span class="mk-kb-label">New file</span><span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">N</kbd></span></div>
-      <div class="mk-kb-row"><span class="mk-kb-label">Close file</span><span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">W</kbd></span></div>
-      <div class="mk-kb-row"><span class="mk-kb-label">Switch to file 1–9</span><span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">1-9</kbd></span></div>
+    <div class="mk-proof-item">
+      <strong><span>~</span>200ms</strong><span>From save to PDF</span>
     </div>
-  </section>
-
-  <!-- Demo tabs -->
-  <section class="mk-section mk-section-tinted mk-demo-section">
-    <div class="mk-container">
-      <p class="mk-eyebrow mk-reveal">See it in action</p>
-      <h2 class="mk-section-h mk-reveal">Built for every writing project.</h2>
-      <div class="mk-demo-tabs mk-reveal">
-        <button class="mk-demo-tab is-active" data-tab="report" onclick="mkSwitchTab(this)">Quarterly Report</button>
-        <button class="mk-demo-tab" data-tab="cv" onclick="mkSwitchTab(this)">CV / Resume</button>
-        <button class="mk-demo-tab" data-tab="paper" onclick="mkSwitchTab(this)">Research Paper</button>
-        <button class="mk-demo-tab" data-tab="invoice" onclick="mkSwitchTab(this)">Invoice</button>
+    <div class="mk-proof-item">
+      <strong>100<span>%</span></strong><span>In-browser. Always.</span>
+    </div>
+  </div>
+</section>
+<section id="features" class="mk-section mk-capabilities">
+  <div class="mk-container">
+    <div class="mk-section-intro">
+      <h2 class="mk-section-h">Inside the editor</h2>
+    </div>
+    <div class="mk-feature-list">
+      <article class="mk-feature">
+  <h3>Compile in milliseconds</h3>
+  <p>Compile in the browser as you write.</p>
+</article>
+      <article class="mk-feature">
+  <h3>Keyboard-first</h3>
+  <p>Open the command palette to find files and run editor actions.</p>
+</article>
+      <article class="mk-feature">
+  <h3>Live three-pane layout</h3>
+  <p>Files · source · preview, all on screen. Resize once — Typster remembers next time you open the project.</p>
+</article>
+      <article class="mk-feature">
+  <h3>Cloud projects</h3>
+  <p>Projects save automatically and open on another device.</p>
+</article>
+      <article class="mk-feature">
+  <h3>Shareable links</h3>
+  <p>Send a read-only link. Recipients open the PDF in-browser, no account needed.</p>
+</article>
+      <article class="mk-feature">
+  <h3>Bring your fonts</h3>
+  <p>Upload TTF/OTF per project. Typster reads them on every compile — exactly as authored, no substitutions.</p>
+</article>
+    </div>
+    <details class="mk-command-guide">
+      <summary>
+        <strong>Keyboard shortcuts</strong>
+        <span class="hero-plus mk-command-icon"></span>
+      </summary>
+      <div class="mk-command-list">
+        <div>
+          <span>Command palette</span>
+          <kbd><span class="ts-mac">⌘</span><span class="ts-other">Ctrl</span> K</kbd>
+        </div><div>
+          <span>Find file</span>
+          <kbd><span class="ts-mac">⌘</span><span class="ts-other">Ctrl</span> P</kbd>
+        </div><div>
+          <span>Search in file</span>
+          <kbd><span class="ts-mac">⌘</span><span class="ts-other">Ctrl</span> F</kbd>
+        </div>
       </div>
-      <div class="mk-demo-art mk-reveal">
-        <div class="mk-demo-panel is-active" data-panel="report">
-          <div class="mk-demo-split">
-            <div class="mk-demo-src">
-              <div class="mk-mock-ln"><span class="mk-mock-gn">1</span><span class="mk-tok-keyword">#set</span><span> page(margin: </span><span class="mk-tok-string">1in</span><span>, paper: </span><span class="mk-tok-string">"a4"</span><span>)</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">2</span><span class="mk-tok-keyword">#set</span><span> text(font: </span><span class="mk-tok-string">"Inter"</span><span>, size: </span><span class="mk-tok-string">11pt</span><span>)</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">3</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">4</span><span class="mk-tok-heading">= Q2 2026 Report</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">5</span><span class="mk-tok-keyword">#datetime</span><span>.today().display()</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">6</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">7</span><span class="mk-tok-heading">== Executive Summary</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">8</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">9</span><span>Revenue grew </span><span class="mk-tok-em">*34%*</span><span> YoY.</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">10</span><span>Churn remained below 3%.</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">11</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">12</span><span class="mk-tok-heading">== Metrics</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">13</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">14</span><span class="mk-tok-keyword">#table</span><span>(columns: 2,</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">15</span><span>  </span><span class="mk-tok-string">[Metric]</span><span>, </span><span class="mk-tok-string">[Value]</span><span>,</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">16</span><span>  </span><span class="mk-tok-string">[MRR]</span><span>, </span><span class="mk-tok-string">[$48k]</span><span>,</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">17</span><span>  </span><span class="mk-tok-string">[Users]</span><span>, </span><span class="mk-tok-string">[2,400]</span><span>)</span></div>
+    </details>
+  </div>
+</section>
+<section class="mk-section mk-section-tinted mk-demo-section">
+  <div class="mk-container">
+    <h2 id="demo-heading" class="mk-section-h">
+      From Typst source to finished page
+    </h2>
+    <div class="mk-demo-tabs" role="group" aria-labelledby="demo-heading">
+      <button type="button" class="mk-demo-tab" aria-controls="demo-report" aria-pressed="true">
+        Quarterly Report
+      </button>
+      <button type="button" class="mk-demo-tab" aria-controls="demo-cv" aria-pressed="false">
+        CV / Resume
+      </button>
+      <button type="button" class="mk-demo-tab" aria-controls="demo-paper" aria-pressed="false">
+        Research Paper
+      </button>
+      <button type="button" class="mk-demo-tab" aria-controls="demo-invoice" aria-pressed="false">
+        Invoice
+      </button>
+    </div>
+    <div class="mk-demo-art">
+      <div id="demo-report" class="mk-demo-panel">
+        <div class="mk-demo-split">
+          <div class="mk-demo-src">
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">1</span><span class="mk-tok-keyword">#set</span><span> page(margin: </span><span class="mk-tok-string">1in</span><span>, paper: </span><span class="mk-tok-string">"a4"</span><span>)</span>
             </div>
-            <div class="mk-demo-preview">
-              <div class="mk-mock-pdf-page">
-                <div class="mk-mock-pdf-h1">Q2 2026 Report</div>
-                <div class="mk-mock-pdf-date">April 30, 2026</div>
-                <div class="mk-mock-pdf-h2">Executive Summary</div>
-                <p class="mk-mock-pdf-p">Revenue grew <b>34%</b> YoY. Churn remained below 3%.</p>
-                <div class="mk-mock-pdf-h2">Metrics</div>
-                <table class="mk-demo-table"><tr><th>Metric</th><th>Value</th></tr><tr><td>MRR</td><td>$48k</td></tr><tr><td>Users</td><td>2,400</td></tr></table>
-              </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">2</span><span class="mk-tok-keyword">#set</span><span> text(font: </span><span class="mk-tok-string">"Inter"</span><span>, size: </span><span class="mk-tok-string">11pt</span><span>)</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">3</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">4</span><span class="mk-tok-heading">= Q2 2026 Report</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">5</span><span class="mk-tok-keyword">#datetime</span><span>.today().display()</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">6</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">7</span><span class="mk-tok-heading">== Executive Summary</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">8</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">9</span><span>Revenue grew </span><span class="mk-tok-em">*34%*</span><span> YoY.</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">10</span><span>Churn remained below 3%.</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">11</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">12</span><span class="mk-tok-heading">== Metrics</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">13</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">14</span><span class="mk-tok-keyword">#table</span><span>(columns: 2,</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">15</span><span> </span><span class="mk-tok-string">[Metric]</span><span>, </span><span class="mk-tok-string">[Value]</span><span>,</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">16</span><span> </span><span class="mk-tok-string">[MRR]</span><span>, </span><span class="mk-tok-string">[$48k]</span><span>,</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">17</span><span> </span><span class="mk-tok-string">[Users]</span><span>, </span><span class="mk-tok-string">[2,400]</span><span>)</span>
             </div>
           </div>
-        </div>
-        <div class="mk-demo-panel" data-panel="cv">
-          <div class="mk-demo-split">
-            <div class="mk-demo-src">
-              <div class="mk-mock-ln"><span class="mk-mock-gn">1</span><span class="mk-tok-keyword">#set</span><span> text(font: </span><span class="mk-tok-string">"IBM Plex Sans"</span><span>)</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">2</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">3</span><span class="mk-tok-heading">= Jane Smith</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">4</span><span>jane@example.com · github.com/jsmith</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">5</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">6</span><span class="mk-tok-heading">== Experience</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">7</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">8</span><span class="mk-tok-em">*Senior Engineer*</span><span> — Acme Corp</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">9</span><span class="mk-tok-comment">// 2022 – present</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">10</span><span>- Led backend rewrite, cut p99 by 60%</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">11</span><span>- Hired and grew team to 8 engineers</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">12</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">13</span><span class="mk-tok-heading">== Education</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">14</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">15</span><span>BSc Computer Science, MIT, 2019</span></div>
-            </div>
-            <div class="mk-demo-preview">
-              <div class="mk-mock-pdf-page">
-                <div class="mk-mock-pdf-h1">Jane Smith</div>
-                <div class="mk-mock-pdf-date">jane@example.com · github.com/jsmith</div>
-                <div class="mk-mock-pdf-h2">Experience</div>
-                <p class="mk-mock-pdf-p"><b>Senior Engineer</b> — Acme Corp <span style="color:#71717a;font-size:9pt">2022–present</span><br/>• Led backend rewrite, cut p99 by 60%<br/>• Hired and grew team to 8 engineers</p>
-                <div class="mk-mock-pdf-h2">Education</div>
-                <p class="mk-mock-pdf-p">BSc Computer Science, MIT, 2019</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="mk-demo-panel" data-panel="paper">
-          <div class="mk-demo-split">
-            <div class="mk-demo-src">
-              <div class="mk-mock-ln"><span class="mk-mock-gn">1</span><span class="mk-tok-keyword">#set</span><span> page(columns: </span><span class="mk-tok-string">2</span><span>, margin: </span><span class="mk-tok-string">.8in</span><span>)</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">2</span><span class="mk-tok-keyword">#set</span><span> par(justify: </span><span class="mk-tok-string">true</span><span>)</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">3</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">4</span><span class="mk-tok-heading">= Attention Is All You Need</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">5</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">6</span><span class="mk-tok-em">*Abstract*</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">7</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">8</span><span>We propose a new architecture</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">9</span><span>based solely on attention mechanisms,</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">10</span><span>dispensing with recurrence entirely.</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">11</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">12</span><span class="mk-tok-heading">== 1. Introduction</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">13</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">14</span><span>Recurrent models have long dominated</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">15</span><span>sequence transduction tasks @vaswani2017.</span></div>
-            </div>
-            <div class="mk-demo-preview">
-              <div class="mk-mock-pdf-page" style="font-size:8.5pt">
-                <div class="mk-mock-pdf-h1" style="font-size:13pt;text-align:center">Attention Is All You Need</div>
-                <div class="mk-mock-pdf-date" style="text-align:center">Vaswani et al. · 2017</div>
-                <p class="mk-mock-pdf-p"><b>Abstract.</b> We propose a new architecture based solely on attention mechanisms, dispensing with recurrence entirely. Experiments on two machine translation tasks show it to be superior in quality.</p>
-                <div class="mk-mock-pdf-h2">1. Introduction</div>
-                <p class="mk-mock-pdf-p">Recurrent models have long dominated sequence transduction tasks. The Transformer allows for significantly more parallelization.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="mk-demo-panel" data-panel="invoice">
-          <div class="mk-demo-split">
-            <div class="mk-demo-src">
-              <div class="mk-mock-ln"><span class="mk-mock-gn">1</span><span class="mk-tok-heading">= Invoice #042</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">2</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">3</span><span class="mk-tok-em">*From:*</span><span> Jane Smith Consulting</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">4</span><span class="mk-tok-em">*To:*</span><span> Acme Corp</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">5</span><span class="mk-tok-em">*Date:*</span><span> </span><span class="mk-tok-keyword">#datetime</span><span>.today().display()</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">6</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">7</span><span class="mk-tok-keyword">#table</span><span>(columns: (1fr, auto, auto),</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">8</span><span>  </span><span class="mk-tok-string">[Description]</span><span>, </span><span class="mk-tok-string">[Qty]</span><span>, </span><span class="mk-tok-string">[Amount]</span><span>,</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">9</span><span>  </span><span class="mk-tok-string">[Design work]</span><span>, </span><span class="mk-tok-string">[8h]</span><span>, </span><span class="mk-tok-string">[$960]</span><span>,</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">10</span><span>  </span><span class="mk-tok-string">[Development]</span><span>, </span><span class="mk-tok-string">[16h]</span><span>, </span><span class="mk-tok-string">[$2,400]</span><span>,</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">11</span><span>)</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">12</span></div>
-              <div class="mk-mock-ln"><span class="mk-mock-gn">13</span><span class="mk-tok-em">*Total: $3,360*</span></div>
-            </div>
-            <div class="mk-demo-preview">
-              <div class="mk-mock-pdf-page">
-                <div class="mk-mock-pdf-h1">Invoice #042</div>
-                <div class="mk-mock-pdf-date">April 30, 2026</div>
-                <p class="mk-mock-pdf-p" style="margin-bottom:4px"><b>From:</b> Jane Smith Consulting<br/><b>To:</b> Acme Corp</p>
-                <table class="mk-demo-table" style="margin-top:12px"><tr><th>Description</th><th>Qty</th><th>Amount</th></tr><tr><td>Design work</td><td>8h</td><td>$960</td></tr><tr><td>Development</td><td>16h</td><td>$2,400</td></tr></table>
-                <p class="mk-mock-pdf-p" style="margin-top:12px;font-weight:700;font-size:11pt">Total: $3,360</p>
-              </div>
+          <div class="mk-demo-preview">
+            <div class="mk-mock-pdf-page">
+              <div class="mk-mock-pdf-h1">Q2 2026 Report</div>
+              <div class="mk-mock-pdf-date">April 30, 2026</div>
+              <div class="mk-mock-pdf-h2">Executive Summary</div>
+              <p class="mk-mock-pdf-p">Revenue grew <b>34%</b> YoY. Churn remained below 3%.</p>
+              <div class="mk-mock-pdf-h2">Metrics</div>
+              <table class="mk-demo-table">
+                <tr>
+                  <th>Metric</th>
+                  <th>Value</th>
+                </tr>
+                <tr>
+                  <td>MRR</td>
+                  <td>$48k</td>
+                </tr>
+                <tr>
+                  <td>Users</td>
+                  <td>2,400</td>
+                </tr>
+              </table>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Use cases -->
-  <section class="mk-section mk-usecase-section">
-    <div class="mk-container">
-      <p class="mk-eyebrow mk-reveal">Use cases</p>
-      <h2 class="mk-section-h mk-reveal">Whatever you write, Typst handles it.</h2>
-      <div class="mk-usecase-grid mk-reveal-group">
-        <div class="mk-usecase"><div class="mk-usecase-icon">🎓</div><h3>Academic papers</h3><p>Multi-column layouts, citations, math equations, and bibliography — exactly as journals require.</p></div>
-        <div class="mk-usecase"><div class="mk-usecase-icon">📄</div><h3>CVs & Resumes</h3><p>Pixel-perfect one-pagers. Update once, every position reflows without fighting Word styles.</p></div>
-        <div class="mk-usecase"><div class="mk-usecase-icon">📊</div><h3>Technical reports</h3><p>Tables, code blocks, cross-references, and version-controlled source. No more PDF drift.</p></div>
-        <div class="mk-usecase"><div class="mk-usecase-icon">🧾</div><h3>Invoices & contracts</h3><p>Consistent branded documents generated from structured data. No design tool required.</p></div>
-        <div class="mk-usecase"><div class="mk-usecase-icon">📝</div><h3>Lecture notes</h3><p>Math-heavy slides and handouts that actually look professional. Export to PDF in seconds.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing -->
-  <section id="pricing" class="mk-section">
-    <div class="mk-container">
-      <p class="mk-eyebrow mk-reveal">Pricing</p>
-      <h2 class="mk-section-h mk-reveal">Simple plans. No surprises.</h2>
-      <p class="mk-section-sub mk-reveal">Start on the free plan. Upgrade only when you need more headroom.</p>
-      <div class="mk-price-grid mk-reveal-group">
-        <div class="mk-price">
-          <p class="mk-price-name">Free</p>
-          <p class="mk-price-desc">Everything you need to start writing.</p>
-          <div class="mk-price-amt">$0 <small>forever</small></div>
-          <a href="#" class="mk-btn mk-btn-outline" style="width:100%;justify-content:center;margin-top:18px">Start free</a>
-          <ul class="mk-price-list">
-            <li><span class="mk-price-check">✓</span> 3 projects</li>
-            <li><span class="mk-price-check">✓</span> 100 MB asset storage</li>
-            <li><span class="mk-price-check">✓</span> Public share links</li>
-            <li><span class="mk-price-check">✓</span> Community support</li>
-          </ul>
-        </div>
-        <div class="mk-price mk-price-featured">
-          <div class="mk-price-pop">Most popular</div>
-          <p class="mk-price-name">Pro</p>
-          <p class="mk-price-desc">For working writers and teams.</p>
-          <div class="mk-price-amt">$8 <small>per month</small></div>
-          <a href="#" class="mk-btn mk-btn-primary" style="width:100%;justify-content:center;margin-top:18px">Try Pro free</a>
-          <ul class="mk-price-list">
-            <li><span class="mk-price-check">✓</span> Unlimited projects</li>
-            <li><span class="mk-price-check">✓</span> 5 GB asset storage</li>
-            <li><span class="mk-price-check">✓</span> Private share links</li>
-            <li><span class="mk-price-check">✓</span> Custom fonts</li>
-            <li><span class="mk-price-check">✓</span> Email support</li>
-          </ul>
-        </div>
-        <div class="mk-price">
-          <p class="mk-price-name">Team</p>
-          <p class="mk-price-desc">For organizations who ship.</p>
-          <div class="mk-price-amt">$24 <small>per seat / mo</small></div>
-          <a href="mailto:hello@typster.app" class="mk-btn mk-btn-outline" style="width:100%;justify-content:center;margin-top:18px">Contact sales</a>
-          <ul class="mk-price-list">
-            <li><span class="mk-price-check">✓</span> Everything in Pro</li>
-            <li><span class="mk-price-check">✓</span> Shared workspaces</li>
-            <li><span class="mk-price-check">✓</span> SSO + audit log</li>
-            <li><span class="mk-price-check">✓</span> Priority support</li>
-            <li><span class="mk-price-check">✓</span> 99.9% SLA</li>
-          </ul>
+      <div id="demo-cv" class="mk-demo-panel" hidden>
+        <div class="mk-demo-split">
+          <div class="mk-demo-src">
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">1</span><span class="mk-tok-keyword">#set</span><span> text(font: </span><span class="mk-tok-string">"IBM Plex Sans"</span><span>)</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">2</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">3</span><span class="mk-tok-heading">= Jane Smith</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">4</span><span>jane@example.com · github.com/jsmith</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">5</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">6</span><span class="mk-tok-heading">== Experience</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">7</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">8</span><span class="mk-tok-em">*Senior Engineer*</span><span> — Acme Corp</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">9</span><span class="mk-tok-comment">// 2022 – present</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">10</span><span>- Led backend rewrite, cut p99 by 60%</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">11</span><span>- Hired and grew team to 8 engineers</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">12</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">13</span><span class="mk-tok-heading">== Education</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">14</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">15</span><span>BSc Computer Science, MIT, 2019</span>
+            </div>
+          </div>
+          <div class="mk-demo-preview">
+            <div class="mk-mock-pdf-page">
+              <div class="mk-mock-pdf-h1">Jane Smith</div>
+              <div class="mk-mock-pdf-date">jane@example.com · github.com/jsmith</div>
+              <div class="mk-mock-pdf-h2">Experience</div>
+              <p class="mk-mock-pdf-p">
+                <b>Senior Engineer</b> — Acme Corp <span style="color:#71717a;font-size:9pt">2022–present</span><br>• Led backend rewrite, cut p99 by 60%<br>• Hired and grew team to 8 engineers
+              </p>
+              <div class="mk-mock-pdf-h2">Education</div>
+              <p class="mk-mock-pdf-p">BSc Computer Science, MIT, 2019</p>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="mk-section">
-    <div class="mk-container">
-      <p class="mk-eyebrow mk-reveal">FAQ</p>
-      <h2 class="mk-section-h mk-reveal">Questions, answered.</h2>
-      <div class="mk-faq mk-reveal-group">
-        <details class="mk-faq-item"><summary>Do I need to install anything? <span class="mk-faq-icon">+</span></summary><p>No. Typster runs entirely in the browser. The Typst compiler is bundled in our edge runtime; you just write and hit save.</p></details>
-        <details class="mk-faq-item"><summary>Can I bring my own fonts? <span class="mk-faq-icon">+</span></summary><p>Yes. Upload TTF or OTF files into a project; Typst will read them on every compile run.</p></details>
-        <details class="mk-faq-item"><summary>Is there a desktop app? <span class="mk-faq-icon">+</span></summary><p>A desktop build is on the roadmap. The web app is already keyboard-first and works offline once loaded.</p></details>
-        <details class="mk-faq-item"><summary>How does pricing work for students? <span class="mk-faq-icon">+</span></summary><p>The free plan is unlimited for personal use. Email us with a .edu address for a free year of Pro.</p></details>
-        <details class="mk-faq-item"><summary>Is my work private? <span class="mk-faq-icon">+</span></summary><p>Projects are private by default. Sharing is opt-in and revocable, per project, per link.</p></details>
+      <div id="demo-paper" class="mk-demo-panel" hidden>
+        <div class="mk-demo-split">
+          <div class="mk-demo-src">
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">1</span><span class="mk-tok-keyword">#set</span><span> page(columns: </span><span class="mk-tok-string">2</span><span>, margin: </span><span class="mk-tok-string">.8in</span><span>)</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">2</span><span class="mk-tok-keyword">#set</span><span> par(justify: </span><span class="mk-tok-string">true</span><span>)</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">3</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">4</span><span class="mk-tok-heading">= Attention Is All You Need</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">5</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">6</span><span class="mk-tok-em">*Abstract*</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">7</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">8</span><span>We propose a new architecture</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">9</span><span>based solely on attention mechanisms,</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">10</span><span>dispensing with recurrence entirely.</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">11</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">12</span><span class="mk-tok-heading">== 1. Introduction</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">13</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">14</span><span>Recurrent models have long dominated</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">15</span><span>sequence transduction tasks </span><span>@vaswani2017.</span>
+            </div>
+          </div>
+          <div class="mk-demo-preview">
+            <div class="mk-mock-pdf-page" style="font-size:8.5pt">
+              <div class="mk-mock-pdf-h1" style="font-size:13pt;text-align:center">
+                Attention Is All You Need
+              </div>
+              <div class="mk-mock-pdf-date" style="text-align:center">Vaswani et al. · 2017</div>
+              <p class="mk-mock-pdf-p">
+                <b>Abstract.</b> We propose a new architecture based solely on attention mechanisms, dispensing with recurrence entirely. Experiments on two machine translation tasks show it to be superior in quality.
+              </p>
+              <div class="mk-mock-pdf-h2">1. Introduction</div>
+              <p class="mk-mock-pdf-p">
+                Recurrent models have long dominated sequence transduction tasks. The Transformer allows for significantly more parallelization.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="demo-invoice" class="mk-demo-panel" hidden>
+        <div class="mk-demo-split">
+          <div class="mk-demo-src">
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">1</span><span class="mk-tok-heading">= Invoice #042</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">2</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">3</span><span class="mk-tok-em">*From:*</span><span> Jane Smith Consulting</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">4</span><span class="mk-tok-em">*To:*</span><span> Acme Corp</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">5</span><span class="mk-tok-em">*Date:*</span><span> </span><span class="mk-tok-keyword">#datetime</span><span>.today().display()</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">6</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">7</span><span class="mk-tok-keyword">#table</span><span>(columns: (1fr, auto, auto),</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">8</span><span> </span><span class="mk-tok-string">[Description]</span><span>, </span><span class="mk-tok-string">[Qty]</span><span>, </span><span class="mk-tok-string">[Amount]</span><span>,</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">9</span><span> </span><span class="mk-tok-string">[Design work]</span><span>, </span><span class="mk-tok-string">[8h]</span><span>, </span><span class="mk-tok-string">[$960]</span><span>,</span>
+            </div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">10</span><span> </span><span class="mk-tok-string">[Development]</span><span>, </span><span class="mk-tok-string">[16h]</span><span>, </span><span class="mk-tok-string">[$2,400]</span><span>,</span>
+            </div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">11</span><span>)</span></div>
+            <div class="mk-mock-ln"><span class="mk-mock-gn">12</span></div>
+            <div class="mk-mock-ln">
+              <span class="mk-mock-gn">13</span><span class="mk-tok-em">*Total: $3,360*</span>
+            </div>
+          </div>
+          <div class="mk-demo-preview">
+            <div class="mk-mock-pdf-page">
+              <div class="mk-mock-pdf-h1">Invoice #042</div>
+              <div class="mk-mock-pdf-date">April 30, 2026</div>
+              <p class="mk-mock-pdf-p" style="margin-bottom:4px">
+                <b>From:</b> Jane Smith Consulting<br><b>To:</b> Acme Corp
+              </p>
+              <table class="mk-demo-table" style="margin-top:12px">
+                <tr>
+                  <th>Description</th>
+                  <th>Qty</th>
+                  <th>Amount</th>
+                </tr>
+                <tr>
+                  <td>Design work</td>
+                  <td>8h</td>
+                  <td>$960</td>
+                </tr>
+                <tr>
+                  <td>Development</td>
+                  <td>16h</td>
+                  <td>$2,400</td>
+                </tr>
+              </table>
+              <p class="mk-mock-pdf-p" style="margin-top:12px;font-weight:700;font-size:11pt">
+                Total: $3,360
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
-
-  <!-- CTA band -->
-  <section class="mk-cta-band">
-    <h2>Ready to write something beautiful?</h2>
-    <p>Join 2,400 writers already using Typster. Free forever, no credit card required.</p>
-    <a href="#" class="mk-btn mk-btn-light mk-btn-lg">
-      Create your free account
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
-  </section>
-
-  <!-- Footer -->
-  <footer class="mk-foot">
-    <div class="mk-foot-inner">
-      <div class="mk-foot-brand">
-        <div class="mk-brand"><div class="mk-brand-mark">T</div><span>Typster</span></div>
-        <p>The Typst editor for writing that ships.<br/>Made in the open. Public code.</p>
+  </div>
+</section>
+<section class="mk-section mk-writing">
+  <div class="mk-container">
+    <div class="mk-section-intro">
+      <h2 class="mk-section-h">Whatever you're writing, <em>Typster</em> fits.</h2>
+    </div>
+    <div class="mk-writing-list">
+      <article class="mk-writing-item">
+  <h3>Academic papers</h3>
+  <p>Multi-column layouts, citations, math equations, and bibliography — exactly as journals require.</p>
+</article>
+      <article class="mk-writing-item">
+  <h3>CVs &amp; Resumes</h3>
+  <p>Pixel-perfect one-pagers. Update once, every position reflows without fighting Word styles.</p>
+</article>
+      <article class="mk-writing-item">
+  <h3>Technical reports</h3>
+  <p>Tables, code blocks, cross-references, and version-controlled source. No more PDF drift.</p>
+</article>
+      <article class="mk-writing-item">
+  <h3>Invoices &amp; contracts</h3>
+  <p>Branded documents from structured data. Typster keeps every invoice consistent — no design tool required.</p>
+</article>
+      <article class="mk-writing-item">
+  <h3>Lecture notes</h3>
+  <p>Math-heavy handouts that don't look like they came from Word '97. PDF in seconds.</p>
+</article>
+    </div>
+  </div>
+</section>
+<section id="roadmap" class="mk-section mk-section-tinted mk-roadmap">
+  <div class="mk-container">
+    <div class="mk-section-intro">
+      <h2 class="mk-section-h">Where <em>Typster</em> is heading.</h2>
+      <p class="mk-section-sub">Planned for upcoming releases.</p>
+    </div>
+    <div class="mk-roadmap-list">
+      <section class="mk-roadmap-group" aria-label="Soon">
+        <p class="mk-roadmap-status">Soon</p>
+        <article class="mk-roadmap-item">
+  <h3>Live collaboration</h3>
+  <p>Share an editing pane with co-authors. Cursors, selections, and inline comments — same keyboard-first flow, two writers.</p>
+</article>
+        <article class="mk-roadmap-item">
+  <h3>Zotero sync</h3>
+  <p>Connect your Zotero library to any project. Cite by hotkey, auto-import <code>.bib</code>, refs stay in sync — no more pasting keys by hand.</p>
+</article>
+        <article class="mk-roadmap-item">
+  <h3>AI writing assist</h3>
+  <p>Section drafts, citation suggestions, and Typst-aware refactors. Opt-in per project — your draft stays yours.</p>
+</article>
+      </section>
+      <section class="mk-roadmap-group" aria-label="Later">
+        <p class="mk-roadmap-status">Later</p>
+        <article class="mk-roadmap-item">
+  <h3>Project from source</h3>
+  <p>Drop a markdown bundle, paper PDF, or notes folder. Typster scaffolds a Typst project — chapters, refs, layout — that you own end-to-end.</p>
+</article>
+        <article class="mk-roadmap-item">
+  <h3>WYSIWYG mode</h3>
+  <p>Toggle into a rendered view to type, format, and place figures without touching markup. Switch back to source whenever the math gets serious.</p>
+</article>
+      </section>
+    </div>
+  </div>
+</section>
+<section id="pricing" class="mk-section">
+  <div class="mk-container">
+    <h2 class="mk-section-h">Plans and pricing</h2>
+    <p class="mk-section-sub">
+      Free covers most writers. Pro and Team unlock when you outgrow it.
+    </p>
+    <div class="mk-price-grid">
+      <div class="mk-price">
+        <h3 class="mk-price-name">Free</h3>
+        <p class="mk-price-desc">Everything you need to start writing.</p>
+        <div class="mk-price-amt">$0 <small>forever</small></div>
+        <a href="http://localhost:4000/users/register" class="mk-btn mk-btn-outline">
+          Start free
+        </a>
+        <ul class="mk-price-list">
+          <li>
+            <span class="hero-check mk-price-check"></span> 3 projects
+          </li>
+          <li>
+            <span class="hero-check mk-price-check"></span> 100 MB asset storage
+          </li>
+          <li>
+            <span class="hero-check mk-price-check"></span> Public share links
+          </li>
+          <li>
+            <span class="hero-check mk-price-check"></span> Community support
+          </li>
+        </ul>
       </div>
-      <div class="mk-foot-cols">
-        <div class="mk-foot-col"><h5>Product</h5><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#">Changelog</a><a href="#">Roadmap</a></div>
-        <div class="mk-foot-col"><h5>Resources</h5><a href="https://typst.app/docs" target="_blank">Docs</a><a href="#">Typst guide</a><a href="#">Templates</a><a href="#">Status</a></div>
-        <div class="mk-foot-col"><h5>Company</h5><a href="#">About</a><a href="#">Blog</a><a href="#">Contact</a><a href="#">Privacy</a></div>
+      <div class="mk-price mk-price-featured">
+        <h3 class="mk-price-name">Pro</h3>
+        <p class="mk-price-desc">
+          For working writers — unlimited projects, custom fonts, private sharing.
+        </p>
+        <div class="mk-price-amt">$8 <small>per month</small></div>
+        <a href="http://localhost:4000/users/register" class="mk-btn mk-btn-primary">
+          Try Pro free
+        </a>
+        <ul class="mk-price-list">
+          <li>
+            <span class="hero-check mk-price-check"></span> Unlimited projects
+          </li>
+          <li>
+            <span class="hero-check mk-price-check"></span> 5 GB asset storage
+          </li>
+          <li>
+            <span class="hero-check mk-price-check"></span> Private share links
+          </li>
+          <li>
+            <span class="hero-check mk-price-check"></span> Custom fonts
+          </li>
+          <li>
+            <span class="hero-check mk-price-check"></span> Email support
+          </li>
+        </ul>
+      </div>
+      <div class="mk-price">
+        <h3 class="mk-price-name">Team</h3>
+        <p class="mk-price-desc">For organizations producing documents at scale.</p>
+        <div class="mk-price-amt">
+          $24 <small>per seat / mo</small>
+        </div>
+        <a href="mailto:hello@typster.app" class="mk-btn mk-btn-outline">
+          Contact sales
+        </a>
+        <ul class="mk-price-list">
+          <li>
+            <span class="hero-check mk-price-check"></span> Everything in Pro
+          </li>
+          <li>
+            <span class="hero-check mk-price-check"></span> Shared workspaces
+          </li>
+          <li>
+            <span class="hero-check mk-price-check"></span> SSO + audit log
+          </li>
+          <li>
+            <span class="hero-check mk-price-check"></span> Priority support
+          </li>
+          <li>
+            <span class="hero-check mk-price-check"></span> 99.9% SLA
+          </li>
+        </ul>
       </div>
     </div>
-    <div class="mk-foot-bottom">
-      <span>© 2026 Typster. Source-available under the Typster NC-SA License.</span>
-      <span>Made with Typst, Phoenix, and care.</span>
+  </div>
+</section>
+<section id="faq" class="mk-section mk-faq-section">
+  <div class="mk-container">
+    <h2 class="mk-section-h">Questions, answered.</h2>
+    <div class="mk-faq">
+      <details class="mk-faq-item">
+        <summary>
+          Do I need to install anything? <span class="hero-plus mk-faq-icon"></span>
+        </summary>
+        <p>Nope. Typster runs in your browser; the Typst compiler is bundled in our edge runtime. Open the tab and write.</p>
+      </details>
+      <details class="mk-faq-item">
+        <summary>
+          Why not just use Overleaf? <span class="hero-plus mk-faq-icon"></span>
+        </summary>
+        <p>If LaTeX works for you, stay there. Typst has simpler syntax, compiles in milliseconds, and stays out of your way. Typster is the editor that lets it.</p>
+      </details>
+      <details class="mk-faq-item">
+        <summary>
+          Will Typster work for my dissertation? <span class="hero-plus mk-faq-icon"></span>
+        </summary>
+        <p>Yes. Multi-file projects, citations (<code>.bib</code>), custom fonts, byte-stable compiles, and your committee's template — all supported.</p>
+      </details>
+      <details class="mk-faq-item">
+        <summary>
+          Can I bring my own fonts? <span class="hero-plus mk-faq-icon"></span>
+        </summary>
+        <p>Yes — upload TTF or OTF per project, or paste a Google Fonts URL and Typster will fetch them for you. Either way, your typefaces compile every time, no substitutions.</p>
+      </details>
+      <details class="mk-faq-item">
+        <summary>
+          Is there a desktop app? <span class="hero-plus mk-faq-icon"></span>
+        </summary>
+        <p>On the roadmap. Until then, the web app is keyboard-first and works offline once loaded — most writers don't notice the difference.</p>
+      </details>
+      <details class="mk-faq-item">
+        <summary>
+          Is my work private? <span class="hero-plus mk-faq-icon"></span>
+        </summary>
+        <p>Projects are private by default. Sharing is opt-in and revocable, per project, per link.</p>
+      </details>
     </div>
-  </footer>
-
-<script>
-  // Nav scroll state
-  (function initNav() {
-    const nav = document.querySelector('.mk-nav');
-    if (!nav) return;
-    const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 16);
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-  })();
-
-  // Reveal animations
-  (function initMotion() {
-    if (!('IntersectionObserver' in window)) return;
-    document.body.classList.add('js-motion');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.mk-reveal').forEach(el => observer.observe(el));
-    document.querySelectorAll('.mk-reveal-group').forEach(el => {
-      Array.from(el.children).forEach((child, i) => child.style.setProperty('--i', i));
-      observer.observe(el);
-    });
-  })();
-</script>
-</body>
+  </div>
+</section>
+<footer class="mk-foot">
+  <div class="mk-foot-inner">
+    <div class="mk-foot-brand">
+      <div class="mk-brand">
+        <div class="mk-brand-mark">T</div>
+        <span>Typster</span>
+      </div>
+      <p>The Typst editor for writing that lands.<br>Made in the open. Public code.</p>
+    </div>
+    <div class="mk-foot-cols">
+      <div class="mk-foot-col">
+        <h5>Resources</h5>
+        <a href="https://typst.app/docs" target="_blank" rel="noreferrer">
+          Docs
+        </a>
+        <a href="http://localhost:4000/projects#templates-panel">Templates</a>
+        <a href="https://github.com/typster-io/typster">Star on GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="mk-foot-bottom"><span>© 2026 Typster. Source-available under the Typster NC-SA License.</span></div>
+</footer>
+  <script>
+const platformHint =
+  navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || ""
+document.documentElement.classList.toggle("is-mac", /mac/i.test(platformHint))
+// In-page section links keep the same document, so dismiss their navigation popover.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.("#mk-mobile-links a")
+  if (link) link.closest("[popover]").hidePopover()
+})
+// Restore keyboard focus even in browsers that leave focus on the document
+// when a visitor clicks a button inside an open popover.
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || event.defaultPrevented) return
+  const menu = document.querySelector("#mk-mobile-links:popover-open, #tb-account-menu:popover-open")
+  if (!menu) return
+  menu.hidePopover()
+  document.querySelector(`[popovertarget="${menu.id}"]`)?.focus()
+  event.preventDefault()
+})
+window.toggleMkTheme = () => {
+  window.setMkTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark")
+}
+// ── Nav scroll state ─────────────────────────────────────────────────────
+(function initNav() {
+  const nav = document.querySelector('.mk-nav');
+  if (!nav) return;
+  const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 16);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+document.querySelector(".mk-demo-tabs")?.addEventListener("click", (event) => {
+  const selected = event.target.closest(".mk-demo-tab")
+  if (!selected) return
+  for (const button of event.currentTarget.querySelectorAll(".mk-demo-tab")) {
+    const active = button === selected
+    button.setAttribute("aria-pressed", String(active))
+    document.getElementById(button.getAttribute("aria-controls")).hidden = !active
+  }
+});
+</script></body>
 </html>

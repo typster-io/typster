@@ -460,7 +460,6 @@ defmodule TypsterWeb.EditorLiveTest do
 
     assert has_element?(view, "#assets-folder[aria-expanded=true]", "assets")
     assert has_element?(view, "#asset-tree [id$=\"asset-entry-#{image.id}\"]")
-    assert has_element?(view, "#sidebar-find-file", "Find file")
     refute has_element?(view, ".ts-side__outline")
 
     render_hook(view, "outline_parsed", %{
@@ -587,7 +586,8 @@ defmodule TypsterWeb.EditorLiveTest do
 
     render_hook(view, "update_preview", %{"ms" => 47, "pages" => 1})
 
-    assert has_element?(view, ".ts-tb__compile.is-success", "47")
+    assert has_element?(view, ".ts-tb__compile.is-success", "Compiled")
+    assert has_element?(view, ".ts-statusbar__item", "47ms")
     refute has_element?(view, ".ts-tb__compile.is-error")
   end
 

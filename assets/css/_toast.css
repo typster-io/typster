@@ -20,16 +20,16 @@
   gap: 12px;
   padding: 12px 14px;
   border-radius: var(--mk-r);
-  border: 1px solid var(--tone-bd, var(--mk-bd));
+  border: 1px solid var(--mk-bd);
   background: var(--mk-bg);
-  box-shadow: var(--mk-sh-md);
+  box-shadow: var(--mk-sh-sm);
   pointer-events: all;
   position: relative;
   overflow: hidden;
-  animation: mkToastIn 0.28s var(--mk-ease-out) both;
+  animation: mkToastIn 0.16s var(--mk-ease-out) both;
 }
 .mk-toast.is-leaving {
-  animation: mkToastOut 0.22s var(--mk-ease-in-out) both;
+  animation: mkToastOut 0.14s var(--mk-ease-in-out) both;
 }
 /* Status-tinted accents pull from `--tone-solid`; default falls back to neutrals. */
 .mk-toast-dot {
@@ -99,14 +99,8 @@
   animation: mkToastProgress linear both;
 }
 
-@keyframes mkToastIn {
-  from { opacity: 0; transform: translateX(14px) scale(0.96); }
-  to   { opacity: 1; transform: translateX(0) scale(1); }
-}
-@keyframes mkToastOut {
-  0%   { opacity: 1; transform: translateX(0) scale(1);       max-height: 200px; padding-top: 14px; padding-bottom: 14px; }
-  100% { opacity: 0; transform: translateX(16px) scale(0.94); max-height: 0;     padding-top: 0;    padding-bottom: 0; }
-}
+@keyframes mkToastIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mkToastOut { from { opacity: 1; } to { opacity: 0; } }
 @keyframes mkToastProgress {
   from { transform: scaleX(1); }
   to   { transform: scaleX(0); }

@@ -23,7 +23,12 @@ defmodule TypsterWeb.UserLive.Settings do
               </div>
               <div class="ts-prefrow">
                 <span class="ts-prefrow__label">{gettext("settings.appearance.accent")}</span>
-                <div class="ts-swatches" id="accent-swatches">
+                <div
+                  class="ts-swatches"
+                  id="accent-swatches"
+                  role="group"
+                  aria-label={gettext("settings.appearance.accent")}
+                >
                   <button
                     :for={{key, hex} <- accent_swatches()}
                     type="button"
@@ -42,8 +47,16 @@ defmodule TypsterWeb.UserLive.Settings do
             </div>
           </section>
 
-          <section class="ts-settings-section">
-            <h2 class="ts-h3">{gettext("common.email")}</h2>
+          <details
+            id="settings-email"
+            class="ts-settings-detail"
+            phx-mounted={JS.ignore_attributes("open")}
+          >
+            <summary class="ts-disclosure">
+              <span>{gettext("common.email")}</span>
+              <span class="ts-setting-value">{@current_email}</span>
+              <.icon name="hero-chevron-right" class="size-4" />
+            </summary>
             <.form
               for={@email_form}
               id="email_form"
@@ -72,9 +85,16 @@ defmodule TypsterWeb.UserLive.Settings do
                 {gettext("settings.email.change")}
               </button>
             </.form>
-          </section>
-          <section class="ts-settings-section">
-            <h2 class="ts-h3">{gettext("common.password")}</h2>
+          </details>
+          <details
+            id="settings-password"
+            class="ts-settings-detail"
+            phx-mounted={JS.ignore_attributes("open")}
+          >
+            <summary class="ts-disclosure">
+              <span>{gettext("common.password")}</span>
+              <.icon name="hero-chevron-right" class="size-4" />
+            </summary>
             <.form
               for={@password_form}
               id="password_form"
@@ -122,7 +142,7 @@ defmodule TypsterWeb.UserLive.Settings do
                 {gettext("settings.password.save")}
               </button>
             </.form>
-          </section>
+          </details>
         </div>
       </main>
     </Layouts.app>
@@ -130,10 +150,10 @@ defmodule TypsterWeb.UserLive.Settings do
   end
 
   @accent_hexes %{
-    "indigo" => "#4f46e5",
+    "indigo" => "#504ba3",
     "violet" => "#7c3aed",
-    "sky" => "#0ea5e9",
-    "emerald" => "#10b981",
+    "sky" => "#0369a1",
+    "emerald" => "#047857",
     "rose" => "#e11d48"
   }
 

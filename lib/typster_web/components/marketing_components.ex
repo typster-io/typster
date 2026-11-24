@@ -5,20 +5,15 @@ defmodule TypsterWeb.MarketingComponents do
 
   use Phoenix.Component
 
-  attr :class, :string, default: "mk-detail"
-  attr :icon_class, :string, default: "mk-detail-icon"
-  attr :icon, :string, required: true
-  slot :title, required: true
-  slot :body, required: true
+  attr :class, :string, required: true
+  attr :title, :string, required: true
+  attr :body, :any, required: true
 
-  def icon_card(assigns) do
+  def detail_row(assigns) do
     ~H"""
     <article class={@class}>
-      <i data-lucide={@icon} class={@icon_class} aria-hidden="true"></i>
-      <div>
-        <h3>{render_slot(@title)}</h3>
-        <p>{render_slot(@body)}</p>
-      </div>
+      <h3>{@title}</h3>
+      <p>{@body}</p>
     </article>
     """
   end

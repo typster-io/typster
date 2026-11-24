@@ -1,6 +1,6 @@
 defmodule TypsterWeb.Components.UI.Toast do
   @moduledoc """
-  Toast notification component following the mira design system.
+  Toast notification component aligned with Typster theme tokens.
   """
   use Phoenix.Component
   import TypsterWeb.CoreComponents, only: [icon: 1]
@@ -75,28 +75,27 @@ defmodule TypsterWeb.Components.UI.Toast do
           "setTimeout(() => window.dispatchEvent(new CustomEvent('dismiss-toast', { detail: { id: '#{@id}' } })), #{@duration})"
       }
       class={[
-        "flex items-start gap-3 px-4 py-3 bg-white rounded-lg shadow-lg border",
-        toast_kind_border(@kind),
+        "flex items-start gap-3 rounded-lg border bg-[var(--mk-bg)] px-4 py-3 text-[var(--mk-fg)] border-[var(--mk-bd)] shadow-[var(--mk-sh-sm)]",
         @class
       ]}
       data-kind={@kind}
     >
       <div class={[
-        "w-2 h-2 rounded-full flex-shrink-0 mt-2",
+        "mt-2 h-2 w-2 flex-shrink-0 rounded-full",
         toast_kind_color(@kind)
       ]}>
       </div>
       <div class="flex-1 min-w-0">
         <%= if @title do %>
-          <h4 class="text-sm font-semibold text-gray-900">{@title}</h4>
+          <h4 class="text-sm font-semibold text-[var(--mk-fg)]">{@title}</h4>
         <% end %>
-        <p class="text-sm text-gray-600">{render_slot(@inner_block)}</p>
+        <p class="text-sm text-[var(--mk-fg2)]">{render_slot(@inner_block)}</p>
       </div>
       <button
         type="button"
         phx-click="dismiss_toast"
         phx-value-id={@id}
-        class="text-gray-400 hover:text-gray-600 transition-colors flex-shrink-0"
+        class="flex-shrink-0 text-[var(--mk-fg4)] transition-colors hover:text-[var(--mk-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mk-pri)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mk-bg)] motion-reduce:transition-none"
         aria-label="Close"
       >
         <.icon name="hero-x-mark" class="w-4 h-4" />
@@ -105,15 +104,10 @@ defmodule TypsterWeb.Components.UI.Toast do
     """
   end
 
-  defp toast_kind_border("success"), do: "border-green-200"
-  defp toast_kind_border("error"), do: "border-red-200"
-  defp toast_kind_border("warning"), do: "border-yellow-200"
-  defp toast_kind_border(_), do: "border-gray-200"
-
-  defp toast_kind_color("success"), do: "bg-green-500"
-  defp toast_kind_color("error"), do: "bg-red-500"
-  defp toast_kind_color("warning"), do: "bg-yellow-500"
-  defp toast_kind_color(_), do: "bg-gray-500"
+  defp toast_kind_color("success"), do: "bg-[var(--mk-success)]"
+  defp toast_kind_color("error"), do: "bg-[var(--mk-error)]"
+  defp toast_kind_color("warning"), do: "bg-[var(--mk-warning)]"
+  defp toast_kind_color(_), do: "bg-[var(--mk-fg3)]"
 
   @doc """
   Renders a dismiss button for toast notifications.
@@ -127,7 +121,7 @@ defmodule TypsterWeb.Components.UI.Toast do
       type="button"
       phx-click={@on_dismiss || "dismiss_toast"}
       phx-value-id={@id}
-      class="text-gray-400 hover:text-gray-600 transition-colors"
+      class="text-[var(--mk-fg4)] transition-colors hover:text-[var(--mk-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mk-pri)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mk-bg)] motion-reduce:transition-none"
       aria-label="Dismiss"
     >
       <.icon name="hero-x-mark" class="w-4 h-4" />

@@ -7,11 +7,13 @@ documents the current visual language and is the source of truth for tokens.
 
 ## Current direction
 
-The hero mock and interactive examples show the product. Use ruled lists for
-features, use cases, roadmap entries and plan comparisons. In the workspace,
-show available actions, group related controls and put secondary reference
-material behind a labelled disclosure. The original concepts below record the
-earlier redesign brief. Current component specifications live in `docs/landing-style.md`.
+Use a solid page surface, restrained indigo, and the existing Inter and Instrument Serif pairing.
+Let the editor mock and working examples carry the landing page. Group roadmap entries by timing.
+Keep document content and primary actions prominent in the workspace. Use labelled disclosures
+for template management and credential changes. Theme switches take effect immediately.
+
+The concepts below record the earlier redesign brief. Current component specifications live in
+`docs/landing-style.md`.
 
 ## Positioning anchor
 

@@ -579,8 +579,7 @@ export const EditorPanelSwitcher = {
   }
 }
 
-// Editor shell: captures ⌘K / Ctrl+K (and ⌘P, the sidebar's "Find file" hint)
-// to open the command palette, and
+// The editor shell opens the command palette with Ctrl/⌘K or Ctrl/⌘P and
 // re-initializes lucide icons after LiveView patches (the format toolbar and
 // palette render <i data-lucide> nodes that need svg upgrading on each patch).
 export const CommandPalette = {

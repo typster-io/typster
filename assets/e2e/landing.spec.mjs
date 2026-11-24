@@ -56,25 +56,22 @@ for (const locale of ["en", "ru"]) {
   })
 }
 
-test("the footer retains only mapped destinations", async ({ page }) => {
+test("the landing keeps unique reference destinations after distillation", async ({ page }) => {
   await page.goto("/")
 
   const links = page.locator(".mk-foot a")
-  await expect(links).toHaveCount(7)
+  await expect(links).toHaveCount(3)
 
   await expect.poll(() => links.evaluateAll(items => items.map(link => link.getAttribute("href")))).toEqual([
-    "#features",
-    "#pricing",
-    "#roadmap",
     "https://typst.app/docs",
-    "#how-it-works",
     "/projects#templates-panel",
     "https://github.com/typster-io/typster",
   ])
 
-  for (const target of ["#features", "#pricing", "#roadmap", "#how-it-works"]) {
-    await expect(page.locator(target)).toHaveCount(1)
-  }
+  await expect(page.locator("#how-it-works")).toHaveCount(0)
+  await expect(page.locator(".mk-cta-band")).toHaveCount(0)
+  await expect(page.locator(".mk-roadmap-status")).toHaveCount(2)
+  await expect(page.locator(".mk-roadmap-item")).toHaveCount(5)
 
   await page.locator('.mk-foot a[href="/projects#templates-panel"]').click()
   await expect(page).toHaveURL(/\/users\/log-in#templates-panel$/)

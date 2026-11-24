@@ -14,6 +14,8 @@ defmodule TypsterWeb.ErrorHTMLTest do
     assert html =~ "404"
     assert html =~ "Undefined reference"
     assert html =~ "ts-404"
+    refute html =~ "ts-404__glyph"
+    refute html =~ "ts-404__kicker"
     assert html =~ ~s(href="/")
     assert html =~ ~s(href="/projects")
   end

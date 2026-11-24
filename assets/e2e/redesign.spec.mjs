@@ -30,20 +30,6 @@ async function addMainFile(page) {
 }
 
 test.describe('Product UI redesign', () => {
-  test('the workspace texture is visible behind projects and settings', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 820 })
-    const sample = { clip: { x: 8, y: 140, width: 80, height: 80 }, animations: 'disabled' }
-    for (const route of ['/projects', '/users/settings']) {
-      await page.goto(route)
-      await expect(page.locator('.ts-main')).toBeVisible()
-      const textured = await page.screenshot(sample)
-      const hideTexture = await page.addStyleTag({ content: '.ts-app::before { visibility: hidden }' })
-      const flat = await page.screenshot(sample)
-      await hideTexture.evaluate(style => style.remove())
-      expect(textured.equals(flat), route).toBe(false)
-    }
-  })
-
   test('projects dialog validates its name and keeps mobile controls reachable', async ({ page }) => {
     test.setTimeout(45_000)
     await page.setViewportSize({ width: 390, height: 844 })
@@ -67,9 +53,13 @@ test.describe('Product UI redesign', () => {
     await page.locator('.ts-dialog__header .ts-btn--icon').click()
     await expect(dialog).not.toBeVisible()
     await expect(page.locator('#new-project-button')).toBeFocused()
-    await expect(page.locator('#project-filter button')).toHaveCount(2)
-    await page.locator('#templates-panel').scrollIntoViewIfNeeded()
-    await expect(page.locator('#templates-panel')).toBeInViewport()
+    await page.locator('#project-templates').scrollIntoViewIfNeeded()
+    await expect(page.locator('#project-templates')).toBeInViewport()
+    const templates = page.locator('#project-templates summary')
+    await expect(page.locator('.ts-tpl__drop')).toBeHidden()
+    await templates.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.ts-tpl__drop')).toBeVisible()
     const fileInput = page.locator('#template-upload-form input[type="file"]')
     await fileInput.focus()
     await expect(fileInput).toBeFocused()
@@ -83,12 +73,16 @@ test.describe('Product UI redesign', () => {
     await dialog.locator('button[type="submit"]').click()
     const row = page.locator('.ts-list__row').filter({ hasText: name })
     await expect(row).toBeVisible()
+    await expect(page.locator('#project-filter button')).toHaveCount(2)
 
     await Promise.all([
       page.waitForEvent('dialog').then(dialog => dialog.dismiss()),
       row.locator('[id^="delete-project-"]').click()
     ])
     await expect(row).toBeVisible()
+
+    await page.goto('/projects#templates-panel')
+    await expect(page.locator('.ts-tpl__drop')).toBeVisible()
   })
 
   test('account settings expose appearance and account changes on a phone', async ({ page }) => {
@@ -98,7 +92,17 @@ test.describe('Product UI redesign', () => {
     await expect(page.locator('.ts-app')).toHaveAttribute('data-accent', 'violet')
     await page.locator('[data-phx-theme="dark"]').click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-    await expect(page.locator('#email_form input[type=email]')).toBeVisible()
+    const email = page.locator('#email_form input[type=email]')
+    await expect(email).toBeHidden()
+    await page.locator('#settings-email summary').click()
+    await expect(email).toBeVisible()
+    await email.fill('invalid')
+    await expect(email).toHaveAttribute('aria-invalid', 'true')
+    await expect(email).toBeVisible()
+    const password = page.locator('#settings-password summary')
+    await password.focus()
+    await page.keyboard.press('Space')
+    await expect(page.locator('#password_form input[type=password]').first()).toBeVisible()
     await expect(page.locator('#password_form input[type=password]')).toHaveCount(2)
     expect(await page.locator('.ts-page').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
   })
@@ -302,11 +306,11 @@ test.describe('Product UI redesign', () => {
     await expect(page.locator('.ts-tb__omni')).toBeFocused()
   })
 
-  test('sidebar: Find file opens the palette, ⌘P too, and the outline tracks the cursor', async ({ page }) => {
+  test('command palette replaces the duplicate file finder, and the outline tracks the cursor', async ({ page }) => {
     await createProjectAndOpenEditor(page, 'Sidebar E2E')
     await addMainFile(page)
 
-    await page.locator('#sidebar-find-file').click()
+    await page.getByRole('button', { name: 'Open command palette' }).click()
     await expect(page.locator('#command-palette')).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(page.locator('#command-palette')).not.toBeVisible()
@@ -501,6 +505,13 @@ test.describe('Product UI redesign', () => {
     await page.getByRole('button', { name: 'Bold' }).click()
 
     await expect(cm).toContainText('*')
+
+    // Less frequent inserts moved out of the persistent toolbar, but remain
+    // reachable through the same command palette workflow.
+    await page.getByRole('button', { name: 'Open command palette' }).click()
+    await page.locator('#palette-input').fill('Table')
+    await page.locator('.ts-palette__item').filter({ hasText: 'Table' }).click()
+    await expect(cm).toContainText('#table(')
   })
 
   test('autocomplete completes a function to #name() with the caret inside', async ({ page }) => {

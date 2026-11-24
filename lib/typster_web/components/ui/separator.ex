@@ -1,6 +1,6 @@
 defmodule TypsterWeb.Components.UI.Separator do
   @moduledoc """
-  Separator component following the mira design system.
+  Separator component aligned with Typster theme tokens.
   """
   use Phoenix.Component
 
@@ -29,10 +29,10 @@ defmodule TypsterWeb.Components.UI.Separator do
   end
 
   defp separator_classes("horizontal") do
-    "shrink-0 bg-gray-200 h-[1px] w-full"
+    "h-px w-full shrink-0 bg-[var(--mk-bd)]"
   end
 
   defp separator_classes("vertical") do
-    "shrink-0 bg-gray-200 h-full w-[1px]"
+    "h-full w-px shrink-0 bg-[var(--mk-bd)]"
   end
 end

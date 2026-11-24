@@ -35,13 +35,13 @@ test.describe("Mobile editor workspace", () => {
     await expect(source).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#editor-source")).toBeVisible();
     await expect(page.locator("#editor-sidebar")).toBeHidden();
-    await expect(page.locator("#editor-source-chrome")).toBeVisible();
+    await expect(page.locator("#editor-source-chrome")).toBeHidden();
 
     await page.locator("[data-editor-open-files]").click();
     await expect(files).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#editor-sidebar")).toBeVisible();
-    await page.locator("#create-main-file-button").click();
     const draft = page.locator('#new-file-form input[name="path"]');
+    await expect(draft).toBeFocused();
     await draft.fill("main.typ");
     await draft.press("Enter");
     await expect(source).toHaveAttribute("aria-selected", "true");

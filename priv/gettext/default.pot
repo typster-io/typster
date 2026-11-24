@@ -29,15 +29,15 @@ msgstr ""
 #: lib/typster_web/components/layouts.ex:75
 #: lib/typster_web/components/layouts.ex:121
 #: lib/typster_web/live/user_live/confirmation.ex:60
-#: lib/typster_web/live/user_live/login.ex:55
-#: lib/typster_web/live/user_live/registration.ex:14
+#: lib/typster_web/live/user_live/login.ex:48
+#: lib/typster_web/live/user_live/registration.ex:41
 #, elixir-autogen, elixir-format
 msgid "auth.log_in"
 msgstr ""
 
 #: lib/typster_web/components/layouts.ex:71
 #: lib/typster_web/components/layouts.ex:113
-#: lib/typster_web/live/editor_live/index.html.heex:236
+#: lib/typster_web/live/editor_live/index.html.heex:216
 #, elixir-autogen, elixir-format
 msgid "auth.log_out"
 msgstr ""
@@ -50,14 +50,14 @@ msgid "auth.logging_in"
 msgstr ""
 
 #: lib/typster_web/components/layouts.ex:128
-#: lib/typster_web/live/user_live/login.ex:16
+#: lib/typster_web/live/user_live/login.ex:62
 #, elixir-autogen, elixir-format
 msgid "auth.sign_up"
 msgstr ""
 
-#: lib/typster_web/live/project_live/index.html.heex:170
-#: lib/typster_web/live/project_live/index.html.heex:171
-#: lib/typster_web/live/project_live/index.html.heex:213
+#: lib/typster_web/live/project_live/index.html.heex:175
+#: lib/typster_web/live/project_live/index.html.heex:176
+#: lib/typster_web/live/project_live/index.html.heex:218
 #, elixir-autogen, elixir-format
 msgid "common.cancel"
 msgstr ""
@@ -67,20 +67,20 @@ msgstr ""
 msgid "common.created_date"
 msgstr ""
 
-#: lib/typster_web/live/user_live/login.ex:31
-#: lib/typster_web/live/user_live/registration.ex:27
-#: lib/typster_web/live/user_live/settings.ex:46
+#: lib/typster_web/live/user_live/login.ex:24
+#: lib/typster_web/live/user_live/registration.ex:23
+#: lib/typster_web/live/user_live/settings.ex:56
 #, elixir-autogen, elixir-format
 msgid "common.email"
 msgstr ""
 
-#: lib/typster_web/live/user_live/login.ex:43
-#: lib/typster_web/live/user_live/settings.ex:77
+#: lib/typster_web/live/user_live/login.ex:36
+#: lib/typster_web/live/user_live/settings.ex:95
 #, elixir-autogen, elixir-format
 msgid "common.password"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:120
+#: lib/typster_web/live/user_live/settings.ex:140
 #, elixir-autogen, elixir-format
 msgid "common.saving"
 msgstr ""
@@ -126,19 +126,19 @@ msgstr ""
 msgid "confirmation.welcome"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:124
+#: lib/typster_web/live/editor_live/index.html.heex:104
 #, elixir-autogen, elixir-format
 msgid "editor.compile"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:842
-#: lib/typster_web/live/editor_live/index.html.heex:843
+#: lib/typster_web/live/editor_live/index.html.heex:766
+#: lib/typster_web/live/editor_live/index.html.heex:767
 #, elixir-autogen, elixir-format
 msgid "editor.download"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:262
-#: lib/typster_web/live/editor_live/index.html.heex:338
+#: lib/typster_web/live/editor_live/index.html.heex:242
+#: lib/typster_web/live/editor_live/index.html.heex:305
 #, elixir-autogen, elixir-format
 msgid "editor.files"
 msgstr ""
@@ -166,31 +166,26 @@ msgstr ""
 msgid "editor.flash.unsupported_file"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:363
-#: lib/typster_web/live/editor_live/index.html.heex:364
+#: lib/typster_web/live/editor_live/index.html.heex:330
+#: lib/typster_web/live/editor_live/index.html.heex:331
 #, elixir-autogen
 msgid "editor.new_file"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:648
-#, elixir-autogen, elixir-format
-msgid "editor.no_file"
-msgstr ""
-
-#: lib/typster_web/live/editor_live/index.html.heex:406
+#: lib/typster_web/live/editor_live/index.html.heex:373
 #, elixir-autogen, elixir-format
 msgid "editor.no_files"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:283
-#: lib/typster_web/live/editor_live/index.html.heex:792
-#: lib/typster_web/live/editor_live/index.html.heex:795
+#: lib/typster_web/live/editor_live/index.html.heex:263
+#: lib/typster_web/live/editor_live/index.html.heex:725
+#: lib/typster_web/live/editor_live/index.html.heex:728
 #, elixir-autogen, elixir-format
 msgid "editor.preview"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:858
-#: lib/typster_web/live/shared_project_live.ex:415
+#: lib/typster_web/live/editor_live/index.html.heex:782
+#: lib/typster_web/live/shared_project_live.ex:414
 #, elixir-autogen, elixir-format
 msgid "editor.preview_placeholder"
 msgstr ""
@@ -210,54 +205,51 @@ msgstr ""
 msgid "editor.status.saving"
 msgstr ""
 
-#: lib/typster_web/components/layouts.ex:250
-#: lib/typster_web/components/layouts.ex:251
-#: lib/typster_web/live/editor_live/index.html.heex:216
+#: lib/typster_web/components/layouts.ex:233
+#: lib/typster_web/live/editor_live/index.html.heex:196
 #, elixir-autogen, elixir-format
 msgid "layout.theme.dark"
 msgstr ""
 
-#: lib/typster_web/components/layouts.ex:241
-#: lib/typster_web/components/layouts.ex:242
-#: lib/typster_web/live/editor_live/index.html.heex:208
+#: lib/typster_web/components/layouts.ex:232
+#: lib/typster_web/live/editor_live/index.html.heex:188
 #, elixir-autogen, elixir-format
 msgid "layout.theme.light"
 msgstr ""
 
-#: lib/typster_web/components/layouts.ex:232
-#: lib/typster_web/components/layouts.ex:233
-#: lib/typster_web/live/editor_live/index.html.heex:224
+#: lib/typster_web/components/layouts.ex:231
+#: lib/typster_web/live/editor_live/index.html.heex:204
 #, elixir-autogen, elixir-format
 msgid "layout.theme.system"
 msgstr ""
 
 #: lib/typster_web/components/layouts.ex:96
-#: lib/typster_web/live/editor_live/index.html.heex:162
+#: lib/typster_web/live/editor_live/index.html.heex:142
 #, elixir-autogen, elixir-format
 msgid "layout.theme.toggle"
 msgstr ""
 
-#: lib/typster_web/live/user_live/login.ex:55
+#: lib/typster_web/live/user_live/login.ex:48
 #, elixir-autogen, elixir-format
 msgid "login.email_link"
 msgstr ""
 
-#: lib/typster_web/live/user_live/login.ex:103
+#: lib/typster_web/live/user_live/login.ex:100
 #, elixir-autogen, elixir-format
 msgid "login.flash.instructions_sent"
 msgstr ""
 
-#: lib/typster_web/live/user_live/login.ex:15
+#: lib/typster_web/live/user_live/login.ex:61
 #, elixir-autogen, elixir-format
 msgid "login.no_account"
 msgstr ""
 
-#: lib/typster_web/live/user_live/login.ex:13
+#: lib/typster_web/live/user_live/login.ex:11
 #, elixir-autogen, elixir-format
 msgid "login.reauth"
 msgstr ""
 
-#: lib/typster_web/live/user_live/login.ex:52
+#: lib/typster_web/live/user_live/login.ex:45
 #, elixir-autogen, elixir-format
 msgid "login.stay_signed_in"
 msgstr ""
@@ -273,14 +265,14 @@ msgid "nav.my_projects"
 msgstr ""
 
 #: lib/typster_web/components/layouts.ex:171
-#: lib/typster_web/live/editor_live/index.html.heex:229
+#: lib/typster_web/live/editor_live/index.html.heex:209
 #: lib/typster_web/live/project_live/show.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "nav.projects"
 msgstr ""
 
 #: lib/typster_web/components/layouts.ex:178
-#: lib/typster_web/live/editor_live/index.html.heex:232
+#: lib/typster_web/live/editor_live/index.html.heex:212
 #, elixir-autogen, elixir-format
 msgid "nav.settings"
 msgstr ""
@@ -324,7 +316,7 @@ msgid_plural "projects.count.other"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/typster_web/live/project_live/index.html.heex:216
+#: lib/typster_web/live/project_live/index.html.heex:221
 #, elixir-autogen, elixir-format
 msgid "projects.create"
 msgstr ""
@@ -349,18 +341,18 @@ msgstr ""
 msgid "projects.index.title"
 msgstr ""
 
-#: lib/typster_web/live/project_live/index.html.heex:189
+#: lib/typster_web/live/project_live/index.html.heex:194
 #, elixir-autogen, elixir-format
 msgid "projects.name.label"
 msgstr ""
 
-#: lib/typster_web/live/project_live/index.html.heex:191
+#: lib/typster_web/live/project_live/index.html.heex:196
 #, elixir-autogen, elixir-format
 msgid "projects.name.placeholder"
 msgstr ""
 
 #: lib/typster_web/live/project_live/index.html.heex:16
-#: lib/typster_web/live/project_live/index.html.heex:163
+#: lib/typster_web/live/project_live/index.html.heex:168
 #, elixir-autogen, elixir-format
 msgid "projects.new"
 msgstr ""
@@ -371,12 +363,12 @@ msgstr ""
 msgid "projects.search.placeholder"
 msgstr ""
 
-#: lib/typster_web/live/user_live/registration.ex:40
+#: lib/typster_web/live/user_live/registration.ex:36
 #, elixir-autogen, elixir-format
 msgid "registration.create_account"
 msgstr ""
 
-#: lib/typster_web/live/user_live/registration.ex:38
+#: lib/typster_web/live/user_live/registration.ex:34
 #, elixir-autogen, elixir-format
 msgid "registration.creating"
 msgstr ""
@@ -386,7 +378,7 @@ msgstr ""
 msgid "registration.flash.instructions_sent"
 msgstr ""
 
-#: lib/typster_web/live/user_live/registration.ex:13
+#: lib/typster_web/live/user_live/registration.ex:40
 #, elixir-autogen, elixir-format
 msgid "registration.have_account"
 msgstr ""
@@ -396,47 +388,47 @@ msgstr ""
 msgid "registration.title_prefix"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:72
+#: lib/typster_web/live/user_live/settings.ex:85
 #, elixir-autogen, elixir-format
 msgid "settings.email.change"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:70
+#: lib/typster_web/live/user_live/settings.ex:83
 #, elixir-autogen, elixir-format
 msgid "settings.email.changing"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:64
+#: lib/typster_web/live/user_live/settings.ex:77
 #, elixir-autogen, elixir-format
 msgid "settings.email.description"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:158
+#: lib/typster_web/live/user_live/settings.ex:178
 #, elixir-autogen, elixir-format
 msgid "settings.flash.email_change_invalid"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:219
+#: lib/typster_web/live/user_live/settings.ex:239
 #, elixir-autogen, elixir-format
 msgid "settings.flash.email_change_sent"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:155
+#: lib/typster_web/live/user_live/settings.ex:175
 #, elixir-autogen, elixir-format
 msgid "settings.flash.email_changed"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:113
+#: lib/typster_web/live/user_live/settings.ex:133
 #, elixir-autogen, elixir-format
 msgid "settings.password.confirm_label"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:99
+#: lib/typster_web/live/user_live/settings.ex:119
 #, elixir-autogen, elixir-format
 msgid "settings.password.new_label"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:122
+#: lib/typster_web/live/user_live/settings.ex:142
 #, elixir-autogen, elixir-format
 msgid "settings.password.save"
 msgstr ""
@@ -446,166 +438,145 @@ msgstr ""
 msgid "settings.title"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:114
-#: lib/typster_web/live/editor_live/index.html.heex:812
+#: lib/typster_web/live/editor_live/index.html.heex:95
+#: lib/typster_web/live/editor_live/index.html.heex:745
 #, elixir-autogen, elixir-format
 msgid "editor.compiled"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:93
-#: lib/typster_web/live/editor_live/index.html.heex:808
+#: lib/typster_web/live/editor_live/index.html.heex:74
+#: lib/typster_web/live/editor_live/index.html.heex:741
 #, elixir-autogen, elixir-format
 msgid "editor.compiling"
+msgstr ""
+
+#: lib/typster_web/live/editor_live/index.html.heex:629
+#: lib/typster_web/live/editor_live/index.html.heex:630
+#, elixir-autogen, elixir-format
+msgid "editor.format.bold"
+msgstr ""
+
+#: lib/typster_web/live/editor_live/index.html.heex:648
+#: lib/typster_web/live/editor_live/index.html.heex:649
+#, elixir-autogen, elixir-format
+msgid "editor.format.heading"
+msgstr ""
+
+#: lib/typster_web/live/editor_live/index.html.heex:1084
+#, elixir-autogen, elixir-format
+msgid "editor.format.image"
+msgstr ""
+
+#: lib/typster_web/live/editor_live/index.html.heex:638
+#: lib/typster_web/live/editor_live/index.html.heex:639
+#, elixir-autogen, elixir-format
+msgid "editor.format.italic"
+msgstr ""
+
+#: lib/typster_web/live/editor_live/index.html.heex:1083
+#, elixir-autogen, elixir-format
+msgid "editor.format.link"
 msgstr ""
 
 #: lib/typster_web/live/editor_live/index.html.heex:657
 #: lib/typster_web/live/editor_live/index.html.heex:658
 #, elixir-autogen, elixir-format
-msgid "editor.format.bold"
-msgstr ""
-
-#: lib/typster_web/live/editor_live/index.html.heex:676
-#: lib/typster_web/live/editor_live/index.html.heex:677
-#, elixir-autogen, elixir-format
-msgid "editor.format.heading"
-msgstr ""
-
-#: lib/typster_web/live/editor_live/index.html.heex:723
-#: lib/typster_web/live/editor_live/index.html.heex:724
-#, elixir-autogen, elixir-format
-msgid "editor.format.image"
-msgstr ""
-
-#: lib/typster_web/live/editor_live/index.html.heex:666
-#: lib/typster_web/live/editor_live/index.html.heex:667
-#, elixir-autogen, elixir-format
-msgid "editor.format.italic"
-msgstr ""
-
-#: lib/typster_web/live/editor_live/index.html.heex:704
-#: lib/typster_web/live/editor_live/index.html.heex:705
-#, elixir-autogen, elixir-format
-msgid "editor.format.link"
-msgstr ""
-
-#: lib/typster_web/live/editor_live/index.html.heex:685
-#: lib/typster_web/live/editor_live/index.html.heex:686
-#, elixir-autogen, elixir-format
 msgid "editor.format.list"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:695
-#: lib/typster_web/live/editor_live/index.html.heex:696
-#, elixir-autogen, elixir-format
-msgid "editor.format.math"
-msgstr ""
-
-#: lib/typster_web/live/editor_live/index.html.heex:713
-#: lib/typster_web/live/editor_live/index.html.heex:714
-#, elixir-autogen, elixir-format
-msgid "editor.format.table"
-msgstr ""
-
-#: lib/typster_web/live/editor_live/index.html.heex:544
+#: lib/typster_web/live/editor_live/index.html.heex:510
 #, elixir-autogen, elixir-format
 msgid "editor.outline"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:555
+#: lib/typster_web/live/editor_live/index.html.heex:521
 #, elixir-autogen, elixir-format
 msgid "editor.outline_empty"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1089
-#: lib/typster_web/live/editor_live/index.html.heex:1097
-#: lib/typster_web/live/editor_live/index.html.heex:1106
+#: lib/typster_web/live/editor_live/index.html.heex:1009
+#: lib/typster_web/live/editor_live/index.html.heex:1017
+#: lib/typster_web/live/editor_live/index.html.heex:1026
 #, elixir-autogen, elixir-format
 msgid "editor.palette.compile"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1161
-#: lib/typster_web/live/editor_live/index.html.heex:1169
-#: lib/typster_web/live/editor_live/index.html.heex:1178
+#: lib/typster_web/live/editor_live/index.html.heex:1081
 #, elixir-autogen, elixir-format
 msgid "editor.palette.equation"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1124
+#: lib/typster_web/live/editor_live/index.html.heex:1044
 #, elixir-autogen, elixir-format
 msgid "editor.palette.files"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1166
+#: lib/typster_web/live/editor_live/index.html.heex:1089
 #, elixir-autogen, elixir-format
 msgid "editor.palette.insert"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1078
-#: lib/typster_web/live/editor_live/index.html.heex:1079
+#: lib/typster_web/live/editor_live/index.html.heex:998
+#: lib/typster_web/live/editor_live/index.html.heex:999
 #, elixir-autogen, elixir-format
 msgid "editor.palette.placeholder"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1090
-#: lib/typster_web/live/editor_live/index.html.heex:1114
-#: lib/typster_web/live/editor_live/index.html.heex:1120
+#: lib/typster_web/live/editor_live/index.html.heex:1010
+#: lib/typster_web/live/editor_live/index.html.heex:1034
+#: lib/typster_web/live/editor_live/index.html.heex:1040
 #, elixir-autogen, elixir-format
 msgid "editor.palette.settings"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1094
+#: lib/typster_web/live/editor_live/index.html.heex:1014
 #, elixir-autogen, elixir-format
 msgid "editor.palette.suggested"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1162
-#: lib/typster_web/live/editor_live/index.html.heex:1181
-#: lib/typster_web/live/editor_live/index.html.heex:1190
+#: lib/typster_web/live/editor_live/index.html.heex:1082
 #, elixir-autogen, elixir-format
 msgid "editor.palette.table"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:803
+#: lib/typster_web/live/editor_live/index.html.heex:736
 #, elixir-autogen, elixir-format
 msgid "editor.preview_failed"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:834
-#, elixir-autogen, elixir-format
-msgid "editor.refresh"
-msgstr ""
-
-#: lib/typster_web/live/editor_live/index.html.heex:85
-#: lib/typster_web/live/editor_live/index.html.heex:87
+#: lib/typster_web/live/editor_live/index.html.heex:66
+#: lib/typster_web/live/editor_live/index.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "editor.share"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:817
+#: lib/typster_web/live/editor_live/index.html.heex:749
 #, elixir-autogen, elixir-format
 msgid "editor.status_ready"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:826
+#: lib/typster_web/live/editor_live/index.html.heex:758
 #, elixir-autogen, elixir-format
 msgid "editor.zoom_in"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:822
+#: lib/typster_web/live/editor_live/index.html.heex:754
 #, elixir-autogen, elixir-format
 msgid "editor.zoom_out"
 msgstr ""
 
 #: lib/typster_web/live/user_live/settings.ex:25
+#: lib/typster_web/live/user_live/settings.ex:30
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.accent"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:189
+#: lib/typster_web/live/user_live/settings.ex:209
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.accent_invalid"
 msgstr ""
 
+#: lib/typster_web/components/layouts.ex:227
 #: lib/typster_web/live/user_live/settings.ex:21
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.theme"
@@ -674,63 +645,52 @@ msgstr ""
 msgid "time.just_now"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:772
+#: lib/typster_web/live/editor_live/index.html.heex:705
 #, elixir-autogen, elixir-format
 msgid "editor.empty.new_file"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:780
+#: lib/typster_web/live/editor_live/index.html.heex:713
 #, elixir-autogen, elixir-format
 msgid "editor.empty.open_template"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:764
+#: lib/typster_web/live/editor_live/index.html.heex:697
 #, elixir-autogen, elixir-format
 msgid "editor.empty.sub"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:778
+#: lib/typster_web/live/editor_live/index.html.heex:711
 #, elixir-autogen, elixir-format
 msgid "editor.empty.template_soon"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:762
+#: lib/typster_web/live/editor_live/index.html.heex:695
 #, elixir-autogen, elixir-format
 msgid "editor.empty.title_accent"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:761
+#: lib/typster_web/live/editor_live/index.html.heex:694
 #, elixir-autogen, elixir-format
 msgid "editor.empty.title_lead"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:733
-#: lib/typster_web/live/editor_live/index.html.heex:734
+#: lib/typster_web/live/editor_live/index.html.heex:667
+#: lib/typster_web/live/editor_live/index.html.heex:668
 #, elixir-autogen, elixir-format
 msgid "editor.find"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:158
-#: lib/typster_web/controllers/page_html/home.html.heex:167
+#: lib/typster_web/controllers/page_html/home.html.heex:141
+#: lib/typster_web/controllers/page_html/home.html.heex:142
 #, elixir-autogen, elixir-format
 msgid "landing.badge.later"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:131
-#: lib/typster_web/controllers/page_html/home.html.heex:140
-#: lib/typster_web/controllers/page_html/home.html.heex:149
+#: lib/typster_web/controllers/page_html/home.html.heex:123
+#: lib/typster_web/controllers/page_html/home.html.heex:124
 #, elixir-autogen, elixir-format
 msgid "landing.badge.soon"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:225
-#, elixir-autogen, elixir-format
-msgid "landing.cta.button"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:223
-#, elixir-autogen, elixir-format
-msgid "landing.cta.h"
 msgstr ""
 
 #: lib/typster_web/controllers/page_html/demo.html.heex:141
@@ -1018,127 +978,127 @@ msgstr ""
 msgid "landing.demo.tab.report"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:186
+#: lib/typster_web/controllers/page_html/home.html.heex:168
 #, elixir-autogen, elixir-format
 msgid "landing.faq.a1"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:192
+#: lib/typster_web/controllers/page_html/home.html.heex:174
 #, elixir-autogen, elixir-format
 msgid "landing.faq.a2"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:198
+#: lib/typster_web/controllers/page_html/home.html.heex:180
 #, elixir-autogen, elixir-format
 msgid "landing.faq.a3"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:204
+#: lib/typster_web/controllers/page_html/home.html.heex:186
 #, elixir-autogen, elixir-format
 msgid "landing.faq.a4"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:210
+#: lib/typster_web/controllers/page_html/home.html.heex:192
 #, elixir-autogen, elixir-format
 msgid "landing.faq.a5"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:216
+#: lib/typster_web/controllers/page_html/home.html.heex:198
 #, elixir-autogen, elixir-format
 msgid "landing.faq.a6"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:180
+#: lib/typster_web/controllers/page_html/home.html.heex:162
 #, elixir-autogen, elixir-format
 msgid "landing.faq.h"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:184
+#: lib/typster_web/controllers/page_html/home.html.heex:166
 #, elixir-autogen, elixir-format
 msgid "landing.faq.q1"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:190
+#: lib/typster_web/controllers/page_html/home.html.heex:172
 #, elixir-autogen, elixir-format
 msgid "landing.faq.q2"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:196
+#: lib/typster_web/controllers/page_html/home.html.heex:178
 #, elixir-autogen, elixir-format
 msgid "landing.faq.q3"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:202
+#: lib/typster_web/controllers/page_html/home.html.heex:184
 #, elixir-autogen, elixir-format
 msgid "landing.faq.q4"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:208
+#: lib/typster_web/controllers/page_html/home.html.heex:190
 #, elixir-autogen, elixir-format
 msgid "landing.faq.q5"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:214
+#: lib/typster_web/controllers/page_html/home.html.heex:196
 #, elixir-autogen, elixir-format
 msgid "landing.faq.q6"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:40
+#: lib/typster_web/controllers/page_html/home.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "landing.feat.cloud.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:39
+#: lib/typster_web/controllers/page_html/home.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "landing.feat.cloud.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:28
+#: lib/typster_web/controllers/page_html/home.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "landing.feat.compile.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:27
+#: lib/typster_web/controllers/page_html/home.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "landing.feat.compile.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:48
+#: lib/typster_web/controllers/page_html/home.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "landing.feat.fonts.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:47
+#: lib/typster_web/controllers/page_html/home.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "landing.feat.fonts.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:32
+#: lib/typster_web/controllers/page_html/home.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "landing.feat.keyboard.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:31
+#: lib/typster_web/controllers/page_html/home.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "landing.feat.keyboard.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:36
+#: lib/typster_web/controllers/page_html/home.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "landing.feat.layout.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:35
+#: lib/typster_web/controllers/page_html/home.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "landing.feat.layout.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:44
+#: lib/typster_web/controllers/page_html/home.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "landing.feat.share.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:43
+#: lib/typster_web/controllers/page_html/home.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "landing.feat.share.title"
 msgstr ""
@@ -1148,52 +1108,27 @@ msgstr ""
 msgid "landing.features.h"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:256
+#: lib/typster_web/controllers/page_html/home.html.heex:224
 #, elixir-autogen, elixir-format
 msgid "landing.foot.copyright"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:248
+#: lib/typster_web/controllers/page_html/home.html.heex:217
 #, elixir-autogen, elixir-format
 msgid "landing.foot.docs"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:241
-#, elixir-autogen, elixir-format
-msgid "landing.foot.features"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:250
-#, elixir-autogen, elixir-format
-msgid "landing.foot.guide"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:242
-#, elixir-autogen, elixir-format
-msgid "landing.foot.pricing"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:240
-#, elixir-autogen, elixir-format
-msgid "landing.foot.product"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:246
+#: lib/typster_web/controllers/page_html/home.html.heex:215
 #, elixir-autogen, elixir-format
 msgid "landing.foot.resources"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:243
-#, elixir-autogen, elixir-format
-msgid "landing.foot.roadmap"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:236
+#: lib/typster_web/controllers/page_html/home.html.heex:211
 #, elixir-autogen, elixir-format
 msgid "landing.foot.tagline"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:251
+#: lib/typster_web/controllers/page_html/home.html.heex:219
 #, elixir-autogen, elixir-format
 msgid "landing.foot.templates"
 msgstr ""
@@ -1203,7 +1138,7 @@ msgstr ""
 msgid "landing.hero.badge"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:252
+#: lib/typster_web/controllers/page_html/home.html.heex:220
 #, elixir-autogen, elixir-format
 msgid "landing.hero.cta_github"
 msgstr ""
@@ -1218,102 +1153,102 @@ msgstr ""
 msgid "landing.hero.fine"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:102
+#: lib/typster_web/controllers/page_html/hero.html.heex:99
 #, elixir-autogen, elixir-format
 msgid "landing.hero.pdf.date"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:101
+#: lib/typster_web/controllers/page_html/hero.html.heex:98
 #, elixir-autogen, elixir-format
 msgid "landing.hero.pdf.h1"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:107
+#: lib/typster_web/controllers/page_html/hero.html.heex:104
 #, elixir-autogen, elixir-format
 msgid "landing.hero.pdf.h2_highlights"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:103
+#: lib/typster_web/controllers/page_html/hero.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "landing.hero.pdf.h2_summary"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:109
+#: lib/typster_web/controllers/page_html/hero.html.heex:106
 #, elixir-autogen, elixir-format
 msgid "landing.hero.pdf.highlights"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:105
+#: lib/typster_web/controllers/page_html/hero.html.heex:102
 #, elixir-autogen, elixir-format
 msgid "landing.hero.pdf.summary"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:52
+#: lib/typster_web/controllers/page_html/hero.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.comment"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:62
+#: lib/typster_web/controllers/page_html/hero.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.h1"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:86
+#: lib/typster_web/controllers/page_html/hero.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.h2_highlights"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:69
+#: lib/typster_web/controllers/page_html/hero.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.h2_summary"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:90
+#: lib/typster_web/controllers/page_html/hero.html.heex:87
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.li1"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:93
+#: lib/typster_web/controllers/page_html/hero.html.heex:90
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.li2"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:96
+#: lib/typster_web/controllers/page_html/hero.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.li3"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:73
+#: lib/typster_web/controllers/page_html/hero.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p1a"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:73
+#: lib/typster_web/controllers/page_html/hero.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p1b"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:76
+#: lib/typster_web/controllers/page_html/hero.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p2"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:79
+#: lib/typster_web/controllers/page_html/hero.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p3a"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:79
+#: lib/typster_web/controllers/page_html/hero.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p3b"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:79
+#: lib/typster_web/controllers/page_html/hero.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p3em"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:82
+#: lib/typster_web/controllers/page_html/hero.html.heex:79
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p4"
 msgstr ""
@@ -1328,47 +1263,17 @@ msgstr ""
 msgid "landing.hero.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:59
-#, elixir-autogen, elixir-format
-msgid "landing.hiw.compile.desc"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:58
-#, elixir-autogen, elixir-format
-msgid "landing.hiw.compile.title"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:63
-#, elixir-autogen, elixir-format
-msgid "landing.hiw.share.desc"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:62
-#, elixir-autogen, elixir-format
-msgid "landing.hiw.share.title"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:55
-#, elixir-autogen, elixir-format
-msgid "landing.hiw.write.desc"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:54
-#, elixir-autogen, elixir-format
-msgid "landing.hiw.write.title"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/home.html.heex:69
+#: lib/typster_web/controllers/page_html/home.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "landing.kb.h"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:75
+#: lib/typster_web/controllers/page_html/home.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "landing.kb.palette"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:77
+#: lib/typster_web/controllers/page_html/home.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "landing.kb.search"
 msgstr ""
@@ -1378,22 +1283,22 @@ msgstr ""
 msgid "landing.meta.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:45
+#: lib/typster_web/controllers/page_html/hero.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "landing.mock.assets"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:24
+#: lib/typster_web/controllers/page_html/hero.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "landing.mock.autosaved"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:27
+#: lib/typster_web/controllers/page_html/hero.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "landing.mock.compiled"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:32
+#: lib/typster_web/controllers/page_html/hero.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "landing.mock.files"
 msgstr ""
@@ -1463,52 +1368,47 @@ msgstr ""
 msgid "landing.pricing.h"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:34
-#, elixir-autogen, elixir-format
-msgid "landing.pricing.popular"
-msgstr ""
-
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:44
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.cta"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:37
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.desc"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:48
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.f1"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:51
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.f2"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:54
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.f3"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:57
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.f4"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:60
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.f5"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:35
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.name"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:39
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.period"
 msgstr ""
@@ -1518,107 +1418,107 @@ msgstr ""
 msgid "landing.pricing.sub"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:74
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.cta"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:66
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.desc"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:78
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.f1"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:81
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.f2"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:84
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.f3"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:87
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:86
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.f4"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:90
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.f5"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:65
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.name"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:68
+#: lib/typster_web/controllers/page_html/pricing_section.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.period"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:152
+#: lib/typster_web/controllers/page_html/home.html.heex:138
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.ai.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:147
+#: lib/typster_web/controllers/page_html/home.html.heex:137
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.ai.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:134
+#: lib/typster_web/controllers/page_html/home.html.heex:128
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.collab.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:129
+#: lib/typster_web/controllers/page_html/home.html.heex:127
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.collab.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:123
+#: lib/typster_web/controllers/page_html/home.html.heex:119
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.h"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:161
+#: lib/typster_web/controllers/page_html/home.html.heex:146
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.source.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:156
+#: lib/typster_web/controllers/page_html/home.html.heex:145
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.source.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:124
+#: lib/typster_web/controllers/page_html/home.html.heex:120
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.sub"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:170
+#: lib/typster_web/controllers/page_html/home.html.heex:151
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.wysiwyg.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:165
+#: lib/typster_web/controllers/page_html/home.html.heex:150
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.wysiwyg.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:143
+#: lib/typster_web/controllers/page_html/home.html.heex:133
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.zotero.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:138
+#: lib/typster_web/controllers/page_html/home.html.heex:132
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.zotero.title"
 msgstr ""
@@ -1643,57 +1543,57 @@ msgstr ""
 msgid "landing.stats.weekly"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:98
+#: lib/typster_web/controllers/page_html/home.html.heex:90
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.academic.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:97
+#: lib/typster_web/controllers/page_html/home.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.academic.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:102
+#: lib/typster_web/controllers/page_html/home.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.cv.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:101
+#: lib/typster_web/controllers/page_html/home.html.heex:94
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.cv.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:93
+#: lib/typster_web/controllers/page_html/home.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.h"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:110
+#: lib/typster_web/controllers/page_html/home.html.heex:105
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.invoices.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:109
+#: lib/typster_web/controllers/page_html/home.html.heex:104
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.invoices.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:114
+#: lib/typster_web/controllers/page_html/home.html.heex:110
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.notes.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:113
+#: lib/typster_web/controllers/page_html/home.html.heex:109
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.notes.title"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:106
+#: lib/typster_web/controllers/page_html/home.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.reports.body"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:105
+#: lib/typster_web/controllers/page_html/home.html.heex:99
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.reports.title"
 msgstr ""
@@ -1703,18 +1603,18 @@ msgstr ""
 msgid "editor.view.flat"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:382
+#: lib/typster_web/live/editor_live/index.html.heex:349
 #, elixir-autogen, elixir-format
 msgid "editor.view.flat_desc"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:382
+#: lib/typster_web/live/editor_live/index.html.heex:349
 #, elixir-autogen, elixir-format
 msgid "editor.view.flat_label"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:344
-#: lib/typster_web/live/editor_live/index.html.heex:345
+#: lib/typster_web/live/editor_live/index.html.heex:311
+#: lib/typster_web/live/editor_live/index.html.heex:312
 #, elixir-autogen, elixir-format
 msgid "editor.view.label"
 msgstr ""
@@ -1724,33 +1624,33 @@ msgstr ""
 msgid "editor.view.smart"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:381
+#: lib/typster_web/live/editor_live/index.html.heex:348
 #, elixir-autogen, elixir-format
 msgid "editor.view.smart_desc"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:380
+#: lib/typster_web/live/editor_live/index.html.heex:347
 #, elixir-autogen, elixir-format
 msgid "editor.view.smart_label"
 msgstr ""
 
 #: lib/typster_web/file_tree.ex:13
-#: lib/typster_web/live/editor_live/index.html.heex:379
+#: lib/typster_web/live/editor_live/index.html.heex:346
 #, elixir-autogen, elixir-format
 msgid "editor.view.tree"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:379
+#: lib/typster_web/live/editor_live/index.html.heex:346
 #, elixir-autogen, elixir-format
 msgid "editor.view.tree_desc"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:459
+#: lib/typster_web/live/editor_live/index.html.heex:426
 #, elixir-autogen, elixir-format
 msgid "editor.newfile.append_hint"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:446
+#: lib/typster_web/live/editor_live/index.html.heex:413
 #, elixir-autogen, elixir-format
 msgid "editor.newfile.placeholder"
 msgstr ""
@@ -1762,8 +1662,8 @@ msgstr ""
 msgid "editor.flash.file_exists"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:67
-#: lib/typster_web/live/editor_live/index.html.heex:1060
+#: lib/typster_web/live/editor_live/index.html.heex:48
+#: lib/typster_web/live/editor_live/index.html.heex:980
 #, elixir-autogen, elixir-format
 msgid "editor.command_open"
 msgstr ""
@@ -1778,59 +1678,59 @@ msgstr ""
 msgid "editor.flash.file_deleted"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:320
+#: lib/typster_web/live/editor_live/index.html.heex:287
 #, elixir-autogen, elixir-format
 msgid "editor.pinned"
 msgstr ""
 
-#: lib/typster_web/file_tree.ex:375
-#: lib/typster_web/file_tree.ex:377
+#: lib/typster_web/file_tree.ex:374
+#: lib/typster_web/file_tree.ex:376
 #, elixir-autogen, elixir-format
 msgid "editor.tree.delete"
 msgstr ""
 
-#: lib/typster_web/file_tree.ex:376
+#: lib/typster_web/file_tree.ex:375
 #, elixir-autogen, elixir-format
 msgid "editor.tree.delete_confirm"
-msgstr ""
-
-#: lib/typster_web/file_tree.ex:354
-#: lib/typster_web/file_tree.ex:360
-#, elixir-autogen, elixir-format
-msgid "editor.tree.pin"
-msgstr ""
-
-#: lib/typster_web/file_tree.ex:258
-#: lib/typster_web/live/editor_live/index.html.heex:625
-#, elixir-autogen, elixir-format
-msgid "editor.tree.pinned"
 msgstr ""
 
 #: lib/typster_web/file_tree.ex:353
 #: lib/typster_web/file_tree.ex:359
 #, elixir-autogen, elixir-format
+msgid "editor.tree.pin"
+msgstr ""
+
+#: lib/typster_web/file_tree.ex:258
+#: lib/typster_web/live/editor_live/index.html.heex:595
+#, elixir-autogen, elixir-format
+msgid "editor.tree.pinned"
+msgstr ""
+
+#: lib/typster_web/file_tree.ex:352
+#: lib/typster_web/file_tree.ex:358
+#, elixir-autogen, elixir-format
 msgid "editor.tree.unpin"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:550
+#: lib/typster_web/live/editor_live/index.html.heex:516
 #, elixir-autogen, elixir-format
 msgid "%{count} section"
 msgid_plural "%{count} sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:354
-#: lib/typster_web/live/editor_live/index.html.heex:355
+#: lib/typster_web/live/editor_live/index.html.heex:321
+#: lib/typster_web/live/editor_live/index.html.heex:322
 #, elixir-autogen, elixir-format
 msgid "editor.new_folder"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:445
+#: lib/typster_web/live/editor_live/index.html.heex:412
 #, elixir-autogen, elixir-format
 msgid "editor.newfolder.placeholder"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:42
+#: lib/typster_web/live/editor_live/index.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "editor.breadcrumb"
 msgstr ""
@@ -1842,8 +1742,8 @@ msgstr ""
 
 #: lib/typster_web/file_tree.ex:251
 #: lib/typster_web/live/editor_live/index.ex:1436
-#: lib/typster_web/live/editor_live/index.html.heex:801
-#: lib/typster_web/live/editor_live/index.html.heex:1038
+#: lib/typster_web/live/editor_live/index.html.heex:734
+#: lib/typster_web/live/editor_live/index.html.heex:958
 #, elixir-autogen, elixir-format
 msgid "%{count} error"
 msgid_plural "%{count} errors"
@@ -1862,53 +1762,53 @@ msgstr[1] ""
 msgid "editor.compile_failed"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:919
+#: lib/typster_web/live/editor_live/index.html.heex:843
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.clear"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:925
+#: lib/typster_web/live/editor_live/index.html.heex:849
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.close"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:901
+#: lib/typster_web/live/editor_live/index.html.heex:825
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.jump_first"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:872
-#: lib/typster_web/live/editor_live/index.html.heex:1040
+#: lib/typster_web/live/editor_live/index.html.heex:796
+#: lib/typster_web/live/editor_live/index.html.heex:960
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.log"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:933
+#: lib/typster_web/live/editor_live/index.html.heex:857
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.log_empty"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:946
+#: lib/typster_web/live/editor_live/index.html.heex:870
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.no_problems"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:881
+#: lib/typster_web/live/editor_live/index.html.heex:805
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.problems"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1031
+#: lib/typster_web/live/editor_live/index.html.heex:951
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.toggle"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:906
+#: lib/typster_web/live/editor_live/index.html.heex:830
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.delay_off"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:904
+#: lib/typster_web/live/editor_live/index.html.heex:828
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.recompile"
 msgstr ""
@@ -1923,35 +1823,25 @@ msgstr ""
 msgid "editor.flash.move_conflict"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:183
-#: lib/typster_web/live/editor_live/index.html.heex:192
+#: lib/typster_web/live/editor_live/index.html.heex:163
+#: lib/typster_web/live/editor_live/index.html.heex:172
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.account"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:200
+#: lib/typster_web/live/editor_live/index.html.heex:180
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.appearance"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:29
-#, elixir-autogen, elixir-format
-msgid "editor.topbar.back"
-msgstr ""
-
-#: lib/typster_web/live/editor_live/index.html.heex:144
+#: lib/typster_web/live/editor_live/index.html.heex:124
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.collaborators"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:102
+#: lib/typster_web/live/editor_live/index.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.failed"
-msgstr ""
-
-#: lib/typster_web/live/editor_live/index.html.heex:37
-#, elixir-autogen, elixir-format
-msgid "editor.topbar.forward"
 msgstr ""
 
 #: lib/typster_web/live/editor_live/index.ex:1063
@@ -1960,12 +1850,12 @@ msgid "editor.topbar.guest"
 msgstr ""
 
 #: lib/typster_web/components/layouts.ex:89
-#: lib/typster_web/live/editor_live/index.html.heex:172
+#: lib/typster_web/live/editor_live/index.html.heex:152
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.language"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:70
+#: lib/typster_web/live/editor_live/index.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.omni_placeholder"
 msgstr ""
@@ -1975,93 +1865,93 @@ msgstr ""
 msgid "editor.topbar.switch_project"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1010
+#: lib/typster_web/live/editor_live/index.html.heex:930
 #, elixir-autogen, elixir-format
 msgid "editor.status.compile_times"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1229
+#: lib/typster_web/live/editor_live/index.html.heex:1139
 #, elixir-autogen, elixir-format
 msgid "common.close"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1355
-#: lib/typster_web/live/editor_live/index.html.heex:1651
+#: lib/typster_web/live/editor_live/index.html.heex:1265
+#: lib/typster_web/live/editor_live/index.html.heex:1561
 #, elixir-autogen, elixir-format
 msgid "common.copy"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1469
+#: lib/typster_web/live/editor_live/index.html.heex:1379
 #, elixir-autogen, elixir-format
 msgid "share.adv.download"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1470
+#: lib/typster_web/live/editor_live/index.html.heex:1380
 #, elixir-autogen, elixir-format
 msgid "share.adv.download_sub"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1525
+#: lib/typster_web/live/editor_live/index.html.heex:1435
 #, elixir-autogen, elixir-format
 msgid "share.adv.expires"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1526
+#: lib/typster_web/live/editor_live/index.html.heex:1436
 #, elixir-autogen, elixir-format
 msgid "share.adv.password"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1524
+#: lib/typster_web/live/editor_live/index.html.heex:1434
 #, elixir-autogen, elixir-format
 msgid "share.adv.signin"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1552
+#: lib/typster_web/live/editor_live/index.html.heex:1462
 #, elixir-autogen, elixir-format
 msgid "share.embed.components"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1566
+#: lib/typster_web/live/editor_live/index.html.heex:1476
 #, elixir-autogen, elixir-format
 msgid "share.embed.editable"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1556
+#: lib/typster_web/live/editor_live/index.html.heex:1466
 #, elixir-autogen, elixir-format
 msgid "share.embed.file_tree"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1544
+#: lib/typster_web/live/editor_live/index.html.heex:1454
 #, elixir-autogen, elixir-format
 msgid "share.embed.free_desc"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1543
+#: lib/typster_web/live/editor_live/index.html.heex:1453
 #, elixir-autogen, elixir-format
 msgid "share.embed.free_title"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1561
+#: lib/typster_web/live/editor_live/index.html.heex:1471
 #, elixir-autogen, elixir-format
 msgid "share.embed.preview"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1673
+#: lib/typster_web/live/editor_live/index.html.heex:1583
 #, elixir-autogen, elixir-format
 msgid "share.export.download"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1679
+#: lib/typster_web/live/editor_live/index.html.heex:1589
 #, elixir-autogen, elixir-format
 msgid "share.export.hint"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1661
+#: lib/typster_web/live/editor_live/index.html.heex:1571
 #, elixir-autogen, elixir-format
 msgid "share.export.label"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1665
+#: lib/typster_web/live/editor_live/index.html.heex:1575
 #, elixir-autogen, elixir-format
 msgid "share.export.meta"
 msgstr ""
@@ -2076,42 +1966,42 @@ msgstr ""
 msgid "share.flash.invited"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1460
+#: lib/typster_web/live/editor_live/index.html.heex:1370
 #, elixir-autogen, elixir-format
 msgid "share.link.advanced"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1342
+#: lib/typster_web/live/editor_live/index.html.heex:1252
 #, elixir-autogen, elixir-format
 msgid "share.link.label"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1377
+#: lib/typster_web/live/editor_live/index.html.heex:1287
 #, elixir-autogen, elixir-format
 msgid "share.link.perm_label"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1365
+#: lib/typster_web/live/editor_live/index.html.heex:1275
 #, elixir-autogen, elixir-format
 msgid "share.link.rotate"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1359
+#: lib/typster_web/live/editor_live/index.html.heex:1269
 #, elixir-autogen, elixir-format
 msgid "share.link.rotate_hint"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1277
+#: lib/typster_web/live/editor_live/index.html.heex:1187
 #, elixir-autogen, elixir-format
 msgid "share.people.add_placeholder"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1263
+#: lib/typster_web/live/editor_live/index.html.heex:1173
 #, elixir-autogen, elixir-format
 msgid "share.people.invite"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1294
+#: lib/typster_web/live/editor_live/index.html.heex:1204
 #, elixir-autogen, elixir-format
 msgid "share.people.invite_hint"
 msgstr ""
@@ -2121,72 +2011,72 @@ msgstr ""
 msgid "share.people.invite_sent"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1330
+#: lib/typster_web/live/editor_live/index.html.heex:1240
 #, elixir-autogen, elixir-format
 msgid "share.people.remove"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1291
+#: lib/typster_web/live/editor_live/index.html.heex:1201
 #, elixir-autogen, elixir-format
 msgid "share.people.send"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1299
+#: lib/typster_web/live/editor_live/index.html.heex:1209
 #, elixir-autogen, elixir-format
 msgid "share.people.with_access"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1309
+#: lib/typster_web/live/editor_live/index.html.heex:1219
 #, elixir-autogen, elixir-format
 msgid "share.people.you"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1452
+#: lib/typster_web/live/editor_live/index.html.heex:1362
 #, elixir-autogen, elixir-format
 msgid "share.perm.careful"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1453
+#: lib/typster_web/live/editor_live/index.html.heex:1363
 #, elixir-autogen, elixir-format
 msgid "share.perm.full"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1454
+#: lib/typster_web/live/editor_live/index.html.heex:1364
 #, elixir-autogen, elixir-format
 msgid "share.perm.full_desc"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1393
+#: lib/typster_web/live/editor_live/index.html.heex:1303
 #, elixir-autogen, elixir-format
 msgid "share.perm.output"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1394
+#: lib/typster_web/live/editor_live/index.html.heex:1304
 #, elixir-autogen, elixir-format
 msgid "share.perm.output_desc"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1392
+#: lib/typster_web/live/editor_live/index.html.heex:1302
 #, elixir-autogen, elixir-format
 msgid "share.perm.pdf_only"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1384
+#: lib/typster_web/live/editor_live/index.html.heex:1294
 #, elixir-autogen, elixir-format
 msgid "share.perm.read"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1385
+#: lib/typster_web/live/editor_live/index.html.heex:1295
 #, elixir-autogen, elixir-format
 msgid "share.perm.read_desc"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1422
+#: lib/typster_web/live/editor_live/index.html.heex:1332
 #, elixir-autogen, elixir-format
 msgid "share.perm.write"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1431
+#: lib/typster_web/live/editor_live/index.html.heex:1341
 #, elixir-autogen, elixir-format
 msgid "share.perm.write_desc"
 msgstr ""
@@ -2221,86 +2111,86 @@ msgstr ""
 msgid "share.public.invalid_title"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:455
+#: lib/typster_web/live/shared_project_live.ex:454
 #, elixir-autogen, elixir-format
 msgid "share.public.open_in_typster"
 msgstr ""
 
 #: lib/typster_web/live/editor_live/index.ex:1168
-#: lib/typster_web/live/editor_live/index.html.heex:1287
+#: lib/typster_web/live/editor_live/index.html.heex:1197
 #, elixir-autogen, elixir-format
 msgid "share.role.editor"
 msgstr ""
 
 #: lib/typster_web/live/editor_live/index.ex:1166
-#: lib/typster_web/live/editor_live/index.html.heex:1315
+#: lib/typster_web/live/editor_live/index.html.heex:1225
 #, elixir-autogen, elixir-format
 msgid "share.role.owner"
 msgstr ""
 
 #: lib/typster_web/live/editor_live/index.ex:1167
-#: lib/typster_web/live/editor_live/index.html.heex:1288
+#: lib/typster_web/live/editor_live/index.html.heex:1198
 #, elixir-autogen, elixir-format
 msgid "share.role.viewer"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:612
+#: lib/typster_web/live/shared_project_live.ex:611
 #, elixir-autogen, elixir-format
 msgid "share.scope.full"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:611
+#: lib/typster_web/live/shared_project_live.ex:610
 #, elixir-autogen, elixir-format
 msgid "share.scope.output"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:613
+#: lib/typster_web/live/shared_project_live.ex:612
 #, elixir-autogen, elixir-format
 msgid "share.scope.read"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1242
+#: lib/typster_web/live/editor_live/index.html.heex:1152
 #, elixir-autogen, elixir-format
 msgid "share.tab.embed"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1243
+#: lib/typster_web/live/editor_live/index.html.heex:1153
 #, elixir-autogen, elixir-format
 msgid "share.tab.export"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1241
+#: lib/typster_web/live/editor_live/index.html.heex:1151
 #, elixir-autogen, elixir-format
 msgid "share.tab.link"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1240
+#: lib/typster_web/live/editor_live/index.html.heex:1150
 #, elixir-autogen, elixir-format
 msgid "share.tab.people"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1218
+#: lib/typster_web/live/editor_live/index.html.heex:1128
 #, elixir-autogen, elixir-format
 msgid "share.title"
 msgstr ""
 
 #: lib/typster_web/live/editor_live/index.ex:1263
-#: lib/typster_web/live/editor_live/index.html.heex:1532
+#: lib/typster_web/live/editor_live/index.html.heex:1442
 #, elixir-autogen, elixir-format
 msgid "share.upgrade.cta"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1529
+#: lib/typster_web/live/editor_live/index.html.heex:1439
 #, elixir-autogen, elixir-format
 msgid "share.upgrade.stats_desc"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1441
+#: lib/typster_web/live/editor_live/index.html.heex:1351
 #, elixir-autogen, elixir-format
 msgid "share.upgrade.write_desc"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1440
+#: lib/typster_web/live/editor_live/index.html.heex:1350
 #, elixir-autogen, elixir-format
 msgid "share.upgrade.write_title"
 msgstr ""
@@ -2315,63 +2205,63 @@ msgstr ""
 msgid "share.invite.invalid"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:422
+#: lib/typster_web/live/shared_project_live.ex:421
 #, elixir-autogen, elixir-format
 msgid "share.public.powered_by"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1585
+#: lib/typster_web/live/editor_live/index.html.heex:1495
 #, elixir-autogen, elixir-format
 msgid "share.embed.cta_always"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1587
+#: lib/typster_web/live/editor_live/index.html.heex:1497
 #, elixir-autogen, elixir-format
 msgid "share.embed.cta_hidden"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1586
+#: lib/typster_web/live/editor_live/index.html.heex:1496
 #, elixir-autogen, elixir-format
 msgid "share.embed.cta_onedit"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1572
+#: lib/typster_web/live/editor_live/index.html.heex:1482
 #, elixir-autogen, elixir-format
 msgid "share.embed.hide_footer"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1623
-#: lib/typster_web/live/editor_live/index.html.heex:1633
+#: lib/typster_web/live/editor_live/index.html.heex:1533
+#: lib/typster_web/live/editor_live/index.html.heex:1543
 #, elixir-autogen, elixir-format
 msgid "share.embed.live_preview"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1579
+#: lib/typster_web/live/editor_live/index.html.heex:1489
 #, elixir-autogen, elixir-format
 msgid "share.embed.save_cta"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1593
+#: lib/typster_web/live/editor_live/index.html.heex:1503
 #, elixir-autogen, elixir-format
 msgid "share.embed.theme"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1599
+#: lib/typster_web/live/editor_live/index.html.heex:1509
 #, elixir-autogen, elixir-format
 msgid "share.embed.theme_auto"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1601
+#: lib/typster_web/live/editor_live/index.html.heex:1511
 #, elixir-autogen, elixir-format
 msgid "share.embed.theme_dark"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1600
+#: lib/typster_web/live/editor_live/index.html.heex:1510
 #, elixir-autogen, elixir-format
 msgid "share.embed.theme_light"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1607
+#: lib/typster_web/live/editor_live/index.html.heex:1517
 #, elixir-autogen, elixir-format
 msgid "share.embed.width"
 msgstr ""
@@ -2386,23 +2276,23 @@ msgstr ""
 msgid "share.invite.wrong_account"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:85
+#: lib/typster_web/live/editor_live/index.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "editor.share_owner_only"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:454
+#: lib/typster_web/live/shared_project_live.ex:453
 #, elixir-autogen, elixir-format
 msgid "share.embed.cta_fork"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:438
+#: lib/typster_web/live/shared_project_live.ex:437
 #, elixir-autogen, elixir-format
 msgid "share.embed.cta_signup"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:189
-#: lib/typster_web/live/shared_project_live.ex:196
+#: lib/typster_web/live/shared_project_live.ex:188
+#: lib/typster_web/live/shared_project_live.ex:195
 #, elixir-autogen, elixir-format
 msgid "share.scope.sandbox"
 msgstr ""
@@ -2422,27 +2312,27 @@ msgstr ""
 msgid "share.analytics.total"
 msgstr ""
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:26
+#: lib/typster_web/controllers/error_html/not_found.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "error.not_found.cta_home"
 msgstr ""
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:29
+#: lib/typster_web/controllers/error_html/not_found.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "error.not_found.cta_projects"
 msgstr ""
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:19
+#: lib/typster_web/controllers/error_html/not_found.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "error.not_found.lead"
 msgstr ""
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:18
+#: lib/typster_web/controllers/error_html/not_found.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "error.not_found.title"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1143
+#: lib/typster_web/live/editor_live/index.html.heex:1063
 #, elixir-autogen, elixir-format
 msgid "editor.palette.headings"
 msgstr ""
@@ -2498,30 +2388,30 @@ msgstr ""
 msgid "editor.starter.doc"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1483
+#: lib/typster_web/live/editor_live/index.html.heex:1393
 #, elixir-autogen, elixir-format
 msgid "share.adv.fork"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1484
+#: lib/typster_web/live/editor_live/index.html.heex:1394
 #, elixir-autogen, elixir-format
 msgid "share.adv.fork_sub"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1498
-#: lib/typster_web/live/editor_live/index.html.heex:1507
+#: lib/typster_web/live/editor_live/index.html.heex:1408
+#: lib/typster_web/live/editor_live/index.html.heex:1417
 #, elixir-autogen, elixir-format
 msgid "share.adv.open_edit"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1499
-#: lib/typster_web/live/editor_live/index.html.heex:1509
+#: lib/typster_web/live/editor_live/index.html.heex:1409
+#: lib/typster_web/live/editor_live/index.html.heex:1419
 #, elixir-autogen, elixir-format
 msgid "share.adv.open_edit_sub"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:632
-#: lib/typster_web/live/shared_project_live.ex:638
+#: lib/typster_web/live/shared_project_live.ex:628
+#: lib/typster_web/live/shared_project_live.ex:634
 #, elixir-autogen, elixir-format
 msgid "share.join.copy_of"
 msgstr ""
@@ -2540,49 +2430,49 @@ msgstr ""
 msgid "share.join.fork"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:268
-#: lib/typster_web/live/shared_project_live.ex:324
+#: lib/typster_web/live/shared_project_live.ex:267
+#: lib/typster_web/live/shared_project_live.ex:323
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_cancel"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:340
+#: lib/typster_web/live/shared_project_live.ex:339
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_confirm"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:319
+#: lib/typster_web/live/shared_project_live.ex:318
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_failed"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:518
-#: lib/typster_web/live/shared_project_live.ex:592
+#: lib/typster_web/live/shared_project_live.ex:517
+#: lib/typster_web/live/shared_project_live.ex:591
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_invalid_name"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:283
+#: lib/typster_web/live/shared_project_live.ex:282
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_name"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:261
+#: lib/typster_web/live/shared_project_live.ex:260
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_sub"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:259
+#: lib/typster_web/live/shared_project_live.ex:258
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_title"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:585
+#: lib/typster_web/live/shared_project_live.ex:584
 #, elixir-autogen, elixir-format
 msgid "share.join.forked"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:534
+#: lib/typster_web/live/shared_project_live.ex:533
 #, elixir-autogen, elixir-format
 msgid "share.join.join_failed"
 msgstr ""
@@ -2592,91 +2482,91 @@ msgstr ""
 msgid "editor.project_unavailable"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:365
+#: lib/typster_web/live/shared_project_live.ex:364
 #, elixir-autogen, elixir-format
 msgid "share.fork.anon_alt"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:348
+#: lib/typster_web/live/shared_project_live.ex:347
 #, elixir-autogen, elixir-format
 msgid "share.fork.anon_body"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:358
+#: lib/typster_web/live/shared_project_live.ex:357
 #, elixir-autogen, elixir-format
 msgid "share.fork.anon_cta"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:334
+#: lib/typster_web/live/shared_project_live.ex:333
 #, elixir-autogen, elixir-format
 msgid "share.fork.busy"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:387
+#: lib/typster_web/live/shared_project_live.ex:386
 #, elixir-autogen, elixir-format
 msgid "share.fork.lock_hint"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:767
+#: lib/typster_web/live/shared_project_live.ex:763
 #, elixir-autogen, elixir-format
 msgid "share.fork.meta"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:761
+#: lib/typster_web/live/shared_project_live.ex:757
 #, elixir-autogen, elixir-format
 msgid "share.fork.meta_assets.one"
 msgid_plural "share.fork.meta_assets.other"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/typster_web/live/shared_project_live.ex:760
+#: lib/typster_web/live/shared_project_live.ex:756
 #, elixir-autogen, elixir-format
 msgid "share.fork.meta_files.one"
 msgid_plural "share.fork.meta_files.other"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/typster_web/live/shared_project_live.ex:338
+#: lib/typster_web/live/shared_project_live.ex:337
 #, elixir-autogen, elixir-format
 msgid "share.fork.retry"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:721
+#: lib/typster_web/live/shared_project_live.ex:717
 #, elixir-autogen, elixir-format
 msgid "share.fork.stage_assets_empty"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:717
+#: lib/typster_web/live/shared_project_live.ex:713
 #, elixir-autogen, elixir-format
 msgid "share.fork.stage_files"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:718
+#: lib/typster_web/live/shared_project_live.ex:714
 #, elixir-autogen, elixir-format
 msgid "share.fork.stage_open"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:213
+#: lib/typster_web/live/shared_project_live.ex:212
 #, elixir-autogen, elixir-format
 msgid "share.public.pane_preview"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:214
+#: lib/typster_web/live/shared_project_live.ex:213
 #, elixir-autogen, elixir-format
 msgid "share.public.pane_source"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:575
+#: lib/typster_web/live/shared_project_live.ex:574
 #, elixir-autogen, elixir-format
 msgid "share.fork.cancel_too_late"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:734
+#: lib/typster_web/live/shared_project_live.ex:730
 #, elixir-autogen, elixir-format
 msgid "share.fork.stage_assets_kb"
 msgstr ""
 
-#: lib/typster_web/live/shared_project_live.ex:727
+#: lib/typster_web/live/shared_project_live.ex:723
 #, elixir-autogen, elixir-format
 msgid "share.fork.stage_assets_mb"
 msgstr ""
@@ -2696,37 +2586,36 @@ msgstr ""
 msgid "editor.assets.font_unsupported_title"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:988
+#: lib/typster_web/live/editor_live/index.html.heex:912
 #, elixir-autogen, elixir-format
 msgid "%{count} character, not counting spaces"
 msgid_plural "%{count} characters, not counting spaces"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:996
+#: lib/typster_web/live/editor_live/index.html.heex:920
 #, elixir-autogen, elixir-format
 msgid "%{count} word"
 msgid_plural "%{count} words"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/typster_web/file_tree.ex:321
+#: lib/typster_web/file_tree.ex:320
 #, elixir-autogen, elixir-format
 msgid "editor.assets.drag_hint"
 msgstr ""
 
-#: lib/typster_web/controllers/page_html/home.html.heex:76
-#: lib/typster_web/live/editor_live/index.html.heex:312
+#: lib/typster_web/controllers/page_html/home.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "editor.find_file"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:302
+#: lib/typster_web/live/editor_live/index.html.heex:282
 #, elixir-autogen, elixir-format
 msgid "editor.upload_drop"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:586
+#: lib/typster_web/live/editor_live/index.html.heex:552
 #, elixir-autogen, elixir-format
 msgid "editor.upload_file"
 msgstr ""
@@ -2741,7 +2630,7 @@ msgstr ""
 msgid "editor.flash.too_many_files"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:587
+#: lib/typster_web/live/editor_live/index.html.heex:553
 #, elixir-autogen, elixir-format
 msgid "editor.uploading"
 msgstr ""
@@ -2756,50 +2645,50 @@ msgstr ""
 msgid "projects.flash.template_unsupported"
 msgstr ""
 
-#: lib/typster_web/live/project_live/index.html.heex:205
+#: lib/typster_web/live/project_live/index.html.heex:210
 #, elixir-autogen, elixir-format
 msgid "projects.templates.blank"
 msgstr ""
 
-#: lib/typster_web/live/project_live/index.html.heex:124
-#: lib/typster_web/live/project_live/index.html.heex:125
+#: lib/typster_web/live/project_live/index.html.heex:129
+#: lib/typster_web/live/project_live/index.html.heex:130
 #, elixir-autogen, elixir-format
 msgid "projects.templates.delete"
 msgstr ""
 
-#: lib/typster_web/live/project_live/index.html.heex:123
+#: lib/typster_web/live/project_live/index.html.heex:128
 #, elixir-autogen, elixir-format
 msgid "projects.templates.delete_confirm"
 msgstr ""
 
-#: lib/typster_web/live/project_live/index.html.heex:203
+#: lib/typster_web/live/project_live/index.html.heex:208
 #, elixir-autogen, elixir-format
 msgid "projects.templates.start_from"
 msgstr ""
 
-#: lib/typster_web/live/project_live/index.html.heex:110
+#: lib/typster_web/live/project_live/index.html.heex:115
 #, elixir-autogen, elixir-format
 msgid "projects.templates.sub"
 msgstr ""
 
-#: lib/typster_web/live/project_live/index.html.heex:107
+#: lib/typster_web/live/project_live/index.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "projects.templates.title"
 msgstr ""
 
-#: lib/typster_web/live/project_live/index.html.heex:139
+#: lib/typster_web/live/project_live/index.html.heex:144
 #, elixir-autogen, elixir-format
 msgid "projects.templates.upload"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:250
+#: lib/typster_web/live/editor_live/index.html.heex:230
 #, elixir-autogen, elixir-format
 msgid "editor.mobile_panels"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:273
-#: lib/typster_web/live/editor_live/index.html.heex:599
-#: lib/typster_web/live/editor_live/index.html.heex:652
+#: lib/typster_web/live/editor_live/index.html.heex:253
+#: lib/typster_web/live/editor_live/index.html.heex:565
+#: lib/typster_web/live/editor_live/index.html.heex:623
 #, elixir-autogen, elixir-format
 msgid "editor.source"
 msgstr ""
@@ -2810,52 +2699,52 @@ msgstr ""
 msgid "nav.menu"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1285
+#: lib/typster_web/live/editor_live/index.html.heex:1195
 #, elixir-autogen, elixir-format
 msgid "share.people.role_label"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:147
+#: lib/typster_web/live/user_live/settings.ex:167
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.accent.emerald"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:144
+#: lib/typster_web/live/user_live/settings.ex:164
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.accent.indigo"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:148
+#: lib/typster_web/live/user_live/settings.ex:168
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.accent.rose"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:146
+#: lib/typster_web/live/user_live/settings.ex:166
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.accent.sky"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:145
+#: lib/typster_web/live/user_live/settings.ex:165
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.accent.violet"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1086
+#: lib/typster_web/live/editor_live/index.html.heex:1006
 #, elixir-autogen, elixir-format
 msgid "editor.palette.no_matches"
 msgstr ""
 
-#: lib/typster_web/live/user_live/login.ex:68
+#: lib/typster_web/live/user_live/login.ex:65
 #, elixir-autogen, elixir-format
 msgid "login.local_mail.open"
 msgstr ""
 
-#: lib/typster_web/live/user_live/login.ex:65
+#: lib/typster_web/live/user_live/login.ex:58
 #, elixir-autogen, elixir-format
 msgid "login.use_email"
 msgstr ""
 
-#: lib/typster_web/live/user_live/login.ex:65
+#: lib/typster_web/live/user_live/login.ex:58
 #, elixir-autogen, elixir-format
 msgid "login.use_password"
 msgstr ""
@@ -2870,12 +2759,12 @@ msgstr ""
 msgid "projects.search.empty"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:58
+#: lib/typster_web/live/user_live/settings.ex:71
 #, elixir-autogen, elixir-format
 msgid "settings.email.address"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:1522
+#: lib/typster_web/live/editor_live/index.html.heex:1432
 #, elixir-autogen, elixir-format
 msgid "share.plan.options"
 msgstr ""
@@ -2885,7 +2774,7 @@ msgstr ""
 msgid "landing.stats.label"
 msgstr ""
 
-#: lib/typster_web/live/user_live/settings.ex:105
+#: lib/typster_web/live/user_live/settings.ex:125
 #, elixir-autogen, elixir-format
 msgid "settings.password.length"
 msgstr ""
@@ -2895,7 +2784,7 @@ msgstr ""
 msgid "error.not_found.page"
 msgstr ""
 
-#: lib/typster_web/live/editor_live/index.html.heex:641
+#: lib/typster_web/live/editor_live/index.html.heex:611
 #, elixir-autogen, elixir-format
 msgid "editor.tab.close_named"
 msgstr ""
@@ -2905,17 +2794,12 @@ msgstr ""
 msgid "projects.sort"
 msgstr ""
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:21
+#: lib/typster_web/controllers/error_html/not_found.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "error.not_found.code"
 msgstr ""
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:22
+#: lib/typster_web/controllers/error_html/not_found.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "error.not_found.help"
-msgstr ""
-
-#: lib/typster_web/controllers/error_html/not_found.html.heex:16
-#, elixir-autogen, elixir-format
-msgid "error.not_found.kicker"
 msgstr ""

@@ -1,6 +1,6 @@
 defmodule TypsterWeb.Components.UI.Skeleton do
   @moduledoc """
-  Skeleton component for loading states following the mira design system.
+  Skeleton component for loading states aligned with Typster theme tokens.
   """
   use Phoenix.Component
 
@@ -17,7 +17,8 @@ defmodule TypsterWeb.Components.UI.Skeleton do
 
   def skeleton(assigns) do
     ~H"""
-    <div class={["animate-pulse rounded-md bg-gray-100", @class]}></div>
+    <div class={["animate-pulse rounded-md bg-[var(--mk-bg3)] motion-reduce:animate-none", @class]}>
+    </div>
     """
   end
 
@@ -26,7 +27,7 @@ defmodule TypsterWeb.Components.UI.Skeleton do
   """
   def skeleton_card(assigns) do
     ~H"""
-    <div class="space-y-4 p-6 bg-white rounded-lg border border-gray-200">
+    <div class="space-y-4 rounded-lg border border-[var(--mk-bd)] bg-[var(--mk-bg)] p-6">
       <div class="flex items-center space-x-4">
         <.skeleton class="h-12 w-12 rounded-full" />
         <div class="space-y-2 flex-1">
@@ -52,7 +53,7 @@ defmodule TypsterWeb.Components.UI.Skeleton do
     ~H"""
     <div class="space-y-3">
       <%= for _ <- 1..@count do %>
-        <div class="flex items-center space-x-4 p-4 border border-gray-200 rounded-lg">
+        <div class="flex items-center space-x-4 rounded-lg border border-[var(--mk-bd)] p-4">
           <.skeleton class="h-10 w-10 rounded-md" />
           <div class="space-y-2 flex-1">
             <.skeleton class="h-4 w-64" />

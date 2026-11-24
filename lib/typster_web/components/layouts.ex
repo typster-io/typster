@@ -92,11 +92,11 @@ defmodule TypsterWeb.Layouts do
         </.link>
         <button
           class="mk-btn mk-btn-ghost mk-btn-sm mk-theme-toggle"
-          onclick="toggleMkTheme(this)"
+          onclick="toggleMkTheme()"
           aria-label={gettext("layout.theme.toggle")}
         >
-          <i data-lucide="moon" class="mk-icon-moon" aria-hidden="true"></i>
-          <i data-lucide="sun" class="mk-icon-sun" aria-hidden="true"></i>
+          <.icon name="hero-moon" class="mk-icon-moon size-4" />
+          <.icon name="hero-sun" class="mk-icon-sun size-4" />
         </button>
         <%= if @current_scope && @current_scope.user do %>
           <a :if={!@app_mode} href={~p"/projects"} class="mk-btn mk-btn-ghost mk-btn-sm">
@@ -224,33 +224,21 @@ defmodule TypsterWeb.Layouts do
   """
   def theme_toggle(assigns) do
     ~H"""
-    <div class="ts-toggle">
+    <div class="ts-toggle" role="group" aria-label={gettext("settings.appearance.theme")}>
       <button
+        :for={
+          {value, label} <- [
+            {"system", gettext("layout.theme.system")},
+            {"light", gettext("layout.theme.light")},
+            {"dark", gettext("layout.theme.dark")}
+          ]
+        }
+        type="button"
         class="ts-toggle__btn"
         phx-click={JS.dispatch("phx:set-theme")}
-        data-phx-theme="system"
-        title={gettext("layout.theme.system")}
-        aria-label={gettext("layout.theme.system")}
+        data-phx-theme={value}
       >
-        <.icon name="hero-computer-desktop-micro" class="size-3.5" />
-      </button>
-      <button
-        class="ts-toggle__btn"
-        phx-click={JS.dispatch("phx:set-theme")}
-        data-phx-theme="light"
-        title={gettext("layout.theme.light")}
-        aria-label={gettext("layout.theme.light")}
-      >
-        <.icon name="hero-sun-micro" class="size-3.5" />
-      </button>
-      <button
-        class="ts-toggle__btn"
-        phx-click={JS.dispatch("phx:set-theme")}
-        data-phx-theme="dark"
-        title={gettext("layout.theme.dark")}
-        aria-label={gettext("layout.theme.dark")}
-      >
-        <.icon name="hero-moon-micro" class="size-3.5" />
+        {label}
       </button>
     </div>
     """

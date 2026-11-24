@@ -22,13 +22,19 @@ defmodule TypsterWeb.ProjectLiveTest do
     refute html =~ "Hidden Project"
   end
 
-  test "project index renders the filter segments and a serif heading", %{conn: conn} do
+  test "an empty workspace offers project creation and shows sorting after the first project", %{
+    conn: conn
+  } do
     user = Typster.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
 
     {:ok, view, _html} = live(conn, ~p"/projects")
 
-    assert has_element?(view, "h1 .ts-serif")
+    refute has_element?(view, "#project-filter")
+    assert has_element?(view, "#projects-empty")
+    view |> element("#new-project-button") |> render_click()
+    view |> form("#new-project-form", %{"name" => "Research"}) |> render_submit()
+    assert has_element?(view, ".ts-list__title a", "Research")
     assert has_element?(view, "#filter-all.is-active")
     assert has_element?(view, "#filter-recent")
     refute has_element?(view, "#filter-starred")
