@@ -817,7 +817,6 @@ button.toggle-row { width: 100%; text-align: start; cursor: pointer; }
 /* width frame — visualizes selected embed width inside the host */
 .embed-width-frame {
   margin: 0 auto;
-  transition: max-width 0.24s ease;
 }
 
 /* sandbox indicator pill in embed top bar */
@@ -1788,7 +1787,6 @@ button.toggle-row { width: 100%; text-align: start; cursor: pointer; }
   z-index: 1;
   height: 2px;
   background: var(--accent);
-  transition: width 300ms ease;
 }
 .fk-stages {
   display: flex; align-items: center; flex-wrap: wrap; gap: 6px;

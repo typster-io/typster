@@ -157,6 +157,11 @@ test.describe('Product UI redesign', () => {
     // Pull the link token and open the cross-origin-framable embed view.
     const path = (await modal.locator('.link-box .path').textContent()).trim()
     const token = path.match(/key=([\w-]+)/)[1]
+    await modal.locator('.share-tabs [phx-value-tab="embed"]').click()
+    const frame = modal.locator('.embed-width-frame')
+    await modal.getByRole('button', { name: '640', exact: true }).click()
+    await expect(frame).toHaveCSS('max-width', '640px')
+    await expect(frame).toHaveCSS('transition-duration', '0s')
     await page.goto(`/embed/${token}`)
 
     // Redesigned embed chrome: identity bar, read-only pill, real read-only

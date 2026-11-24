@@ -1,5 +1,23 @@
 import { expect, test } from "@playwright/test"
 
+test.describe("system dark theme before JavaScript runs", () => {
+  test.use({ javaScriptEnabled: false, colorScheme: "dark" })
+
+  test("syntax and compile status use the same colors as explicit dark mode", async ({ page }) => {
+    await page.goto("/")
+    const labels = page.locator(".mk-mock :is(.mk-tok-heading, .mk-tok-string, .mk-tok-em, .mk-badge-success)")
+    const colors = () => labels.evaluateAll(items => items.map(item => {
+      const style = getComputedStyle(item)
+      return [style.color, style.backgroundColor]
+    }))
+    await expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark")
+    const systemColors = await colors()
+    expect(systemColors.length).toBeGreaterThan(0)
+    await page.evaluate(() => { document.documentElement.dataset.theme = "dark" })
+    expect(await colors()).toEqual(systemColors)
+  })
+})
+
 for (const locale of ["en", "ru"]) {
   test(`all four examples fit and show their output on a small phone in ${locale}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 })

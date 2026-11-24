@@ -134,6 +134,23 @@
     --mk-sh-lg: 0 10px 15px -3px rgba(0,0,0,.5), 0 4px 6px -4px rgba(0,0,0,.3);
     --mk-sh-2xl: 0 25px 50px -12px rgba(0,0,0,.7);
     --mk-scrim: rgb(0 0 0 / .6); /* dims the page behind a live drop target */
+
+    --mk-success:    #4ade80;
+    --mk-success-h:  #86efac;
+    --mk-success-50: rgba(74, 222, 128, 0.12);
+    --mk-success-bd: rgba(74, 222, 128, 0.28);
+    --mk-warning:    #fbbf24;
+    --mk-warning-h:  #fcd34d;
+    --mk-warning-50: rgba(251, 191, 36, 0.12);
+    --mk-warning-bd: rgba(251, 191, 36, 0.28);
+    --mk-error:      #f87171;
+    --mk-error-h:    #fca5a5;
+    --mk-error-50:   rgba(248, 113, 113, 0.12);
+    --mk-error-bd:   rgba(248, 113, 113, 0.28);
+    --mk-info:       #38bdf8;
+    --mk-info-h:     #7dd3fc;
+    --mk-info-50:    rgba(56, 189, 248, 0.12);
+    --mk-info-bd:    rgba(56, 189, 248, 0.28);
   }
   /* show sun (go-light affordance) when system is dark and no explicit light override */
   :root:not([data-theme="light"]) .mk-icon-sun  { display: block; }
