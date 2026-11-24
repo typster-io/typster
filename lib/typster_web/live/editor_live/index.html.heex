@@ -8,7 +8,7 @@
     phx-hook="CommandPalette"
     phx-drop-target={@uploads.dropped.ref}
   >
-    <%!-- Top bar v3.1 — merged chrome: project · breadcrumb · omnibox · compile · account --%>
+    <%!-- Keep navigation and command access in one calm, task-first row. --%>
     <div class="ts-tb" id="editor-topbar" phx-hook="LucideIcons">
       <.link
         navigate={~p"/projects"}
@@ -40,9 +40,10 @@
       </button>
 
       <nav class="ts-tb__crumb" aria-label={gettext("editor.breadcrumb")}>
-        <span :for={seg <- topbar_segments(@project, @current_file)}>
-          <span class={["ts-tb__seg", seg.last && "is-active"]}>{seg.name}</span>
-          <span :if={!seg.last} class="ts-tb__sep">/</span>
+        <% folders = topbar_segments(@current_file) %>
+        <span :for={{folder, i} <- Enum.with_index(folders)}>
+          <span :if={i > 0} class="ts-tb__sep">/</span>
+          <span class={["ts-tb__seg", i == length(folders) - 1 && "is-active"]}>{folder}</span>
         </span>
         <%!-- Current symbol (nearest heading above the cursor) — populated
               client-side by the CodeMirror hook, so it tracks every cursor
@@ -58,10 +59,6 @@
           <span class="ts-savestat__dot"></span>
         </div>
       </nav>
-
-      <span class="ts-tb__branch" title={gettext("editor.topbar.branch")}>
-        <i class="ts-tb__branch-glyph" data-lucide="git-branch" aria-hidden="true"></i> main
-      </span>
 
       <button
         type="button"
@@ -345,6 +342,7 @@
                   class="ts-btn ts-btn--outline ts-btn--sm ts-viewmenu__btn"
                   phx-click={JS.toggle(to: "#file-viewmenu")}
                   aria-label={gettext("editor.view.label")}
+                  title={gettext("editor.view.label")}
                 >
                   <.icon name="hero-arrows-right-left" class="size-3" />
                   {TypsterWeb.FileTree.view_label(@file_view_mode)}
@@ -354,6 +352,7 @@
                   phx-click="new_folder"
                   class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
                   aria-label={gettext("editor.new_folder")}
+                  title={gettext("editor.new_folder")}
                 >
                   <.icon name="hero-folder-plus" class="size-3" />
                 </button>
@@ -362,6 +361,7 @@
                   phx-click="new_file"
                   class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
                   aria-label={gettext("editor.new_file")}
+                  title={gettext("editor.new_file")}
                 >
                   <.icon name="hero-plus" class="size-3" />
                 </button>
@@ -538,7 +538,7 @@
             <% end %>
           </div>
 
-          <div class="ts-side__outline">
+          <div :if={@outline_count > 0} class="ts-side__outline">
             <div class="ts-side__head">
               <span class="truncate">
                 {gettext("editor.outline")}<span
@@ -601,128 +601,141 @@
           <.form id="dropped-upload-form" for={%{}} phx-change="validate_dropped" class="hidden">
             <.live_file_input upload={@uploads.dropped} />
           </.form>
-          <div class="ts-source__tabs" id="editor-tabs" phx-hook="LucideIcons">
-            <%= for file <- open_tabs(@file_tree, @open_file_ids) do %>
-              <% {folder, name} = split_path(file.path) %>
-              <% kind = TypsterWeb.FileTree.file_chip_kind(file.path) %>
-              <div
-                class={["ts-tab", @current_file && @current_file.id == file.id && "is-active"]}
-                phx-click="select_file"
-                phx-value-file-id={file.id}
-              >
-                <span :if={file.pinned} class="ts-tab__pin" title={gettext("editor.tree.pinned")}>
-                  <i data-lucide="pin" aria-hidden="true"></i>
-                </span>
-                <span class={["ts-filechip", "ts-filechip--#{kind}"]}>
-                  {TypsterWeb.FileTree.chip_glyph(kind)}
-                </span>
-                <span class="ts-tab__label">
-                  <span :if={folder} class="ts-tab__folder">{folder}/</span>{name}
-                </span>
-                <span
-                  class="ts-tab__close"
-                  phx-click="close_tab"
-                  phx-value-id={file.id}
-                  aria-label={gettext("editor.tab.close")}
-                >
-                  <.icon name="hero-x-mark" class="size-3" />
-                </span>
+          <div class="ts-source__chrome" id="editor-source-chrome">
+            <div class="ts-source__tabs" id="editor-tabs" phx-hook="LucideIcons">
+              <%= for file <- open_tabs(@file_tree, @open_file_ids) do %>
+                <% {folder, name} = split_path(file.path) %>
+                <% kind = TypsterWeb.FileTree.file_chip_kind(file.path) %>
+                <div class={[
+                  "ts-tab",
+                  @current_file && @current_file.id == file.id && "is-active"
+                ]}>
+                  <button
+                    type="button"
+                    class="ts-tab__select"
+                    phx-click="select_file"
+                    phx-value-file-id={file.id}
+                    title={file.path}
+                    aria-label={file.path}
+                    aria-pressed={to_string(@current_file != nil && @current_file.id == file.id)}
+                  >
+                    <span
+                      :if={file.pinned}
+                      class="ts-tab__pin"
+                      title={gettext("editor.tree.pinned")}
+                    >
+                      <i data-lucide="pin" aria-hidden="true"></i>
+                    </span>
+                    <span class={["ts-filechip", "ts-filechip--#{kind}"]}>
+                      {TypsterWeb.FileTree.chip_glyph(kind)}
+                    </span>
+                    <span class="ts-tab__label">
+                      <span :if={folder} class="ts-tab__folder">{folder}/</span>{name}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    class="ts-tab__close"
+                    phx-click="close_tab"
+                    phx-value-id={file.id}
+                    aria-label={gettext("editor.tab.close_named", path: file.path)}
+                  >
+                    <.icon name="hero-x-mark" class="size-3" />
+                  </button>
+                </div>
+              <% end %>
+              <div :if={@open_file_ids == []} class="ts-tab is-active ts-tab--empty">
+                {gettext("editor.no_file")}
               </div>
-            <% end %>
-            <div :if={@open_file_ids == []} class="ts-tab is-active ts-tab--empty">
-              {gettext("editor.no_file")}
             </div>
-          </div>
 
-          <div class="ts-formatbar">
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "bold"})}
-              aria-label={gettext("editor.format.bold")}
-              title={gettext("editor.format.bold")}
-            >
-              <i data-lucide="bold" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "italic"})}
-              aria-label={gettext("editor.format.italic")}
-              title={gettext("editor.format.italic")}
-            >
-              <i data-lucide="italic" aria-hidden="true"></i>
-            </button>
-            <span class="ts-formatbar__sep"></span>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "heading"})}
-              aria-label={gettext("editor.format.heading")}
-              title={gettext("editor.format.heading")}
-            >
-              <i data-lucide="heading" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "list"})}
-              aria-label={gettext("editor.format.list")}
-              title={gettext("editor.format.list")}
-            >
-              <i data-lucide="list" aria-hidden="true"></i>
-            </button>
-            <span class="ts-formatbar__sep"></span>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "math"})}
-              aria-label={gettext("editor.format.math")}
-              title={gettext("editor.format.math")}
-            >
-              <i data-lucide="sigma" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "link"})}
-              aria-label={gettext("editor.format.link")}
-              title={gettext("editor.format.link")}
-            >
-              <i data-lucide="link-2" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "table"})}
-              aria-label={gettext("editor.format.table")}
-              title={gettext("editor.format.table")}
-            >
-              <i data-lucide="table" aria-hidden="true"></i>
-            </button>
-            <span class="ts-formatbar__sep"></span>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "image"})}
-              aria-label={gettext("editor.format.image")}
-              title={gettext("editor.format.image")}
-            >
-              <i data-lucide="image" aria-hidden="true"></i>
-            </button>
-            <span class="ts-formatbar__sep"></span>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "search"})}
-              aria-label={gettext("editor.find")}
-              title={gettext("editor.find")}
-            >
-              <i data-lucide="search" aria-hidden="true"></i>
-            </button>
-            <span :if={@current_file} class="ts-formatbar__hint">
-              {@editor_language} · {@current_file.path}
-            </span>
+            <div class="ts-formatbar" role="toolbar" aria-label={gettext("editor.source")}>
+              <button
+                type="button"
+                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "bold"})}
+                aria-label={gettext("editor.format.bold")}
+                title={gettext("editor.format.bold")}
+              >
+                <i data-lucide="bold" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "italic"})}
+                aria-label={gettext("editor.format.italic")}
+                title={gettext("editor.format.italic")}
+              >
+                <i data-lucide="italic" aria-hidden="true"></i>
+              </button>
+              <span class="ts-formatbar__sep"></span>
+              <button
+                type="button"
+                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "heading"})}
+                aria-label={gettext("editor.format.heading")}
+                title={gettext("editor.format.heading")}
+              >
+                <i data-lucide="heading" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "list"})}
+                aria-label={gettext("editor.format.list")}
+                title={gettext("editor.format.list")}
+              >
+                <i data-lucide="list" aria-hidden="true"></i>
+              </button>
+              <span class="ts-formatbar__sep"></span>
+              <button
+                type="button"
+                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "math"})}
+                aria-label={gettext("editor.format.math")}
+                title={gettext("editor.format.math")}
+              >
+                <i data-lucide="sigma" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "link"})}
+                aria-label={gettext("editor.format.link")}
+                title={gettext("editor.format.link")}
+              >
+                <i data-lucide="link-2" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "table"})}
+                aria-label={gettext("editor.format.table")}
+                title={gettext("editor.format.table")}
+              >
+                <i data-lucide="table" aria-hidden="true"></i>
+              </button>
+              <span class="ts-formatbar__sep"></span>
+              <button
+                type="button"
+                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "image"})}
+                aria-label={gettext("editor.format.image")}
+                title={gettext("editor.format.image")}
+              >
+                <i data-lucide="image" aria-hidden="true"></i>
+              </button>
+              <span class="ts-formatbar__sep"></span>
+              <button
+                type="button"
+                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "search"})}
+                aria-label={gettext("editor.find")}
+                title={gettext("editor.find")}
+              >
+                <i data-lucide="search" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
 
           <div
@@ -1205,7 +1218,6 @@
             {gettext("share.title")}
             <span class="proj" title={@project.name}>{@project.name}</span>
           </h2>
-          <div class="sub">{gettext("share.subtitle")}</div>
         </div>
         <div class="share-head__actions">
           <span class="pro-badge subtle">{plan_label(@current_scope)}</span>
@@ -1310,9 +1322,6 @@
                   <div class="n">{c.email}</div>
                   <div class="e">{collab_status(c)}</div>
                 </div>
-                <span :if={c.status == :pending} class="pending">
-                  {gettext("share.people.pending")}
-                </span>
                 <button
                   type="button"
                   class="role-select small"
@@ -1502,57 +1511,27 @@
                 <div class="ic"><.icon name="hero-lock-closed" class="size-3.5" /></div>
               </div>
             <% end %>
-            <div :if={!Features.can?(@current_scope, :share_advanced_link)} class="locked-section">
-              <a href={~p"/#pricing"} target="_blank" rel="noopener" class="lock-shield">
-                <.icon name="hero-lock-closed" class="size-3" /> {gettext("share.upgrade.unlock")}
-              </a>
-              <div class="locked-content">
-                <.toggle_row
-                  label={gettext("share.adv.signin")}
-                  sub={gettext("share.adv.signin_sub")}
-                  on
-                />
-                <.toggle_row
-                  label={gettext("share.adv.expires")}
-                  sub={gettext("share.adv.expires_sub")}
-                />
-                <.toggle_row
-                  label={gettext("share.adv.password")}
-                  sub={gettext("share.adv.password_sub")}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div class="share-section">
-            <div class="label">{gettext("share.link.activity")}</div>
-            <div class={[
-              "link-stats",
-              !Features.can?(@current_scope, :share_link_analytics) && "locked-stats"
-            ]}>
-              <div class="stat">
-                <div class="v">—</div>
-                <div class="l">{gettext("share.stats.opens")}</div>
-              </div>
-              <div class="stat">
-                <div class="v">—</div>
-                <div class="l">{gettext("share.stats.editors")}</div>
-              </div>
-              <div class="stat">
-                <div class="v">—</div>
-                <div class="l">{gettext("share.stats.created")}</div>
-              </div>
-            </div>
-            <div
-              :if={!Features.can?(@current_scope, :share_link_analytics)}
-              style="margin-top: 10px;"
+            <details
+              :if={
+                !Features.can?(@current_scope, :share_advanced_link) or
+                  !Features.can?(@current_scope, :share_link_analytics)
+              }
+              id="share-plan-details"
+              class="share-plan-details"
             >
-              <.upgrade_banner
-                compact
-                title={gettext("share.upgrade.stats_title")}
-                desc={gettext("share.upgrade.stats_desc")}
-              />
-            </div>
+              <summary>{gettext("share.plan.options")}</summary>
+              <ul :if={!Features.can?(@current_scope, :share_advanced_link)}>
+                <li>{gettext("share.adv.signin")}</li>
+                <li>{gettext("share.adv.expires")}</li>
+                <li>{gettext("share.adv.password")}</li>
+              </ul>
+              <p :if={!Features.can?(@current_scope, :share_link_analytics)}>
+                {gettext("share.upgrade.stats_desc")}
+              </p>
+              <a href={~p"/#pricing"} target="_blank" rel="noopener">
+                {gettext("share.upgrade.cta")}
+              </a>
+            </details>
           </div>
         </div>
 
@@ -1661,36 +1640,18 @@
 
           <div class="snippet-box">
             <div class="head">
-              <div class="langs">
-                <div
-                  :for={lang <- ~w(iframe react npm)}
-                  class={[
-                    "lang",
-                    @embed_lang == lang && "active",
-                    lang != "iframe" && "lang--soon"
-                  ]}
-                  phx-click="embed_lang"
-                  phx-value-lang={lang}
-                >
-                  {if(lang == "react", do: "React", else: lang)}<span
-                    :if={lang != "iframe"}
-                    class="lang-soon"
-                  >soon</span>
-                </div>
-              </div>
+              <span>iframe</span>
               <button
                 type="button"
                 class="copy"
                 id="embed-copy"
                 phx-hook="Clipboard"
-                data-clipboard={
-                  embed_snippet(@share_link, @current_file, @embed_cfg, @embed_lang)
-                }
+                data-clipboard={embed_snippet(@share_link, @current_file, @embed_cfg)}
               >
                 <.icon name="hero-clipboard-document" class="size-3" /> {gettext("common.copy")}
               </button>
             </div>
-            <pre>{embed_snippet(@share_link, @current_file, @embed_cfg, @embed_lang)}</pre>
+            <pre>{embed_snippet(@share_link, @current_file, @embed_cfg)}</pre>
           </div>
         </div>
 
@@ -1699,10 +1660,6 @@
           <div class="share-section">
             <div class="label">{gettext("share.export.label")}</div>
             <div class="export-hero">
-              <div class="file-thumb">
-                <div class="lines"><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="ext">PDF</div>
-              </div>
               <div class="info">
                 <div class="name">{Sharing.slug(@project)}.pdf</div>
                 <div class="meta">{gettext("share.export.meta")}</div>
@@ -1722,25 +1679,6 @@
             <div class="sub-label">{gettext("share.export.hint")}</div>
           </div>
         </div>
-      </div>
-
-      <div class="share-foot">
-        <a :if={@share_tab == "link"} class="learn" href="#share-permissions">
-          {gettext("share.learn")}
-        </a>
-        <button
-          :if={@share_tab != "link"}
-          type="button"
-          class="learn"
-          phx-click="share_tab"
-          phx-value-tab="link"
-        >
-          {gettext("share.learn")}
-        </button>
-        <span class="spacer"></span>
-        <button type="button" class="done" phx-click="close_share">
-          {gettext("common.done")}
-        </button>
       </div>
     </.focus_wrap>
   </div>

@@ -37,11 +37,30 @@ test("the FAQ row opens from its padding and closes with the keyboard", async ({
   await expect(marker).toHaveCSS("transform", "none")
 })
 
+for (const locale of ["en", "ru"]) {
+  test(`keyboard reference stays available without dominating the landing page in ${locale}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 })
+    await page.goto(`/locale/${locale}`)
+
+    const guide = page.locator(".mk-command-guide")
+    const summary = guide.locator("summary")
+    await summary.scrollIntoViewIfNeeded()
+    await expect(guide).not.toHaveAttribute("open", "")
+    await summary.click()
+    await expect(guide).toHaveAttribute("open", "")
+
+    const commands = guide.locator(".mk-command-list > div")
+    await expect(commands).toHaveCount(3)
+    await expect(commands.first().locator("kbd")).toBeVisible()
+    await expect(commands.last().locator("kbd")).toBeVisible()
+  })
+}
+
 test("the footer retains only mapped destinations", async ({ page }) => {
   await page.goto("/")
 
   const links = page.locator(".mk-foot a")
-  await expect(links).toHaveCount(6)
+  await expect(links).toHaveCount(7)
 
   await expect.poll(() => links.evaluateAll(items => items.map(link => link.getAttribute("href")))).toEqual([
     "#features",
@@ -50,6 +69,7 @@ test("the footer retains only mapped destinations", async ({ page }) => {
     "https://typst.app/docs",
     "#how-it-works",
     "/projects#templates-panel",
+    "https://github.com/typster-io/typster",
   ])
 
   for (const target of ["#features", "#pricing", "#roadmap", "#how-it-works"]) {

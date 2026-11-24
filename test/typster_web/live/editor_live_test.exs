@@ -461,7 +461,14 @@ defmodule TypsterWeb.EditorLiveTest do
     assert has_element?(view, "#assets-folder[aria-expanded=true]", "assets")
     assert has_element?(view, "#asset-tree [id$=\"asset-entry-#{image.id}\"]")
     assert has_element?(view, "#sidebar-find-file", "Find file")
+    refute has_element?(view, ".ts-side__outline")
+
+    render_hook(view, "outline_parsed", %{
+      "items" => [%{"level" => 1, "text" => "Hello", "line" => 1}]
+    })
+
     assert has_element?(view, ".ts-side__outline .ts-side__head", "main.typ")
+    assert has_element?(view, "#outline .ts-outline__item", "Hello")
     assert has_element?(view, "#editor-shell[phx-drop-target]")
     refute has_element?(view, "#editor-sidebar[phx-drop-target]")
 
@@ -554,8 +561,7 @@ defmodule TypsterWeb.EditorLiveTest do
     file_fixture(project, user, %{path: "sections/intro.typ"})
     view = open_editor(conn, project)
 
-    # v3.1 merged top bar: project + folder segments, the last folder is active,
-    # and the filename is no longer in the crumb — it lives on the tab.
+    # The switcher names the project, the breadcrumb its folders, and the tab its file.
     assert has_element?(view, ".ts-tb__crumb .ts-tb__seg", "sections")
     assert has_element?(view, ".ts-tb__crumb .ts-tb__seg.is-active", "sections")
     refute has_element?(view, ".ts-tb__crumb .ts-tb__seg", "intro.typ")

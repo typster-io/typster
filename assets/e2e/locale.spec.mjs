@@ -52,3 +52,18 @@ for (const locale of ['en', 'ru']) {
     await expect(page.locator('.mk-nav-cta a[href="/users/register"]')).toBeInViewport({ ratio: 1 })
   })
 }
+
+test('switching sign-in methods keeps the address and exposes one submit action', async ({ page }) => {
+  await page.goto('/users/log-in')
+  await page.waitForFunction(() => window.liveSocket?.isConnected?.())
+  const form = page.locator('#login-form')
+  await expect(form.locator('input[type=email]')).toHaveCount(1)
+  await page.locator('#login-email').fill('reader@example.org')
+  await page.locator('#login-method').click()
+  await expect(page.locator('#login-password')).toBeVisible()
+  await expect(page.locator('#login-email')).toHaveValue('reader@example.org')
+  await expect(form.getByRole('button')).toHaveCount(1)
+  await page.locator('#login-method').click()
+  await expect(page.locator('#login-password')).toHaveCount(0)
+  await expect(page.locator('#login-email')).toHaveValue('reader@example.org')
+})

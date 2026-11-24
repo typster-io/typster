@@ -6,14 +6,6 @@ defmodule TypsterWeb.ProjectLive.Index do
   alias Typster.Sharing
   alias Typster.Templates
 
-  @accent_hexes %{
-    "indigo" => "#4f46e5",
-    "violet" => "#7c3aed",
-    "sky" => "#0ea5e9",
-    "emerald" => "#10b981",
-    "rose" => "#e11d48"
-  }
-
   @impl true
   def mount(_params, _session, socket) do
     # Claim any invites addressed to this user's email (and heal mis-linked
@@ -187,13 +179,11 @@ defmodule TypsterWeb.ProjectLive.Index do
     |> stream(:projects, filtered, reset: true)
   end
 
-  # "all" keeps newest-first; "recent" sorts by last update. Starred/Archive
-  # have no backing columns yet, so they intentionally resolve to an empty set.
+  # "all" keeps newest-first; "recent" sorts by last update.
   defp listed_projects(scope, "recent") do
     scope |> Projects.list_projects() |> Enum.sort_by(& &1.updated_at, {:desc, DateTime})
   end
 
-  defp listed_projects(_scope, filter) when filter in ["starred", "archive"], do: []
   defp listed_projects(scope, _all), do: Projects.list_projects(scope)
 
   defp file_count(counts, project_id), do: Map.get(counts, project_id, 0)
@@ -207,17 +197,6 @@ defmodule TypsterWeb.ProjectLive.Index do
   # The current user owns this project (vs. reaching it as a collaborator).
   # Drives the "Shared" badge and gates owner-only actions like delete.
   defp owned?(scope, project), do: project.user_id == scope.user.id
-
-  # Deterministic accent hue per project name, so initials stay stable.
-  defp project_hue(name) do
-    keys = Map.keys(@accent_hexes) |> Enum.sort()
-    index = :erlang.phash2(name, length(keys))
-    Map.fetch!(@accent_hexes, Enum.at(keys, index))
-  end
-
-  defp project_initial(name) do
-    name |> String.trim() |> String.first() |> Kernel.||("·") |> String.upcase()
-  end
 
   defp relative_time(%DateTime{} = dt) do
     diff = DateTime.diff(DateTime.utc_now(), dt, :second)

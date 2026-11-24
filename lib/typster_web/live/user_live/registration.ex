@@ -40,9 +40,6 @@ defmodule TypsterWeb.UserLive.Registration do
           {gettext("registration.create_account")}
         </button>
       </.form>
-
-      <div class="auth-divider auth-divider--alternatives">{gettext("common.or")}</div>
-      <Layouts.auth_oauth show_divider={false} />
     </Layouts.auth>
     """
   end

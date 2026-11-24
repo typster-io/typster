@@ -35,6 +35,7 @@ test.describe("Mobile editor workspace", () => {
     await expect(source).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#editor-source")).toBeVisible();
     await expect(page.locator("#editor-sidebar")).toBeHidden();
+    await expect(page.locator("#editor-source-chrome")).toBeVisible();
 
     await page.locator("[data-editor-open-files]").click();
     await expect(files).toHaveAttribute("aria-selected", "true");
@@ -45,6 +46,19 @@ test.describe("Mobile editor workspace", () => {
     await draft.press("Enter");
     await expect(source).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#editor-source")).toBeVisible();
+
+    // A narrow source pane keeps the filename and formatting actions on separate rows.
+    const sourceChrome = page.locator("#editor-source-chrome");
+    const activeTab = sourceChrome.locator(".ts-tab.is-active");
+    const formatbar = sourceChrome.locator(".ts-formatbar");
+    await expect(activeTab).toBeVisible();
+    await expect(formatbar.locator('button[aria-label="Find & replace"]').first()).toBeVisible();
+    const [tabBox, formatBox] = await Promise.all([
+      activeTab.boundingBox(),
+      formatbar.boundingBox(),
+    ]);
+    expect(formatBox.y).toBeGreaterThanOrEqual(tabBox.y + tabBox.height);
+    await expect(formatbar.getByRole("button", { name: "Find & replace" })).toBeInViewport({ ratio: 1 });
 
     const cm = page.locator("#editor-container .cm-content");
     await cm.click();
@@ -87,5 +101,28 @@ test.describe("Mobile editor workspace", () => {
     page.once("dialog", (dialog) => dialog.dismiss());
     await row.locator("[data-confirm]").click();
     await expect(row).toBeVisible();
+
+    await page.locator("#create-folder-button").click();
+    await draft.fill("chapters");
+    await draft.press("Enter");
+    await files.click();
+    const folder = page.locator('#file-tree-main button[phx-value-path="chapters"]');
+    await expect(folder).toHaveAttribute("aria-expanded", "true");
+    await folder.click();
+    await expect(folder).toHaveAttribute("aria-expanded", "false");
+    await folder.click();
+    await page.locator("#file-tree-main .ts-tree__open").filter({ hasText: "untitled.typ" }).click();
+    await expect(source).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#editor-tabs .is-active")).toContainText("untitled.typ");
+    const mainTab = page.getByRole("button", { name: "main.typ", exact: true });
+    await mainTab.focus();
+    await page.keyboard.press("Enter");
+    await expect(mainTab).toHaveAttribute("aria-pressed", "true");
+    const close = page.getByRole("button", { name: "Close main.typ", exact: true });
+    await close.focus();
+    await page.keyboard.press("Enter");
+    await expect(mainTab).toHaveCount(0);
+
+
   });
 });

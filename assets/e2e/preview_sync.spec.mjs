@@ -40,7 +40,7 @@ async function createFile(page, path) {
   await draft.press('Enter')
   const cm = page.locator('#editor-container .cm-content')
   await expect(cm).toBeVisible({ timeout: 10_000 })
-  await expect(page.locator('.ts-formatbar__hint')).toContainText(path)
+  await expect(activeTab(page)).toContainText(path)
   return cm
 }
 
@@ -122,7 +122,7 @@ function exactRuns(page, text) {
 
 async function selectFile(page, name) {
   await page.locator('#file-tree-main [phx-click="select_file"]').filter({ hasText: name }).first().click()
-  await expect(page.locator('.ts-formatbar__hint')).toContainText(name)
+  await expect(activeTab(page)).toContainText(name)
 }
 
 async function uploadPictures(page, names) {
@@ -349,7 +349,7 @@ test.describe('Preview ↔ source sync', () => {
     // Back to the entrypoint: the preview compiles the active buffer, with the
     // include resolved from the saved project sources.
     await page.locator('#file-tree-main [phx-click="select_file"]').filter({ hasText: 'main.typ' }).first().click()
-    await expect(page.locator('.ts-formatbar__hint')).toContainText('main.typ')
+    await expect(activeTab(page)).toContainText('main.typ')
     await expect(run(page, 'otters')).toBeVisible({ timeout: 30_000 })
 
     await run(page, 'otters').click({ position: { x: 1, y: 4 } })
@@ -606,9 +606,9 @@ test.describe('Preview ↔ source sync', () => {
     // on the (unchanged) preview comes back to main.typ without compiling the
     // CSV as Typst.
     await page.locator('#file-tree-main [phx-click="select_file"]').filter({ hasText: 'data.csv' }).first().click()
-    await expect(page.locator('.ts-formatbar__hint')).toContainText('data.csv')
+    await expect(activeTab(page)).toContainText('data.csv')
     await run(page, 'kestrels').click({ position: { x: 1, y: 4 } })
-    await expect(page.locator('.ts-formatbar__hint')).toContainText('main.typ')
+    await expect(activeTab(page)).toContainText('main.typ')
     await expect(cursor(page)).toHaveText(/Ln 3, Col 1\b/)
     await page.keyboard.press('End')
     await page.keyboard.insertText(' Added about badgers.')
@@ -625,7 +625,7 @@ test.describe('Preview ↔ source sync', () => {
     // Closing the jumped-to tab activates another tab (here the CSV) but keeps
     // the document in the preview.
     await page.locator('.ts-tab.is-active .ts-tab__close').click()
-    await expect(page.locator('.ts-formatbar__hint')).toContainText('data.csv')
+    await expect(activeTab(page)).toContainText('data.csv')
     await page.locator('#editor-container .cm-content').click()
     await page.keyboard.press('ControlOrMeta+End')
     await page.keyboard.insertText('stoat,runs\n')
@@ -715,7 +715,7 @@ test.describe('Preview ↔ source sync', () => {
     await replaceBuffer(page, ch2, '== Chapter two\n\nSecond chapter text about beavers.\n')
     await waitForSaved(page)
     await page.locator('#file-tree-main [phx-click="select_file"]').filter({ hasText: 'main.typ' }).first().click()
-    await expect(page.locator('.ts-formatbar__hint')).toContainText('main.typ')
+    await expect(activeTab(page)).toContainText('main.typ')
     await expect(run(page, 'beavers')).toBeVisible({ timeout: 30_000 })
   }
 
@@ -786,7 +786,7 @@ test.describe('Preview ↔ source sync', () => {
     await other.goto(page.url())
     await other.waitForFunction(() => window.liveSocket?.isConnected?.(), null, { timeout: 10_000 })
     await other.locator('#file-tree-main [phx-click="select_file"]').filter({ hasText: 'ch1.typ' }).first().click()
-    await expect(other.locator('.ts-formatbar__hint')).toContainText('ch1.typ')
+    await expect(activeTab(other)).toContainText('ch1.typ')
     const otherCm = other.locator('#editor-container .cm-content')
     await replaceBuffer(
       other,
@@ -907,7 +907,7 @@ test.describe('Preview ↔ source sync', () => {
     // now reads that copy; the open buffer compiles under its new path.
     const src = page.locator('#file-tree-main li[data-dnd-file]').filter({ hasText: 'main.typ' }).first()
     await src.dragTo(page.locator("#file-tree-main [data-dnd-dir='chapters']").first())
-    await expect(page.locator('.ts-formatbar__hint')).toContainText('chapters/main.typ')
+    await expect(activeTab(page)).toContainText('chapters/main.typ')
     await page.locator('#editor-container .cm-content').click()
     await page.keyboard.press('ControlOrMeta+End')
     await page.keyboard.insertText('\nMore text about lynxes.\n')
@@ -921,7 +921,7 @@ test.describe('Preview ↔ source sync', () => {
     await clickText(page, run(page, 'kestrels'), 'kestrels')
     await expect(cursor(page)).toHaveText(new RegExp(`Ln 3, Col ${colOf('Paragraph about kestrels.', 'kestrels')}\\b`))
     await run(page, 'badgers').click({ position: { x: 1, y: 4 } })
-    await expect(page.locator('.ts-formatbar__hint')).toContainText('chapters/ch1.typ')
+    await expect(activeTab(page)).toContainText('chapters/ch1.typ')
     await expect(cursor(page)).toHaveText(/Ln 1, Col 1\b/)
   })
 

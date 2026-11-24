@@ -1,7 +1,7 @@
 /* ── Typster app UI — ts-* class system ──────────────────────────────────── */
 /* Variables alias the project's mk-* tokens so dark mode works for free.   */
 
-.ts-app {
+.ts-app, .share-public {
   --bg: var(--mk-bg);
   --bg2: var(--mk-bg2);
   --bg3: var(--mk-bg3);
@@ -26,8 +26,6 @@
 
 /* ── Layout shell ─────────────────────────────────────────────────────────── */
 .ts-app { position: relative; isolation: isolate; display: flex; flex-direction: column; height: 100dvh; background: var(--bg); color: var(--fg); }
-/* Transparent so the `.ts-app::before` page texture shows through on the
-   projects/settings surfaces (content cards carry their own background). */
 .ts-main { flex: 1; overflow: auto; background: transparent; }
 .ts-page { max-width: 960px; margin: 0 auto; padding: 40px 32px; }
 .ts-page--narrow { max-width: 680px; }
@@ -98,7 +96,7 @@
 .ts-btn--primary { background: var(--pri); color: var(--mk-on-pri); }
 .ts-btn--primary:hover { background: var(--pri-h); }
 .ts-btn--primary:disabled { opacity: .5; cursor: not-allowed; }
-.ts-btn:focus-visible, .ts-seg button:focus-visible, .ts-swatch:focus-visible, .ts-card--action:focus-visible, .ts-tpl__drop:focus-visible { outline: none; box-shadow: var(--ring); }
+.ts-btn:focus-visible, .ts-seg button:focus-visible, .ts-swatch:focus-visible, .ts-list__title a:focus-visible, .ts-tpl__drop:focus-visible { outline: none; box-shadow: var(--ring); }
 .ts-btn--ghost { color: var(--fg2); background: none; }
 .ts-btn--ghost:hover { background: var(--bd2); color: var(--fg); }
 .ts-btn--outline { border-color: var(--bd); color: var(--fg2); background: var(--bg); }
@@ -129,12 +127,13 @@
 .ts-search input::placeholder { color: var(--fg4); }
 
 /* ── List ─────────────────────────────────────────────────────────────────── */
-.ts-list { display: flex; flex-direction: column; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.ts-list__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--bd); border-radius: var(--r); background: var(--bg); transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease), transform 200ms var(--ease); }
-.ts-list__row:hover { box-shadow: var(--sh-md); transform: translateY(-1px); border-color: var(--fg4); }
-.ts-list__icon { color: var(--fg3); flex-shrink: 0; }
-.ts-list__main { flex: 1; min-width: 0; }
-.ts-list__title { font: 500 14px 'Inter', system-ui, sans-serif; color: var(--fg); }
+.ts-list { list-style: none; margin: 0; padding: 0; }
+.ts-list__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--mk-sp-3); padding: var(--mk-sp-3) var(--mk-sp-1); border-bottom: 1px solid var(--bd); }
+.ts-list__row:nth-child(2) { border-top: 1px solid var(--bd); }
+.ts-list__main { min-width: 0; }
+.ts-list__title { font: 600 15px/1.5 'Inter', system-ui, sans-serif; color: var(--fg); }
+.ts-list__title a { text-underline-offset: 3px; }
+.ts-list__title a:hover, .ts-list__title a:focus-visible { color: var(--pri-h); text-decoration: underline; }
 .ts-shared-badge {
   display: inline-flex;
   align-items: center;
@@ -154,26 +153,11 @@
 .ts-list__row:hover .ts-list__actions, .ts-list__row:focus-within .ts-list__actions { opacity: 1; }
 .ts-empty { padding: 32px; text-align: center; color: var(--fg3); border: 1px dashed var(--bd); border-radius: var(--r); font: 14px 'Inter', system-ui, sans-serif; }
 
-/* ── Action cards (templates / import) ─────────────────────────────────────── */
-.ts-cards { display: flex; gap: 12px; margin-top: 22px; }
-.ts-card--action { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; margin-bottom: 0; padding: 16px; text-align: left; cursor: pointer; background: var(--bg); border: 1px solid var(--bd); border-radius: var(--r); box-shadow: var(--sh-sm); color: var(--fg); font: inherit; transition: all 200ms var(--ease); }
-.ts-card--action:hover { box-shadow: var(--sh-md); transform: translateY(-1px); }
-.ts-card--action.is-disabled { opacity: .6; cursor: not-allowed; }
-.ts-card--action.is-disabled:hover { box-shadow: var(--sh-sm); transform: none; }
-.ts-card__action-icon { width: 38px; height: 38px; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--pri-50); color: var(--pri); flex-shrink: 0; }
-.ts-card__action-icon--success { background: var(--mk-success-50); color: var(--mk-success); }
-.ts-card__action-body { flex: 1; min-width: 0; }
-.ts-card__action-title { font: 600 13.5px 'Inter', system-ui, sans-serif; color: var(--fg); }
-.ts-card__action-sub { font: 12px 'Inter', system-ui, sans-serif; color: var(--fg3); margin-top: 2px; }
-
-/* ── Cards ────────────────────────────────────────────────────────────────── */
-.ts-card { border: 1px solid var(--bd); border-radius: var(--r); background: var(--bg); box-shadow: var(--sh-sm); margin-bottom: 16px; overflow: hidden; }
-.ts-card__h { padding: 18px 20px 14px; border-bottom: 1px solid var(--bd2); }
-.ts-card__c { padding: 18px 20px; }
-.ts-card__f { padding: 14px 20px; border-top: 1px solid var(--bd2); display: flex; justify-content: flex-end; gap: 8px; }
-.ts-card--danger { border-color: var(--mk-error-bd); }
-.ts-card--danger .ts-card__h { border-bottom-color: var(--mk-error-bd); }
-.ts-card--danger .ts-card__f { border-top-color: var(--mk-error-bd); background: var(--mk-error-50); }
+/* Settings groups and project files share a simple horizontal rule. */
+.ts-settings-section, .ts-file-section { border-top: 1px solid var(--bd); padding: var(--mk-sp-5) 0; }
+.ts-settings-section { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 3fr); gap: var(--mk-sp-6); }
+.ts-file-section header { display: flex; align-items: baseline; gap: var(--mk-sp-3); margin-bottom: var(--mk-sp-3); }
+.ts-prefrow:last-child { padding-bottom: 0; }
 
 /* ── Dialog ───────────────────────────────────────────────────────────────── */
 .ts-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; z-index: 50; animation: ts-fade 200ms var(--ease); }
@@ -203,22 +187,24 @@
 .ts-savestat--error .ts-savestat__dot { background: var(--mk-error); }
 
 .ts-editor__body { flex: 1; min-height: 0; padding: 12px 16px 16px; display: flex; }
-.ts-editor__panes { flex: 1; display: grid; grid-template-columns: 230px 1fr 1fr; grid-template-rows: 1fr auto; min-height: 0; }
+.ts-editor__panes { flex: 1; display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: 0; }
 
 /* ── Sidebar ──────────────────────────────────────────────────────────────── */
 .ts-side { border-right: 1px solid var(--bd); background: var(--bg2); overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
 /* "Find file ⌘P" row: a flat trigger for the palette, divided from the lists below. */
 .ts-side__find { display: flex; align-items: center; gap: var(--mk-sp-2); width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-bottom: 1px solid var(--bd); background: none; color: var(--fg3); font: 13px 'Inter', system-ui, sans-serif; text-align: left; cursor: pointer; flex-shrink: 0; transition: color 150ms var(--ease), background 150ms var(--ease); }
 .ts-side__find:hover { color: var(--fg); background: var(--bd2); }
+.ts-side__find:focus-visible { outline: 2px solid var(--pri); outline-offset: -2px; }
 .ts-side__find .ts-kbd { margin-left: auto; }
 /* Files, assets and templates scroll together; the outline stays pinned below. */
 .ts-side__scroll { flex: 1; min-height: 0; overflow: auto; padding: var(--mk-sp-2) 0 var(--mk-sp-3); }
 .ts-side__outline { flex-shrink: 0; max-height: 42%; overflow: auto; border-top: 1px solid var(--bd); padding: var(--mk-sp-1) 0 var(--mk-sp-2); }
-.ts-side__head { display: flex; align-items: center; justify-content: space-between; gap: var(--mk-sp-2); padding: 8px 14px 6px; font: 600 11px 'Inter', system-ui, sans-serif; color: var(--fg3); text-transform: uppercase; letter-spacing: .06em; flex-shrink: 0; }
+.ts-side__head { display: flex; align-items: center; justify-content: space-between; gap: var(--mk-sp-2); padding: 10px 14px 6px; font: 600 11px 'Inter', system-ui, sans-serif; color: var(--fg3); letter-spacing: .02em; flex-shrink: 0; }
 .ts-side__head > .truncate { min-width: 0; }
 .ts-side__head-file { color: var(--fg4); font-weight: 500; }
 .ts-side__actions { display: flex; align-items: center; gap: 2px; }
-.ts-side__actions .ts-btn--outline { height: 24px; padding: 0 8px; gap: 4px; font-size: 11.5px; }
+.ts-side__actions .ts-btn--outline { height: 24px; padding: 0 8px; gap: 4px; border-color: transparent; background: transparent; font-size: 11.5px; }
+.ts-side__actions .ts-btn--outline:hover, .ts-side__actions .ts-btn--outline:focus-visible { border-color: transparent; background: var(--bd2); }
 .ts-side__actions .ts-btn--sm.ts-btn--icon { width: 24px; height: 24px; }
 .ts-side__empty { margin: var(--mk-sp-2) 14px; padding: var(--mk-sp-5) var(--mk-sp-3); font-size: 13px; }
 .ts-tree { display: flex; flex-direction: column; padding: 0 6px 6px; list-style: none; margin: 0; }
@@ -226,7 +212,8 @@
 .ts-tree__item { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: var(--r-sm); font: 13px 'Inter', system-ui, sans-serif; color: var(--fg2); cursor: pointer; }
 .ts-tree__item:hover { background: rgba(0,0,0,.04); color: var(--fg); }
 [data-theme="dark"] .ts-tree__item:hover { background: rgba(255,255,255,.05); }
-.ts-tree__item.is-active { background: var(--pri-50); color: var(--pri-h); }
+.ts-tree__item.is-active { background: transparent; color: var(--pri-h); }
+.ts-tree__item.is-active .ts-tree__open { font-weight: 600; }
 .ts-tree__item.is-disabled { opacity: .5; cursor: not-allowed; }
 .ts-tree__item.is-disabled:hover { background: none; }
 /* Assets are real project members, just not openable in the editor: keep
@@ -235,9 +222,9 @@
 .ts-tree__item.is-asset:hover { background: none; }
 .ts-tree__item.is-asset[data-insert] { cursor: grab; }
 .ts-tree__pill { margin-left: auto; font: 500 10px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg4); }
-.ts-tree__dir { color: var(--fg); font-weight: 500; user-select: none; }
+.ts-tree__dir { color: var(--fg); font-weight: 600; user-select: none; }
 .ts-tree__dir > .size-3 { color: var(--fg4); flex-shrink: 0; }
-.ts-tree__dir .ts-filechip--folder { border: 1px solid var(--bd2); background: color-mix(in oklab, var(--fg) 5%, transparent); }
+.ts-tree__dir .ts-filechip--folder { background: transparent; }
 /* The virtual assets folder: its row is a toggle button beside an upload label. */
 .ts-tree__dir--assets { padding: 0 2px 0 0; gap: 0; }
 .ts-tree__dirbtn { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; padding: 5px 8px 5px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -359,12 +346,10 @@
    (full width, pushing the tree down) rather than as an absolute overlay that
    the scroll container would clip. */
 .ts-viewmenu__btn { gap: 5px; text-transform: none; letter-spacing: 0; font-weight: 500; }
-.ts-viewmenu__pop {
-  margin: 0 8px 8px; padding: 6px;
-  background: var(--bg); border: 1px solid var(--bd); border-radius: var(--r); box-shadow: var(--sh-md);
-}
+.ts-viewmenu__pop { margin: 0 8px 8px; padding: 4px; border-bottom: 1px solid var(--bd); background: transparent; }
 .ts-viewmenu__opt { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 8px; border: 0; background: none; cursor: pointer; border-radius: var(--r-sm); text-align: left; color: var(--fg2); transition: background 200ms var(--ease); }
 .ts-viewmenu__opt:hover { background: var(--bd2); }
+.ts-viewmenu__opt:focus-visible { outline: 2px solid var(--pri); outline-offset: -2px; }
 .ts-viewmenu__opt.is-on { color: var(--fg); }
 .ts-viewmenu__opt strong { display: block; font: 500 13px 'Inter', system-ui, sans-serif; }
 .ts-viewmenu__opt em { display: block; font: 400 12px 'Inter', system-ui, sans-serif; font-style: normal; color: var(--fg3); margin-top: 1px; }
@@ -373,11 +358,13 @@
 
 /* ── Source pane ──────────────────────────────────────────────────────────── */
 .ts-source { display: flex; flex-direction: column; border-right: 1px solid var(--bd); min-height: 0; overflow: hidden; background: var(--bg); }
-.ts-source__tabs { display: flex; border-bottom: 1px solid var(--bd); background: var(--bg2); padding: 0 8px; flex-shrink: 0; overflow-x: auto; scrollbar-width: none; }
+.ts-source__chrome { display: flex; align-items: stretch; min-height: 40px; border-bottom: 1px solid var(--bd); background: var(--bg); flex-shrink: 0; }
+.ts-source__tabs { display: flex; min-width: 0; flex: 1 1 auto; background: transparent; padding: 0 6px; overflow-x: auto; scrollbar-width: none; }
 .ts-source__tabs::-webkit-scrollbar { display: none; }
-.ts-tab { display: flex; align-items: center; gap: 6px; padding: 8px 10px; font: 13px 'Inter', system-ui, sans-serif; color: var(--fg2); border-radius: var(--r-sm) var(--r-sm) 0 0; border-bottom: 2px solid transparent; cursor: pointer; flex-shrink: 0; max-width: 220px; }
+.ts-tab { display: flex; align-items: center; gap: 6px; padding: 0 10px; font: 13px 'Inter', system-ui, sans-serif; color: var(--fg2); border-bottom: 2px solid transparent; cursor: pointer; flex-shrink: 0; max-width: 220px; }
+.ts-tab__select { display: flex; align-self: stretch; align-items: center; min-width: 0; gap: var(--mk-sp-1); cursor: pointer; }
 .ts-tab:hover { background: var(--bd2); color: var(--fg); }
-.ts-tab.is-active { background: var(--bg); color: var(--fg); border-bottom-color: var(--pri); }
+.ts-tab.is-active { color: var(--fg); border-bottom-color: var(--pri); }
 .ts-tab--empty { color: var(--fg4); cursor: default; }
 .ts-tab--empty:hover { background: none; color: var(--fg4); }
 .ts-tab__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -385,16 +372,16 @@
 .ts-tab.is-active .ts-tab__label { font-weight: 600; }
 .ts-tab__pin { display: inline-flex; align-items: center; color: var(--pri); flex-shrink: 0; }
 .ts-tab__close { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; color: var(--fg4); flex-shrink: 0; opacity: 0; transition: opacity 120ms var(--ease); }
-.ts-tab:hover .ts-tab__close, .ts-tab.is-active .ts-tab__close { opacity: 1; }
+.ts-tab:focus-within .ts-tab__close, .ts-tab:hover .ts-tab__close, .ts-tab.is-active .ts-tab__close { opacity: 1; }
 .ts-tab__close:hover { background: var(--bd2); color: var(--fg); }
 .ts-source__editor { flex: 1; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
 .ts-source__editor .cm-editor { height: 100%; width: 100%; display: flex; flex-direction: column; }
 .ts-source__editor .cm-scroller { overflow: auto; flex: 1; }
-.ts-source__status { display: flex; align-items: center; gap: 14px; height: 24px; padding: 0 12px; border-top: 1px solid var(--bd); font: 11px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg3); background: var(--bg2); flex-shrink: 0; }
+.ts-source__status { display: flex; align-items: center; gap: 14px; height: 24px; padding: 0 12px; border-top: 1px solid var(--bd); font: 11px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg3); background: var(--bg); flex-shrink: 0; }
 .ts-formatbar svg { width: 15px; height: 15px; }
 
 /* ── Status bar (spans all editor panes) ───────────────────────────────────── */
-.ts-statusbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; height: 28px; padding: 0 14px; border-top: 1px solid var(--bd); background: var(--bg2); font: 500 11px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg3); }
+.ts-statusbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; height: 24px; padding: 0 14px; border-top: 1px solid var(--bd); background: var(--bg); font: 500 11px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg3); }
 .ts-statusbar__btn { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; color: var(--fg3); font: inherit; cursor: pointer; padding: 0 4px; }
 .ts-statusbar__btn:hover { color: var(--fg); }
 .ts-statusbar__btn.is-error { color: var(--mk-error); }
@@ -428,7 +415,14 @@
 
 /* ── Preview pane ─────────────────────────────────────────────────────────── */
 .ts-preview { display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--bg2); }
-.ts-preview__bar { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-bottom: 1px solid var(--bd); background: var(--bg); font: 500 12px 'Inter', system-ui, sans-serif; color: var(--fg2); flex-shrink: 0; }
+.ts-preview__bar { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-bottom: 1px solid var(--bd); background: var(--bg); font: 500 12px 'Inter', system-ui, sans-serif; color: var(--fg2); flex-shrink: 0; }
+.ts-preview__bar > :first-child { color: var(--fg); }
+.ts-preview__bar .ts-pill { gap: 5px; padding: 0; border: 0; background: transparent; font-size: 11px; }
+.ts-preview__bar .ts-pill--accent { color: var(--pri-h); }
+.ts-preview__bar .ts-pill--success { color: var(--mk-success-h); }
+.ts-preview__bar .ts-pill--error { color: var(--mk-error-h); }
+.ts-preview__bar .ts-seg { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.ts-preview__bar .ts-seg button { min-width: 26px; padding: 4px 7px; border-radius: 4px; }
 .ts-preview__scroll { position: relative; flex: 1; overflow: auto; padding: 24px; display: flex; flex-direction: column; align-items: safe center; gap: 12px; }
 /* Preview ↔ source sync (#149): the accent-tinted band that flashes over the
    rendered run holding the editor's caret. Placed by JS through custom
@@ -492,7 +486,7 @@ html:not(.is-mac) .ts-other { display: inline-flex; }
 /* ── Template library (projects page) ─────────────────────────────────────── */
 .ts-tpl-panel { margin-top: var(--mk-sp-8); max-width: 560px; }
 .ts-tpl-panel__head { display: flex; align-items: baseline; gap: var(--mk-sp-2); }
-.ts-tpl-panel__sub { font: 13px/1.5 'Inter', system-ui, sans-serif; color: var(--fg3); margin: 2px 0 var(--mk-sp-3); }
+.ts-tpl-panel__sub { font: 14px/1.5 'Inter', system-ui, sans-serif; color: var(--fg3); margin: 2px 0 var(--mk-sp-3); }
 .ts-tpl { padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .ts-tpl__row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--r-sm); background: var(--bg2); border: 1px solid var(--bd); }
 .ts-tpl__name { flex: 1; min-width: 0; font: 500 12.5px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg); }
@@ -518,7 +512,7 @@ html:not(.is-mac) .ts-other { display: inline-flex; }
    Opens the asset picker. Picks and drops upload on their own; the row reads
    "Uploading" meanwhile. */
 .ts-side__foot { flex-shrink: 0; border-top: 1px solid var(--bd); }
-.ts-side__upload-row { display: flex; align-items: center; gap: var(--mk-sp-2); min-height: 30px; padding: 0 14px; color: var(--fg3); font: 600 11px 'Inter', system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; cursor: pointer; transition: color 150ms var(--ease), background 150ms var(--ease); }
+.ts-side__upload-row { display: flex; align-items: center; gap: var(--mk-sp-2); min-height: 34px; padding: 0 14px; color: var(--fg3); font: 500 12px 'Inter', system-ui, sans-serif; cursor: pointer; transition: color 150ms var(--ease), background 150ms var(--ease); }
 .ts-side__upload-row:hover { color: var(--fg); background: var(--bd2); }
 .ts-side__upload-row.is-busy { color: var(--pri-h); pointer-events: none; }
 
@@ -533,13 +527,12 @@ html:not(.is-mac) .ts-other { display: inline-flex; }
 /* Row heights the frame keeps clear of (find row above, upload row below);
    the compact breakpoints override them. */
 .ts-side { position: relative; --ts-find-h: 45px; --ts-foot-h: 31px; }
-.ts-side__dropzone { position: absolute; inset: 0; z-index: 5; display: none; flex-direction: column; align-items: center; justify-content: center; gap: var(--mk-sp-2); padding: var(--mk-sp-4); pointer-events: none; background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--pri) 14%, transparent) 0 1px, color-mix(in oklab, var(--pri) 6%, transparent) 1px 10px); color: var(--pri-h); font: 600 12px 'Inter', system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; text-align: center; }
-.ts-side__dropzone::before { content: ""; position: absolute; inset: calc(var(--ts-find-h) + var(--mk-sp-1)) var(--mk-sp-1) calc(var(--ts-foot-h) + var(--mk-sp-1)); border: 2px dashed var(--pri); border-radius: var(--r-sm); }
-.ts-side__dropzone-label { position: relative; display: inline-flex; align-items: center; gap: var(--mk-sp-2); padding: var(--mk-sp-2) var(--mk-sp-4); border-radius: 9999px; background: color-mix(in oklab, var(--bg) 72%, transparent); }
+.ts-side__dropzone { position: absolute; inset: 0; z-index: 5; display: none; align-items: center; justify-content: center; padding: var(--mk-sp-4); pointer-events: none; background: color-mix(in oklab, var(--pri) 10%, var(--bg)); color: var(--pri-h); font: 600 12px 'Inter', system-ui, sans-serif; text-align: center; }
+.ts-side__dropzone-label { display: inline-flex; align-items: center; gap: var(--mk-sp-2); }
 .ts-editor.phx-drop-target-active .ts-side__dropzone { display: flex; animation: ts-fade 120ms var(--ease); }
 /* Scrim over everything but the sidebar; the panel is lifted above it. */
 .ts-editor.phx-drop-target-active .ts-side { z-index: 8; }
-.ts-editor.phx-drop-target-active::after { content: ""; position: fixed; inset: 0; z-index: 7; background: var(--mk-scrim); pointer-events: none; animation: ts-fade 120ms var(--ease); }
+.ts-editor.phx-drop-target-active::after { content: ""; position: fixed; inset: 0; z-index: 7; background: color-mix(in oklab, var(--fg) 14%, transparent); pointer-events: none; animation: ts-fade 120ms var(--ease); }
 @media (prefers-reduced-motion: reduce) {
   .ts-editor.phx-drop-target-active .ts-side__dropzone,
   .ts-editor.phx-drop-target-active::after { animation: none; }
@@ -564,30 +557,26 @@ html:not(.is-mac) .ts-other { display: inline-flex; }
 /* ── Window chrome (rounded panel wrapping editor panes) ───────────────────── */
 .ts-window { border: 1px solid var(--bd); border-radius: var(--r); background: var(--bg); box-shadow: var(--sh-lg); overflow: hidden; }
 
-/* ── Formatting toolbar (WYSIWYG row, separate from tabs) ──────────────────── */
-.ts-formatbar { display: flex; align-items: center; gap: 2px; padding: 5px 8px; background: var(--bg); border-bottom: 1px solid var(--bd); flex-shrink: 0; }
+/* ── Formatting toolbar (on the same task rail as file tabs) ───────────────── */
+.ts-formatbar { display: flex; align-items: center; gap: 1px; padding: 0 8px; border-left: 1px solid var(--bd); background: var(--bg); flex: 0 0 auto; overflow-x: auto; scrollbar-width: none; }
+.ts-formatbar::-webkit-scrollbar { display: none; }
 .ts-formatbar__sep { width: 1px; height: 16px; background: var(--bd); margin: 0 4px; flex-shrink: 0; }
-.ts-formatbar__hint { margin-left: auto; font: 11px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg4); padding-right: 6px; white-space: nowrap; }
 
 /* ── Outline ───────────────────────────────────────────────────────────────── */
 .ts-outline { display: flex; flex-direction: column; padding: 0 0 4px; list-style: none; margin: 0; }
-.ts-outline__item { display: flex; align-items: center; gap: 6px; padding: 5px 14px; font: 13px 'Inter', system-ui, sans-serif; color: var(--fg2); cursor: pointer; border-left: 2px solid transparent; }
+.ts-outline__item { display: flex; align-items: center; gap: 6px; padding: 5px 14px; font: 13px 'Inter', system-ui, sans-serif; color: var(--fg2); cursor: pointer; }
 .ts-outline__item:hover { color: var(--fg); background: var(--bd2); }
-.ts-outline__item.is-active { color: var(--pri-h); border-left-color: var(--pri); background: var(--pri-50); }
+.ts-outline__item.is-active { color: var(--pri-h); background: var(--pri-50); }
 .ts-outline__item.level-2 { padding-left: 28px; font-size: 12.5px; }
 .ts-outline__item.level-3 { padding-left: 44px; font-size: 12.5px; color: var(--fg3); }
 .ts-outline__num { flex-shrink: 0; min-width: 20px; color: var(--fg4); font: 500 10px 'JetBrains Mono', ui-monospace, monospace; }
 .ts-outline__item.is-active .ts-outline__num { color: var(--pri); }
 .ts-side__count { font: 500 10px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg4); text-transform: none; letter-spacing: 0; white-space: nowrap; flex-shrink: 0; }
 
-/* ── Project initial tile (serif, accent-tinted; --ts-icon overrides hue) ──── */
-.ts-project-icon { width: 40px; height: 40px; border-radius: var(--r-sm); display: grid; place-items: center; flex-shrink: 0; font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: 19px; background: color-mix(in srgb, var(--ts-icon, var(--pri)) 14%, transparent); color: var(--ts-icon, var(--pri)); }
-
 /* ── Settings preference rows + accent swatches ────────────────────────────── */
 .ts-prefrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--bd2); }
 .ts-prefrow:first-child { border-top: 0; padding-top: 0; }
 .ts-prefrow__label { font: 500 13.5px 'Inter', system-ui, sans-serif; color: var(--fg); }
-.ts-prefrow__hint { font: 12px 'Inter', system-ui, sans-serif; color: var(--fg3); margin-top: 2px; }
 .ts-swatches { display: flex; gap: 8px; align-items: center; }
 .ts-swatch { width: 26px; height: 26px; border-radius: var(--r-sm); background: var(--sw); border: 2px solid transparent; box-shadow: var(--sh-sm); cursor: pointer; padding: 0; transition: transform 120ms var(--ease); }
 .ts-swatch:hover { transform: translateY(-1px); }
@@ -597,8 +586,6 @@ html:not(.is-mac) .ts-other { display: inline-flex; }
 .ts-breadcrumb { margin: 0 0 6px; font: 13px/18px 'Inter', system-ui, sans-serif; color: var(--fg3); }
 .ts-breadcrumb a { color: var(--fg3); text-decoration: none; }
 .ts-breadcrumb a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
-.ts-card__h--split { display: flex; align-items: center; justify-content: space-between; gap: var(--mk-sp-4); }
-.ts-card__c--compact { padding-top: var(--mk-sp-2); padding-bottom: var(--mk-sp-2); }
 .ts-empty--plain { border: 0; padding: var(--mk-sp-6) 0; }
 .ts-tree--project { padding-bottom: 0; }
 .ts-project-file__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 12px 'JetBrains Mono', ui-monospace, monospace; }
@@ -617,19 +604,13 @@ html:not(.is-mac) .ts-other { display: inline-flex; }
   .ts-seg button { flex: 0 0 auto; }
   .ts-toolbar > .ts-spacer { display: none; }
   .ts-toolbar > .ts-p.ts-muted { order: 3; width: 100%; font-size: 12px; }
-  .ts-list__row { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icon main main" "icon actions open"; gap: var(--mk-sp-2) var(--mk-sp-3); padding: var(--mk-sp-3) var(--mk-sp-4); }
-  .ts-list__row > .ts-project-icon { grid-area: icon; }
-  .ts-list__main { grid-area: main; }
+  .ts-settings-section { grid-template-columns: 1fr; gap: var(--mk-sp-3); }
   .ts-list__title.truncate { display: -webkit-box; overflow: hidden; white-space: normal; text-overflow: clip; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  .ts-list__actions { grid-area: actions; opacity: 1; }
-  .ts-list__row > .ts-btn:last-child { grid-area: open; align-self: center; }
+  .ts-list__actions { opacity: 1; }
   .ts-shared-badge { margin-left: var(--mk-sp-1); }
-  .ts-cards { flex-direction: column; gap: var(--mk-sp-3); margin-top: var(--mk-sp-5); }
-  .ts-card--action { width: 100%; }
   .ts-tpl-panel { margin-top: var(--mk-sp-6); max-width: none; }
-  .ts-prefrow { align-items: flex-start; flex-direction: column; gap: var(--mk-sp-3); }
+  .ts-prefrow { flex-wrap: wrap; gap: var(--mk-sp-2); }
   .ts-toggle, .ts-swatches { align-self: flex-start; }
-  .ts-card__h--split { align-items: flex-start; }
 }
 
 @media (max-width: 420px) {

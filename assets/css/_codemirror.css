@@ -6,7 +6,7 @@
    (it ships a light .cm-panels background that otherwise wins the cascade,
    since our editor theme isn't flagged dark). */
 .cm-editor .cm-panels {
-  background: var(--bg2);
+  background: var(--bg);
   color: var(--fg);
   border: 0;
 }
@@ -17,19 +17,19 @@
 .ts-cm-search {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px 10px;
+  gap: 4px;
+  padding: 6px 10px;
   font: 13px 'Inter', system-ui, sans-serif;
 }
 
 .ts-cm-search__row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .ts-cm-search__row--replace {
-  padding-top: 6px;
+  padding-top: 4px;
   border-top: 1px solid var(--bd);
 }
 
@@ -40,8 +40,8 @@
 }
 
 .ts-cm-search__input {
-  height: 30px;
-  width: 200px;
+  height: 28px;
+  width: 184px;
   padding: 0 10px;
   border: 1px solid var(--bd);
   border-radius: var(--r-sm);
@@ -59,7 +59,7 @@
 }
 
 .ts-cm-search__count {
-  min-width: 72px;
+  min-width: 68px;
   font-size: 12px;
   color: var(--fg3);
   white-space: nowrap;
@@ -82,6 +82,15 @@
 
 .ts-cm-search__close {
   margin-left: auto;
+}
+
+@media (max-width: 560px) {
+  .ts-cm-search { padding: 6px 8px; }
+  .ts-cm-search__row { flex-wrap: wrap; }
+  .ts-cm-search__input { flex: 1 1 9rem; width: auto; }
+  .ts-cm-search__count { order: 2; }
+  .ts-cm-search__row--replace .ts-cm-search__input { flex-basis: 100%; }
+  .ts-cm-search__close { margin-left: 0; }
 }
 
 /* Invalid regular expression: flag both the input and the count text. */

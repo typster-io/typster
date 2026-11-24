@@ -30,6 +30,20 @@ async function addMainFile(page) {
 }
 
 test.describe('Product UI redesign', () => {
+  test('the workspace texture is visible behind projects and settings', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 820 })
+    const sample = { clip: { x: 8, y: 140, width: 80, height: 80 }, animations: 'disabled' }
+    for (const route of ['/projects', '/users/settings']) {
+      await page.goto(route)
+      await expect(page.locator('.ts-main')).toBeVisible()
+      const textured = await page.screenshot(sample)
+      const hideTexture = await page.addStyleTag({ content: '.ts-app::before { visibility: hidden }' })
+      const flat = await page.screenshot(sample)
+      await hideTexture.evaluate(style => style.remove())
+      expect(textured.equals(flat), route).toBe(false)
+    }
+  })
+
   test('projects dialog validates its name and keeps mobile controls reachable', async ({ page }) => {
     test.setTimeout(45_000)
     await page.setViewportSize({ width: 390, height: 844 })
@@ -53,10 +67,9 @@ test.describe('Product UI redesign', () => {
     await page.locator('.ts-dialog__header .ts-btn--icon').click()
     await expect(dialog).not.toBeVisible()
     await expect(page.locator('#new-project-button')).toBeFocused()
-    const cards = page.locator('.ts-cards')
-    const cardWidth = await cards.locator('.ts-card--action').first().evaluate(el => el.offsetWidth)
-    expect(cardWidth).toBe(await cards.evaluate(el => el.clientWidth))
-
+    await expect(page.locator('#project-filter button')).toHaveCount(2)
+    await page.locator('#templates-panel').scrollIntoViewIfNeeded()
+    await expect(page.locator('#templates-panel')).toBeInViewport()
     const fileInput = page.locator('#template-upload-form input[type="file"]')
     await fileInput.focus()
     await expect(fileInput).toBeFocused()
@@ -78,6 +91,18 @@ test.describe('Product UI redesign', () => {
     await expect(row).toBeVisible()
   })
 
+  test('account settings expose appearance and account changes on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/users/settings')
+    await page.locator('#accent-violet').click()
+    await expect(page.locator('.ts-app')).toHaveAttribute('data-accent', 'violet')
+    await page.locator('[data-phx-theme="dark"]').click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+    await expect(page.locator('#email_form input[type=email]')).toBeVisible()
+    await expect(page.locator('#password_form input[type=password]')).toHaveCount(2)
+    expect(await page.locator('.ts-page').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+  })
+
   test('share modal: real link, invite, and a public read-only view', async ({ page }) => {
     test.setTimeout(120_000)
     await createProjectAndOpenEditor(page, 'quarterly-report')
@@ -93,7 +118,8 @@ test.describe('Product UI redesign', () => {
 
     // Pro features are gated.
     await expect(modal.locator('.perm-card.tone-write.gated .pro-badge')).toBeVisible()
-    await expect(modal.locator('.locked-section .lock-shield')).toBeVisible()
+    await modal.locator('#share-plan-details summary').click()
+    await expect(modal.locator('#share-plan-details a[href="/#pricing"]')).toBeVisible()
 
     // Invite a collaborator → they appear in the access list.
     await modal.locator('.share-tabs .tab').filter({ hasText: 'People' }).click()

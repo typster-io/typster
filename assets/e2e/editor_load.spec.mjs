@@ -42,6 +42,8 @@ test.describe('Typster Editor Workflow', () => {
     // Editor container should be mounted and CodeMirror visible
     await expect(page.locator('#editor-container')).toBeVisible()
     await expect(page.locator('#editor-container .cm-content')).toBeVisible({ timeout: 10_000 })
+    await expect(page.locator('#editor-source-chrome')).toBeVisible()
+    await expect(page.locator('#editor-source-chrome .ts-formatbar button[aria-label="Find & replace"]')).toBeVisible()
   })
 
   test('should edit content in CodeMirror, autosave, and persist after reload', async ({ page }) => {

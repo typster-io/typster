@@ -122,13 +122,13 @@ defmodule TypsterWeb.ShareModalTest do
     assert Sharing.list_collaborators(scope, project.id) == []
   end
 
-  test "free plan locks the advanced link section and link activity stats",
+  test "free plan groups paid options behind the plan disclosure",
        %{conn: conn, project: project} do
     view = open_share(conn, project)
     view |> element("button.tab[phx-value-tab='link']") |> render_click()
 
-    assert has_element?(view, ".locked-section")
-    assert has_element?(view, ".link-stats.locked-stats")
+    assert has_element?(view, "#share-plan-details summary")
+    assert has_element?(view, "#share-plan-details a[href='/#pricing']")
   end
 
   test "the Embed tab renders an iframe snippet pointing at the embed route",

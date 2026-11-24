@@ -107,7 +107,6 @@ defmodule TypsterWeb.SharedProjectLive do
     ~H"""
     <div class="mk-body share-public share-public--invalid" data-theme-scope>
       <div class="share-public__panel">
-        <div class="t-glyph t-glyph--lg ts-serif">T</div>
         <h1>{gettext("share.public.invalid_title")}</h1>
         <p>{gettext("share.public.invalid_sub")}</p>
         <a href={~p"/"} class="ts-btn ts-btn--primary ts-btn--sm">{gettext("share.public.home")}</a>
@@ -130,7 +129,7 @@ defmodule TypsterWeb.SharedProjectLive do
         pane_switch?(assigns) && "embed-comp--pane-#{@mobile_pane}"
       ]}>
         <div class="embed-bar">
-          <span class="t-glyph ts-serif">T</span>
+          <span class="t-glyph ts-serif" aria-hidden="true">T</span>
           <span class="slug truncate" title={@project.name}>{@project.name}</span>
           <span :if={@entry} class="file truncate">· {@entry.path}</span>
           <span class="spacer"></span>
@@ -346,13 +345,7 @@ defmodule TypsterWeb.SharedProjectLive do
                 </div>
               </.form>
             <% else %>
-              <div class="fk-anon">
-                <div class="badge"><.icon name="hero-document-duplicate" class="size-5" /></div>
-                <div class="h">{gettext("share.fork.anon_title")}</div>
-                <div class="p">
-                  {gettext("share.fork.anon_body", name: @project.name)}
-                </div>
-              </div>
+              <p class="fk-anon">{gettext("share.fork.anon_body", name: @project.name)}</p>
               <div class="fk-anon-foot">
                 <%!-- Full page loads (not `navigate`): the auth pages store
                       `return_to` server-side, so after sign-in the visitor
@@ -372,7 +365,6 @@ defmodule TypsterWeb.SharedProjectLive do
                   {gettext("share.fork.anon_alt")}
                 </.link>
               </div>
-              <div class="fk-anon-note">{gettext("share.fork.anon_note")}</div>
             <% end %>
           </.focus_wrap>
         </div>

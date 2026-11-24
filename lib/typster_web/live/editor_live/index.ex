@@ -87,7 +87,6 @@ defmodule TypsterWeb.EditorLive.Index do
      |> assign(:share_analytics, nil)
      |> assign(:share_write_preview, false)
      |> assign(:embed_cfg, default_embed_cfg())
-     |> assign(:embed_lang, "iframe")
      |> assign(:share_collaborators, [])
      |> assign(:invite_form, to_form(%{"email" => "", "role" => "editor"}, as: :invite))
      |> stream(:outline, [])
@@ -275,7 +274,6 @@ defmodule TypsterWeb.EditorLive.Index do
      |> load_share()
      |> assign(:share_write_preview, false)
      |> assign(:embed_cfg, default_embed_cfg())
-     |> assign(:embed_lang, "iframe")
      |> assign(:show_share, true)}
   end
 
@@ -398,11 +396,6 @@ defmodule TypsterWeb.EditorLive.Index do
     {:noreply, assign(socket, :embed_cfg, cfg)}
   end
 
-  def handle_event("embed_lang", %{"lang" => lang}, socket) when lang in ~w(iframe react npm) do
-    {:noreply, assign(socket, :embed_lang, lang)}
-  end
-
-  @impl true
   def handle_event("share_invite", %{"invite" => %{"email" => email, "role" => role}}, socket) do
     scope = socket.assigns.current_scope
     project = socket.assigns.project
@@ -1029,25 +1022,16 @@ defmodule TypsterWeb.EditorLive.Index do
   defp join_dir("", name), do: name
   defp join_dir(dir, name), do: "#{dir}/#{name}"
 
-  # Top-bar breadcrumb: project name + folder path (no filename — the file lives
-  # on the tab and, in v3, on the breadcrumb row under the tabs). Last is active.
-  defp topbar_segments(project, current_file) do
-    folders =
-      case current_file do
-        %{path: path} ->
-          case Path.dirname(path) do
-            "." -> []
-            dir -> Path.split(dir)
-          end
-
-        _ ->
-          []
-      end
-
-    names = [project.name | folders]
-    count = length(names)
-    names |> Enum.with_index(1) |> Enum.map(fn {n, i} -> %{name: n, last: i == count} end)
+  # The project switcher already names the project and the active tab names the
+  # file, so the top bar only contributes the otherwise-hidden folder context.
+  defp topbar_segments(%{path: path}) do
+    case Path.dirname(path) do
+      "." -> []
+      dir -> Path.split(dir)
+    end
   end
+
+  defp topbar_segments(nil), do: []
 
   # The other people currently present in this project's editor (excludes self).
   defp present_collaborators(scope, project_id) do
@@ -1223,11 +1207,7 @@ defmodule TypsterWeb.EditorLive.Index do
   # The copyable snippet for the active language tab. The React and npm packages
   # aren't shipped yet, so those tabs show a playful "coming soon" placeholder
   # instead of a snippet that wouldn't work.
-  defp embed_snippet(_link, _entry, _cfg, lang) when lang in ~w(react npm) do
-    gettext("share.embed.coming_soon")
-  end
-
-  defp embed_snippet(link, entry, cfg, _iframe) do
+  defp embed_snippet(link, entry, cfg) do
     """
     <iframe
       src="#{embed_src(link, entry, cfg)}"
@@ -1282,22 +1262,6 @@ defmodule TypsterWeb.EditorLive.Index do
       <a href={~p"/#pricing"} target="_blank" rel="noopener" class="cta">
         {gettext("share.upgrade.cta")}
       </a>
-    </div>
-    """
-  end
-
-  attr :label, :string, required: true
-  attr :sub, :string, default: nil
-  attr :on, :boolean, default: false
-
-  defp toggle_row(assigns) do
-    ~H"""
-    <div class={["toggle-row", @on && "on"]}>
-      <div class="meta">
-        <div class="h">{@label}</div>
-        <div :if={@sub} class="d">{@sub}</div>
-      </div>
-      <div class="switch"></div>
     </div>
     """
   end

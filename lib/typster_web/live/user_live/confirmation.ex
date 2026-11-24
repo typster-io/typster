@@ -81,14 +81,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
         <% end %>
       </.form>
 
-      <div :if={!@user.confirmed_at} class="mk-alert mk-alert-info">
-        <span class="mk-alert-icon">
-          <.icon name="hero-information-circle" class="size-4" />
-        </span>
-        <div class="mk-alert-body">
-          {gettext("confirmation.password_tip")}
-        </div>
-      </div>
+      <p :if={!@user.confirmed_at} class="auth-note">{gettext("confirmation.password_tip")}</p>
     </Layouts.auth>
     """
   end

@@ -1,200 +1,129 @@
 <.hero />
 
-<%!-- Stats ────────────────────────────────────────────────────────── --%>
-<div class="mk-stats mk-reveal">
-  <div class="mk-stats-grid mk-reveal-group">
-    <div class="mk-stat">
-      <div class="mk-stat-n">2<span>,400</span></div>
-      <div class="mk-stat-l">{gettext("landing.stats.weekly")}</div>
+<section class="mk-proof" aria-label={gettext("landing.stats.label")}>
+  <div class="mk-container mk-proof-grid">
+    <div class="mk-proof-item">
+      <strong>2<span>,400</span></strong><span>{gettext("landing.stats.weekly")}</span>
     </div>
-    <div class="mk-stat">
-      <div class="mk-stat-n">18<span>k</span></div>
-      <div class="mk-stat-l">{gettext("landing.stats.pdfs")}</div>
+    <div class="mk-proof-item">
+      <strong>18<span>k</span></strong><span>{gettext("landing.stats.pdfs")}</span>
     </div>
-    <div class="mk-stat">
-      <div class="mk-stat-n"><span>~</span>200ms</div>
-      <div class="mk-stat-l">{gettext("landing.stats.save")}</div>
+    <div class="mk-proof-item">
+      <strong><span>~</span>200ms</strong><span>{gettext("landing.stats.save")}</span>
     </div>
-    <div class="mk-stat">
-      <div class="mk-stat-n">100<span>%</span></div>
-      <div class="mk-stat-l">{gettext("landing.stats.browser")}</div>
-    </div>
-  </div>
-</div>
-
-<%!-- How it works ──────────────────────────────────────────────────── --%>
-<section id="how-it-works" class="mk-section mk-hiw-section">
-  <div class="mk-container">
-    <h2 class="mk-section-h mk-reveal">{gettext("landing.hiw.h")}</h2>
-    <div class="mk-hiw-steps mk-reveal-group">
-      <div class="mk-hiw-step">
-        <div class="mk-hiw-num">01</div>
-        <h3 class="mk-hiw-title">{gettext("landing.hiw.write.title")}</h3>
-        <p class="mk-hiw-desc">
-          {gettext("landing.hiw.write.desc")}
-        </p>
-      </div>
-      <div class="mk-hiw-step">
-        <div class="mk-hiw-num">02</div>
-        <h3 class="mk-hiw-title">{gettext("landing.hiw.compile.title")}</h3>
-        <p class="mk-hiw-desc">
-          {gettext("landing.hiw.compile.desc")}
-        </p>
-      </div>
-      <div class="mk-hiw-step">
-        <div class="mk-hiw-num">03</div>
-        <h3 class="mk-hiw-title">{gettext("landing.hiw.share.title")}</h3>
-        <p class="mk-hiw-desc">
-          {gettext("landing.hiw.share.desc")}
-        </p>
-      </div>
+    <div class="mk-proof-item">
+      <strong>100<span>%</span></strong><span>{gettext("landing.stats.browser")}</span>
     </div>
   </div>
 </section>
 
-<%!-- Features ─────────────────────────────────────────────────────── --%>
-<section id="features" class="mk-section mk-section-tinted">
+<section id="features" class="mk-section mk-capabilities">
   <div class="mk-container">
-    <h2 class="mk-section-h mk-reveal">{gettext("landing.features.h")}</h2>
-    <p class="mk-section-sub mk-reveal">
-      {gettext("landing.features.sub")}
-    </p>
-    <div class="mk-feat-grid mk-reveal-group">
+    <div class="mk-section-intro">
+      <h2 class="mk-section-h">{gettext("landing.features.h")}</h2>
+    </div>
+    <div class="mk-feature-list">
       <.icon_card icon="zap">
         <:title>{gettext("landing.feat.compile.title")}</:title>
-        <:body>
-          {gettext("landing.feat.compile.body")}
-        </:body>
+        <:body>{gettext("landing.feat.compile.body")}</:body>
       </.icon_card>
       <.icon_card icon="command">
         <:title>{gettext("landing.feat.keyboard.title")}</:title>
-        <:body>
-          {gettext("landing.feat.keyboard.body")}
-        </:body>
+        <:body>{gettext("landing.feat.keyboard.body")}</:body>
       </.icon_card>
       <.icon_card icon="eye">
         <:title>{gettext("landing.feat.layout.title")}</:title>
-        <:body>
-          {gettext("landing.feat.layout.body")}
-        </:body>
+        <:body>{gettext("landing.feat.layout.body")}</:body>
       </.icon_card>
       <.icon_card icon="cloud-upload">
         <:title>{gettext("landing.feat.cloud.title")}</:title>
-        <:body>
-          {gettext("landing.feat.cloud.body")}
-        </:body>
+        <:body>{gettext("landing.feat.cloud.body")}</:body>
       </.icon_card>
       <.icon_card icon="share-2">
         <:title>{gettext("landing.feat.share.title")}</:title>
-        <:body>
-          {gettext("landing.feat.share.body")}
-        </:body>
+        <:body>{gettext("landing.feat.share.body")}</:body>
       </.icon_card>
       <.icon_card icon="type">
         <:title>{gettext("landing.feat.fonts.title")}</:title>
-        <:body>
-          {gettext("landing.feat.fonts.body")}
-        </:body>
+        <:body>{gettext("landing.feat.fonts.body")}</:body>
       </.icon_card>
     </div>
-  </div>
-</section>
 
-<%!-- Keyboard band ────────────────────────────────────────────────── --%>
-<section class="mk-section mk-kb-band">
-  <h2 class="mk-section-h">{gettext("landing.kb.h")}</h2>
-  <p class="mk-section-sub">
-    {gettext("landing.kb.sub")}
-  </p>
-  <div class="mk-kb-grid mk-reveal-group">
-    <div class="mk-kb-row">
-      <span class="mk-kb-label">{gettext("landing.kb.save")}</span>
-      <span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">S</kbd></span>
+    <div id="how-it-works" class="mk-flow">
+      <div>
+        <h3>{gettext("landing.hiw.write.title")}</h3>
+        <p>{gettext("landing.hiw.write.desc")}</p>
+      </div>
+      <div>
+        <h3>{gettext("landing.hiw.compile.title")}</h3>
+        <p>{gettext("landing.hiw.compile.desc")}</p>
+      </div>
+      <div>
+        <h3>{gettext("landing.hiw.share.title")}</h3>
+        <p>{gettext("landing.hiw.share.desc")}</p>
+      </div>
     </div>
-    <div class="mk-kb-row">
-      <span class="mk-kb-label">{gettext("landing.kb.palette")}</span>
-      <span class="mk-kb-keys">
-        <kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">⇧</kbd><kbd class="mk-kb-key">P</kbd>
-      </span>
-    </div>
-    <div class="mk-kb-row">
-      <span class="mk-kb-label">{gettext("landing.kb.sidebar")}</span>
-      <span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">B</kbd></span>
-    </div>
-    <div class="mk-kb-row">
-      <span class="mk-kb-label">{gettext("landing.kb.preview")}</span>
-      <span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">E</kbd></span>
-    </div>
-    <div class="mk-kb-row">
-      <span class="mk-kb-label">{gettext("landing.kb.search")}</span>
-      <span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">/</kbd></span>
-    </div>
-    <div class="mk-kb-row">
-      <span class="mk-kb-label">{gettext("landing.kb.newfile")}</span>
-      <span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">N</kbd></span>
-    </div>
-    <div class="mk-kb-row">
-      <span class="mk-kb-label">{gettext("landing.kb.closefile")}</span>
-      <span class="mk-kb-keys"><kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">W</kbd></span>
-    </div>
-    <div class="mk-kb-row">
-      <span class="mk-kb-label">{gettext("landing.kb.switch")}</span>
-      <span class="mk-kb-keys">
-        <kbd class="mk-kb-key">⌘</kbd><kbd class="mk-kb-key">1-9</kbd>
-      </span>
-    </div>
+
+    <details class="mk-command-guide">
+      <summary>
+        <strong>{gettext("landing.kb.h")}</strong>
+        <.icon name="hero-plus" class="mk-command-icon" />
+      </summary>
+      <div class="mk-command-list">
+        <div :for={
+          {label, key} <- [
+            {gettext("landing.kb.palette"), "K"},
+            {gettext("editor.find_file"), "P"},
+            {gettext("landing.kb.search"), "F"}
+          ]
+        }>
+          <span>{label}</span>
+          <kbd><span class="ts-mac">⌘</span><span class="ts-other">Ctrl</span> {key}</kbd>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
 <.demo />
 
-<%!-- Use cases ─────────────────────────────────────────────────────── --%>
-<section class="mk-section mk-usecase-section">
+<section class="mk-section mk-writing">
   <div class="mk-container">
-    <h2 class="mk-section-h mk-reveal">{raw(gettext("landing.usecase.h"))}</h2>
-    <div class="mk-usecase-grid mk-reveal-group">
-      <.icon_card class="mk-usecase" icon_class="mk-usecase-icon" icon="graduation-cap">
+    <div class="mk-section-intro">
+      <h2 class="mk-section-h">{raw(gettext("landing.usecase.h"))}</h2>
+    </div>
+    <div class="mk-writing-list">
+      <.icon_card class="mk-writing-item" icon_class="mk-writing-icon" icon="graduation-cap">
         <:title>{gettext("landing.usecase.academic.title")}</:title>
-        <:body>
-          {gettext("landing.usecase.academic.body")}
-        </:body>
+        <:body>{gettext("landing.usecase.academic.body")}</:body>
       </.icon_card>
-      <.icon_card class="mk-usecase" icon_class="mk-usecase-icon" icon="file-text">
+      <.icon_card class="mk-writing-item" icon_class="mk-writing-icon" icon="file-text">
         <:title>{gettext("landing.usecase.cv.title")}</:title>
-        <:body>
-          {gettext("landing.usecase.cv.body")}
-        </:body>
+        <:body>{gettext("landing.usecase.cv.body")}</:body>
       </.icon_card>
-      <.icon_card class="mk-usecase" icon_class="mk-usecase-icon" icon="chart-no-axes-column">
+      <.icon_card class="mk-writing-item" icon_class="mk-writing-icon" icon="chart-no-axes-column">
         <:title>{gettext("landing.usecase.reports.title")}</:title>
-        <:body>
-          {gettext("landing.usecase.reports.body")}
-        </:body>
+        <:body>{gettext("landing.usecase.reports.body")}</:body>
       </.icon_card>
-      <.icon_card class="mk-usecase" icon_class="mk-usecase-icon" icon="receipt-text">
+      <.icon_card class="mk-writing-item" icon_class="mk-writing-icon" icon="receipt-text">
         <:title>{gettext("landing.usecase.invoices.title")}</:title>
-        <:body>
-          {gettext("landing.usecase.invoices.body")}
-        </:body>
+        <:body>{gettext("landing.usecase.invoices.body")}</:body>
       </.icon_card>
-      <.icon_card class="mk-usecase" icon_class="mk-usecase-icon" icon="notebook-pen">
+      <.icon_card class="mk-writing-item" icon_class="mk-writing-icon" icon="notebook-pen">
         <:title>{gettext("landing.usecase.notes.title")}</:title>
-        <:body>
-          {gettext("landing.usecase.notes.body")}
-        </:body>
+        <:body>{gettext("landing.usecase.notes.body")}</:body>
       </.icon_card>
     </div>
   </div>
 </section>
 
-<%!-- Roadmap ──────────────────────────────────────────────────────── --%>
-<section id="roadmap" class="mk-section mk-section-tinted">
+<section id="roadmap" class="mk-section mk-section-tinted mk-roadmap">
   <div class="mk-container">
-    <h2 class="mk-section-h mk-reveal">{raw(gettext("landing.roadmap.h"))}</h2>
-    <p class="mk-section-sub mk-reveal">
-      {gettext("landing.roadmap.sub")}
-    </p>
-    <div class="mk-feat-grid mk-reveal-group">
+    <div class="mk-section-intro">
+      <h2 class="mk-section-h">{raw(gettext("landing.roadmap.h"))}</h2>
+      <p class="mk-section-sub">{gettext("landing.roadmap.sub")}</p>
+    </div>
+    <div class="mk-roadmap-list">
       <.icon_card icon="users">
         <:title>
           {gettext("landing.roadmap.collab.title")}
@@ -202,9 +131,7 @@
             {gettext("landing.badge.soon")}
           </span>
         </:title>
-        <:body>
-          {gettext("landing.roadmap.collab.body")}
-        </:body>
+        <:body>{gettext("landing.roadmap.collab.body")}</:body>
       </.icon_card>
       <.icon_card icon="book-text">
         <:title>
@@ -213,9 +140,7 @@
             {gettext("landing.badge.soon")}
           </span>
         </:title>
-        <:body>
-          {raw(gettext("landing.roadmap.zotero.body"))}
-        </:body>
+        <:body>{raw(gettext("landing.roadmap.zotero.body"))}</:body>
       </.icon_card>
       <.icon_card icon="sparkles">
         <:title>
@@ -224,9 +149,7 @@
             {gettext("landing.badge.soon")}
           </span>
         </:title>
-        <:body>
-          {gettext("landing.roadmap.ai.body")}
-        </:body>
+        <:body>{gettext("landing.roadmap.ai.body")}</:body>
       </.icon_card>
       <.icon_card icon="file-input">
         <:title>
@@ -235,9 +158,7 @@
             {gettext("landing.badge.later")}
           </span>
         </:title>
-        <:body>
-          {gettext("landing.roadmap.source.body")}
-        </:body>
+        <:body>{gettext("landing.roadmap.source.body")}</:body>
       </.icon_card>
       <.icon_card icon="pen-line">
         <:title>
@@ -246,9 +167,7 @@
             {gettext("landing.badge.later")}
           </span>
         </:title>
-        <:body>
-          {gettext("landing.roadmap.wysiwyg.body")}
-        </:body>
+        <:body>{gettext("landing.roadmap.wysiwyg.body")}</:body>
       </.icon_card>
     </div>
   </div>
@@ -256,73 +175,57 @@
 
 <.pricing_section />
 
-<%!-- FAQ ─────────────────────────────────────────────────────────── --%>
-<section id="faq" class="mk-section">
+<section id="faq" class="mk-section mk-faq-section">
   <div class="mk-container">
-    <h2 class="mk-section-h mk-reveal">{gettext("landing.faq.h")}</h2>
-    <div class="mk-faq mk-reveal-group">
+    <h2 class="mk-section-h">{gettext("landing.faq.h")}</h2>
+    <div class="mk-faq">
       <details class="mk-faq-item">
         <summary>
           {gettext("landing.faq.q1")} <.icon name="hero-plus" class="mk-faq-icon" />
         </summary>
-        <p>
-          {gettext("landing.faq.a1")}
-        </p>
+        <p>{gettext("landing.faq.a1")}</p>
       </details>
       <details class="mk-faq-item">
         <summary>
           {gettext("landing.faq.q2")} <.icon name="hero-plus" class="mk-faq-icon" />
         </summary>
-        <p>
-          {gettext("landing.faq.a2")}
-        </p>
+        <p>{gettext("landing.faq.a2")}</p>
       </details>
       <details class="mk-faq-item">
         <summary>
           {gettext("landing.faq.q3")} <.icon name="hero-plus" class="mk-faq-icon" />
         </summary>
-        <p>
-          {raw(gettext("landing.faq.a3"))}
-        </p>
+        <p>{raw(gettext("landing.faq.a3"))}</p>
       </details>
       <details class="mk-faq-item">
         <summary>
           {gettext("landing.faq.q4")} <.icon name="hero-plus" class="mk-faq-icon" />
         </summary>
-        <p>
-          {gettext("landing.faq.a4")}
-        </p>
+        <p>{gettext("landing.faq.a4")}</p>
       </details>
       <details class="mk-faq-item">
         <summary>
           {gettext("landing.faq.q5")} <.icon name="hero-plus" class="mk-faq-icon" />
         </summary>
-        <p>
-          {gettext("landing.faq.a5")}
-        </p>
+        <p>{gettext("landing.faq.a5")}</p>
       </details>
       <details class="mk-faq-item">
         <summary>
           {gettext("landing.faq.q6")} <.icon name="hero-plus" class="mk-faq-icon" />
         </summary>
-        <p>
-          {gettext("landing.faq.a6")}
-        </p>
+        <p>{gettext("landing.faq.a6")}</p>
       </details>
     </div>
   </div>
 </section>
 
-<%!-- CTA band ─────────────────────────────────────────────────────── --%>
 <section class="mk-cta-band">
   <h2>{raw(gettext("landing.cta.h"))}</h2>
-  <p>{gettext("landing.cta.sub")}</p>
   <.link navigate={~p"/users/register"} class="mk-btn mk-btn-light mk-btn-lg">
     {gettext("landing.cta.button")} <i data-lucide="arrow-right" class="mk-icon-14"></i>
   </.link>
 </section>
 
-<%!-- Footer ──────────────────────────────────────────────────────── --%>
 <footer class="mk-foot">
   <div class="mk-foot-inner">
     <div class="mk-foot-brand">
@@ -346,11 +249,9 @@
         </a>
         <a href="#how-it-works">{gettext("landing.foot.guide")}</a>
         <.link href={~p"/projects#templates-panel"}>{gettext("landing.foot.templates")}</.link>
+        <a href="https://github.com/typster-io/typster">{gettext("landing.hero.cta_github")}</a>
       </div>
     </div>
   </div>
-  <div class="mk-foot-bottom">
-    <span>{gettext("landing.foot.copyright")}</span>
-    <span>{gettext("landing.foot.madewith")}</span>
-  </div>
+  <div class="mk-foot-bottom"><span>{gettext("landing.foot.copyright")}</span></div>
 </footer>

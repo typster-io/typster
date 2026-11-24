@@ -108,5 +108,5 @@
 }
 
 @media (max-width: 480px) {
-  .ts-404__cta .ts-btn { min-height: 44px; justify-content: center; }
+  .ts-404__cta .mk-btn { min-height: 44px; justify-content: center; }
 }

@@ -31,10 +31,12 @@ defmodule TypsterWeb.ProjectLiveTest do
     assert has_element?(view, "h1 .ts-serif")
     assert has_element?(view, "#filter-all.is-active")
     assert has_element?(view, "#filter-recent")
-    assert has_element?(view, "#filter-starred")
+    refute has_element?(view, "#filter-starred")
   end
 
-  test "filtering to starred shows the empty state", %{conn: conn} do
+  test "recent projects remain available and an unmatched search explains the empty state", %{
+    conn: conn
+  } do
     user = Typster.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
     project_fixture(user, %{name: "Visible Project"})
@@ -42,10 +44,13 @@ defmodule TypsterWeb.ProjectLiveTest do
     {:ok, view, _html} = live(conn, ~p"/projects")
     assert render(view) =~ "Visible Project"
 
-    view |> element("#filter-starred") |> render_click()
+    view |> element("#filter-recent") |> render_click()
+    assert has_element?(view, "#filter-recent[aria-pressed=true]")
+    assert has_element?(view, ".ts-list__title a", "Visible Project")
+    view |> element("#project-search") |> render_keyup(%{"value" => "Missing"})
 
     refute render(view) =~ "Visible Project"
-    assert has_element?(view, "#filter-starred.is-active")
+    assert has_element?(view, "#projects-empty", "No matching projects")
   end
 
   test "new project dialog keeps an invalid name visible with its field error", %{conn: conn} do

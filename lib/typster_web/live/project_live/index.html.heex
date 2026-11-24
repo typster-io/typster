@@ -7,7 +7,6 @@
             {gettext("projects.heading_lead")}
             <span class="ts-serif">{gettext("projects.heading_accent")}</span>
           </h1>
-          <p class="ts-p ts-muted">{gettext("projects.index.subtitle")}</p>
         </div>
         <button
           id="new-project-button"
@@ -32,19 +31,18 @@
           />
           <span class="ts-kbd">/</span>
         </div>
-        <div class="ts-seg" id="project-filter">
+        <div class="ts-seg" id="project-filter" role="group" aria-label={gettext("projects.sort")}>
           <button
             :for={
               {key, label} <- [
                 {"all", gettext("projects.filter.all")},
-                {"recent", gettext("projects.filter.recent")},
-                {"starred", gettext("projects.filter.starred")},
-                {"archive", gettext("projects.filter.archive")}
+                {"recent", gettext("projects.filter.recent")}
               ]
             }
             type="button"
             id={"filter-#{key}"}
             phx-click="filter"
+            aria-pressed={to_string(@filter == key)}
             phx-value-filter={key}
             class={[@filter == key && "is-active"]}
           >
@@ -59,19 +57,23 @@
 
       <ul id="projects" phx-update="stream" class="ts-list">
         <li class="ts-empty only:block hidden" id="projects-empty">
-          {gettext("projects.empty")}
+          {if String.trim(@search) == "",
+            do: gettext("projects.empty"),
+            else: gettext("projects.search.empty")}
         </li>
         <li
           :for={{id, project} <- @streams.projects}
           id={id}
           class="ts-list__row"
         >
-          <div class="ts-project-icon" style={"--ts-icon: #{project_hue(project.name)}"}>
-            {project_initial(project.name)}
-          </div>
           <div class="ts-list__main">
-            <div class="ts-list__title truncate" title={project.name}>
-              {project.name}
+            <div class="ts-list__title truncate">
+              <.link
+                navigate={~p"/projects/#{project.id}/edit"}
+                aria-label={gettext("projects.open", name: project.name)}
+              >
+                {project.name}
+              </.link>
               <span :if={!owned?(@current_scope, project)} class="ts-shared-badge">
                 <.icon name="hero-user-group" class="size-4" /> {gettext("projects.row.shared")}
               </span>
@@ -86,15 +88,6 @@
           </div>
           <div class="ts-list__actions">
             <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              disabled
-              title={gettext("projects.star_soon")}
-              aria-label={gettext("projects.star_soon")}
-            >
-              <.icon name="hero-star" class="size-3.5" />
-            </button>
-            <button
               :if={owned?(@current_scope, project)}
               id={"delete-project-#{project.id}"}
               phx-click="delete"
@@ -106,44 +99,9 @@
               <.icon name="hero-trash" class="size-3.5" />
             </button>
           </div>
-          <.link
-            navigate={~p"/projects/#{project.id}/edit"}
-            class="ts-btn ts-btn--ghost ts-btn--sm"
-          >
-            {gettext("common.open")} <.icon name="hero-arrow-right" class="size-3" />
-          </.link>
         </li>
       </ul>
 
-      <div class="ts-cards">
-        <button
-          type="button"
-          phx-click={JS.push_focus() |> JS.push("new_project")}
-          class="ts-card ts-card--action"
-        >
-          <div class="ts-card__action-icon">
-            <.icon name="hero-document-text" class="size-4" />
-          </div>
-          <div class="ts-card__action-body">
-            <div class="ts-card__action-title">{gettext("projects.template.title")}</div>
-            <div class="ts-card__action-sub">{gettext("projects.template.sub")}</div>
-          </div>
-          <.icon name="hero-arrow-right" class="size-3.5 ts-muted" />
-        </button>
-        <div class="ts-card ts-card--action is-disabled" title={gettext("projects.import.soon")}>
-          <div class="ts-card__action-icon ts-card__action-icon--success">
-            <.icon name="hero-arrow-up-tray" class="size-4" />
-          </div>
-          <div class="ts-card__action-body">
-            <div class="ts-card__action-title">{gettext("projects.import.title")}</div>
-            <div class="ts-card__action-sub">{gettext("projects.import.sub")}</div>
-          </div>
-          <.icon name="hero-arrow-right" class="size-3.5 ts-muted" />
-        </div>
-      </div>
-
-      <%!-- Template library: text sources a new project can start from. The
-            new-project dialog lists them; the editor no longer carries them. --%>
       <section class="ts-tpl-panel" id="templates-panel">
         <div class="ts-tpl-panel__head">
           <h2 class="ts-h3">{gettext("projects.templates.title")}</h2>
@@ -195,7 +153,6 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="new-project-dialog-title"
-        aria-describedby="new-project-dialog-description"
         phx-click-away="close_dialog"
         phx-window-keydown="close_dialog"
         phx-key="Escape"
@@ -205,9 +162,6 @@
             <h2 id="new-project-dialog-title" class="ts-dialog__title">
               {gettext("projects.new")}
             </h2>
-            <p id="new-project-dialog-description" class="ts-dialog__desc">
-              {gettext("projects.dialog.description")}
-            </p>
           </div>
           <button
             type="button"

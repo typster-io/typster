@@ -33,21 +33,12 @@
 .auth-card {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: 400px;
+  width: min(100%, 384px);
   background: var(--mk-bg);
+  padding: var(--mk-sp-8);
   border: 1px solid var(--mk-bd);
   border-radius: var(--mk-r-lg);
-  padding: 36px 40px 40px;
-  box-shadow: var(--mk-sh-lg);
-  box-sizing: border-box;
 }
-
-/* OAuth buttons (inactive placeholders) */
-.auth-oauth { display: flex; flex-direction: column; gap: var(--mk-sp-2); }
-.auth-oauth .mk-btn:disabled { min-height: 40px; }
-.auth-oauth .mk-btn svg,
-.auth-oauth .mk-btn i { width: 16px; height: 16px; }
 
 /* Heading — Inter 700 body + Instrument Serif italic for the brand name */
 .auth-card h1 {
@@ -100,39 +91,16 @@
 
 .auth-input[readonly] { opacity: 0.55; cursor: not-allowed; }
 
-/* Input sits one step darker than the card for depth */
-[data-theme="dark"] .auth-input { background: #16161f; }
-
 .auth-input--error { border-color: var(--mk-error); }
 .auth-input--error:focus { border-color: var(--mk-error); box-shadow: 0 0 0 3px var(--mk-error-50); }
 
-/* Auth divider */
-.auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 18px 0;
-  font-size: 11px;
-  color: var(--mk-fg4);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.auth-divider::before,
-.auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--mk-bd); }
-.auth-divider--alternatives { margin-top: var(--mk-sp-6); }
-
-/* Auth info alert — uses .mk-alert.mk-alert-info */
-.mk-alert { margin-bottom: 18px; }
-.mk-alert a { color: currentColor; text-decoration: underline; }
-
-/* Auth buttons */
-.auth-card .mk-btn { width: 100%; justify-content: center; }
-.auth-card form .mk-btn + .mk-btn { margin-top: 8px; }
-.auth-card form > .mk-btn { margin-top: 4px; }
-.auth-card .auth-primary .mk-btn { min-height: 44px; }
-.auth-card .auth-password { padding-top: var(--mk-sp-1); }
-.auth-card .auth-password .mk-btn-outline { color: var(--mk-fg2); }
+/* A single submit action and a quieter link to the other sign-in method. */
+.auth-card .mk-btn { width: 100%; justify-content: center; min-height: 44px; }
+.auth-card form .mk-btn + .mk-btn { margin-top: var(--mk-sp-2); }
+.auth-card .label:has(input[type="checkbox"]) { display: flex; align-items: center; gap: var(--mk-sp-2); }
+.auth-method { display: block; margin-top: var(--mk-sp-4); text-align: center; color: var(--mk-pri); font-size: 14px; }
+.auth-note { margin: var(--mk-sp-5) 0 0; color: var(--mk-fg3); font-size: 13px; line-height: 1.5; }
+.auth-note a, .auth-method:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .auth-input { transition: none; }

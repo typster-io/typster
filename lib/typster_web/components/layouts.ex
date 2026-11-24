@@ -26,7 +26,7 @@ defmodule TypsterWeb.Layouts do
   def auth(assigns) do
     ~H"""
     <div class="mk-body auth-page">
-      <.mk_nav current_scope={@current_scope} />
+      <.mk_nav current_scope={@current_scope} auth_page />
       <main class="auth-main">
         <div class="auth-card">
           {render_slot(@inner_block)}
@@ -38,43 +38,13 @@ defmodule TypsterWeb.Layouts do
   end
 
   @doc """
-  Inactive social-login buttons for the auth card, followed by an
-  "or with email" divider. OAuth is not wired up yet, so the buttons are
-  intentionally disabled (visual placeholders).
-  """
-  attr :show_divider, :boolean, default: true
-
-  def auth_oauth(assigns) do
-    ~H"""
-    <div class="auth-oauth">
-      <button
-        type="button"
-        class="mk-btn mk-btn-outline"
-        disabled
-        title={gettext("auth.oauth.soon")}
-      >
-        <i data-lucide="google" aria-hidden="true"></i> {gettext("auth.oauth.google")}
-      </button>
-      <button
-        type="button"
-        class="mk-btn mk-btn-outline"
-        disabled
-        title={gettext("auth.oauth.soon")}
-      >
-        <i data-lucide="github" aria-hidden="true"></i> {gettext("auth.oauth.github")}
-      </button>
-    </div>
-    <div :if={@show_divider} class="auth-divider">{gettext("auth.oauth.or_email")}</div>
-    """
-  end
-
-  @doc """
   Shared floating nav used by marketing, auth, and app layouts.
   Pass a `:nav_links` slot to render the section-link bar.
   Set `app_mode` to true on authenticated app pages to show only the logout CTA.
   """
   attr :current_scope, :map, default: nil
   attr :app_mode, :boolean, default: false
+  attr :auth_page, :boolean, default: false
   slot :nav_links
 
   def mk_nav(assigns) do
@@ -128,35 +98,35 @@ defmodule TypsterWeb.Layouts do
           <i data-lucide="moon" class="mk-icon-moon" aria-hidden="true"></i>
           <i data-lucide="sun" class="mk-icon-sun" aria-hidden="true"></i>
         </button>
-        <%= if @app_mode do %>
+        <%= if @current_scope && @current_scope.user do %>
+          <a :if={!@app_mode} href={~p"/projects"} class="mk-btn mk-btn-ghost mk-btn-sm">
+            {gettext("nav.my_projects")}
+          </a>
           <.link
-            :if={@current_scope && @current_scope.user}
             href={~p"/users/log-out"}
             method="delete"
-            class="mk-btn mk-btn-ghost mk-btn-sm"
+            class={[
+              "mk-btn mk-btn-ghost mk-btn-sm",
+              @nav_links != [] && !@app_mode && "mk-nav-account"
+            ]}
           >
             {gettext("auth.log_out")}
           </.link>
         <% else %>
-          <%= if @current_scope && @current_scope.user do %>
-            <a href={~p"/projects"} class="mk-btn mk-btn-ghost mk-btn-sm">
-              {gettext("nav.my_projects")}
-            </a>
-            <.link
-              href={~p"/users/log-out"}
-              method="delete"
-              class="mk-btn mk-btn-ghost mk-btn-sm mk-nav-account"
-            >
-              {gettext("auth.log_out")}
-            </.link>
-          <% else %>
-            <.link href={~p"/users/log-in"} class="mk-btn mk-btn-ghost mk-btn-sm mk-nav-account">
-              {gettext("auth.log_in")}
-            </.link>
-            <.link href={~p"/users/register"} class="mk-btn mk-btn-primary mk-btn-sm">
-              {gettext("auth.sign_up")}
-            </.link>
-          <% end %>
+          <.link
+            :if={!@auth_page && !@app_mode}
+            href={~p"/users/log-in"}
+            class="mk-btn mk-btn-ghost mk-btn-sm mk-nav-account"
+          >
+            {gettext("auth.log_in")}
+          </.link>
+          <.link
+            :if={!@auth_page && !@app_mode}
+            href={~p"/users/register"}
+            class="mk-btn mk-btn-primary mk-btn-sm"
+          >
+            {gettext("auth.sign_up")}
+          </.link>
         <% end %>
       </div>
     </header>
@@ -259,6 +229,7 @@ defmodule TypsterWeb.Layouts do
         class="ts-toggle__btn"
         phx-click={JS.dispatch("phx:set-theme")}
         data-phx-theme="system"
+        title={gettext("layout.theme.system")}
         aria-label={gettext("layout.theme.system")}
       >
         <.icon name="hero-computer-desktop-micro" class="size-3.5" />
@@ -267,6 +238,7 @@ defmodule TypsterWeb.Layouts do
         class="ts-toggle__btn"
         phx-click={JS.dispatch("phx:set-theme")}
         data-phx-theme="light"
+        title={gettext("layout.theme.light")}
         aria-label={gettext("layout.theme.light")}
       >
         <.icon name="hero-sun-micro" class="size-3.5" />
@@ -275,6 +247,7 @@ defmodule TypsterWeb.Layouts do
         class="ts-toggle__btn"
         phx-click={JS.dispatch("phx:set-theme")}
         data-phx-theme="dark"
+        title={gettext("layout.theme.dark")}
         aria-label={gettext("layout.theme.dark")}
       >
         <.icon name="hero-moon-micro" class="size-3.5" />

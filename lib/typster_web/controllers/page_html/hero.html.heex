@@ -1,7 +1,4 @@
 <section class="mk-hero">
-  <div class="mk-pill">
-    <span class="mk-pill-dot"></span> {gettext("landing.hero.badge")}
-  </div>
   <h1>{raw(gettext("landing.hero.title"))}</h1>
   <p class="mk-hero-sub">
     {gettext("landing.hero.sub")}
@@ -10,11 +7,11 @@
     <.link navigate={~p"/users/register"} class="mk-btn mk-btn-primary mk-btn-lg">
       {gettext("landing.hero.cta_primary")} <i data-lucide="arrow-right" class="mk-icon-14"></i>
     </.link>
-    <a href="https://github.com/typster-io/typster" class="mk-btn mk-btn-outline mk-btn-lg">
-      <i data-lucide="github" class="mk-icon-16"></i> {gettext("landing.hero.cta_github")}
-    </a>
   </div>
-  <p class="mk-hero-fine">{gettext("landing.hero.fine")}</p>
+  <p class="mk-hero-fine">
+    <span class="mk-hero-status">{gettext("landing.hero.badge")}</span>
+    <span>{gettext("landing.hero.fine")}</span>
+  </p>
 
   <div class="mk-art">
     <div class="mk-mock">

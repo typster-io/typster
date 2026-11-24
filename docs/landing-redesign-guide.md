@@ -5,6 +5,14 @@ toward a more current, 2026-coded look **without compromising the academic
 positioning** of the product. Read alongside `docs/landing-style.md`, which
 documents the current visual language and is the source of truth for tokens.
 
+## Current direction
+
+The hero mock and interactive examples show the product. Use ruled lists for
+features, use cases, roadmap entries and plan comparisons. In the workspace,
+show available actions, group related controls and put secondary reference
+material behind a labelled disclosure. The original concepts below record the
+earlier redesign brief. Current component specifications live in `docs/landing-style.md`.
+
 ## Positioning anchor
 
 Typster is an **academic / research / technical-writing tool**. Peer set:

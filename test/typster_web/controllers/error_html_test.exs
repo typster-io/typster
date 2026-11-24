@@ -21,6 +21,10 @@ defmodule TypsterWeb.ErrorHTMLTest do
   test "a 404 falls back to English with no locale in the session", %{conn: conn} do
     body = conn |> get("/no-such-route-xyz") |> response(404)
     assert body =~ "Undefined reference."
+    assert body =~ "not even a footnote. The link resolves to ∅, respectfully."
+    assert body =~ "error[E404]"
+    assert body =~ "this page is not defined"
+    assert body =~ "double-check the URL, or head back to base"
     assert body =~ "page not found"
   end
 
@@ -33,6 +37,9 @@ defmodule TypsterWeb.ErrorHTMLTest do
 
     assert body =~ ~s(lang="ru")
     assert body =~ "Висячая ссылка."
+    assert body =~ "ни даже сноски. Ссылка резолвится в ∅, с уважением."
+    assert body =~ "данная страница не определена"
+    assert body =~ "проверьте адрес — или возвращайтесь на базу"
     assert body =~ "страница не найдена"
   end
 

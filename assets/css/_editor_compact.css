@@ -18,8 +18,8 @@
   .ts-tb__navbtn { height: 24px; }
 
   .ts-editor__body { padding: 8px 10px 10px; }
-  .ts-tab { padding: 5px 8px; font-size: 12.5px; }
-  .ts-formatbar { padding: 2px 6px; }
+  .ts-tab { padding: 0 8px; font-size: 12.5px; }
+  .ts-formatbar { padding: 0 6px; }
   .ts-formatbar .ts-btn--sm.ts-btn--icon { width: 24px; height: 24px; }
   .ts-preview__bar { height: 30px; }
   .ts-preview__bar .ts-btn--sm { height: 24px; }
@@ -41,7 +41,6 @@
   .ts-tb { height: 32px; }
   .ts-editor__body { padding: 0; }
   .ts-editor__panes.ts-window { border-radius: 0; border-right: 0; border-bottom: 0; border-left: 0; box-shadow: none; }
-  .ts-formatbar__hint { display: none; }
   .ts-side__upload-row { display: none; }
   /* stylelint-disable-next-line length-zero-no-unit -- calc() needs a unit */
   .ts-side { --ts-foot-h: 0px; }
@@ -177,13 +176,15 @@ button.ts-tree__open { cursor: pointer; }
   .ts-drawer { grid-column: 1; grid-row: 2; }
   .ts-statusbar { grid-column: 1; grid-row: 3; }
   .ts-side { grid-template-rows: auto minmax(0, 1fr) auto auto; }
-  .ts-source__tabs { overflow-x: auto; scrollbar-width: thin; }
-  .ts-formatbar { overflow-x: auto; min-height: 42px; padding: 4px 8px; }
-  .ts-formatbar__hint { display: none; }
+  .ts-source__chrome { min-height: 42px; }
+  .ts-source__tabs { min-width: min(8rem, 35%); overflow-x: auto; scrollbar-width: thin; }
+  .ts-formatbar { min-height: 0; min-width: 0; flex: 0 1 auto; padding: 0 8px; scrollbar-width: thin; }
+  .ts-formatbar::-webkit-scrollbar { display: block; height: 3px; }
   .ts-preview__bar { min-height: 42px; padding: 0 8px; }
   .ts-preview__scroll { padding: 12px; }
   .ts-statusbar { min-height: 28px; }
   .ts-side__find { min-height: 42px; }
+  .ts-side__upload-row { min-height: 40px; }
   .ts-tree__item,
   .ts-tree__dirbtn { min-height: 40px; }
   .ts-tree__actions { opacity: 1; }
@@ -204,7 +205,6 @@ button.ts-tree__open { cursor: pointer; }
   .ts-tb__div,
   .ts-tb__navbtn,
   .ts-tb__crumb,
-  .ts-tb__branch,
   .ts-tb__collab { display: none; }
   .ts-tb__proj { max-width: 104px; min-width: 32px; padding: 0 5px; gap: 5px; }
   .ts-tb__proj .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -267,4 +267,18 @@ button.ts-tree__open { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .ts-editor__switcher button { transition: none; }
+}
+
+/* Give the filename and formatting actions their own rows in narrow source panes. */
+.ts-source { container-type: inline-size; }
+
+@container (max-width: 26rem) {
+  .ts-source__chrome { flex-direction: column; }
+  .ts-source__tabs { flex: none; min-height: 34px; }
+  .ts-formatbar {
+    flex: none;
+    min-height: 34px;
+    border-left: 0;
+    border-top: 1px solid var(--bd2);
+  }
 }

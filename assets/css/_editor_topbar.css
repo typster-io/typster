@@ -26,8 +26,7 @@
    and small, even glyphs. Small decorative chevrons sit a touch tighter. */
 .ts-tb svg { width: 14px; height: 14px; stroke-width: 1.6; }
 .ts-tb .ts-tb__proj svg,
-.ts-tb .ts-tb__avatar svg,
-.ts-tb .ts-tb__branch-glyph { width: 12px; height: 12px; }
+.ts-tb .ts-tb__avatar svg { width: 12px; height: 12px; }
 
 /* ── Project switcher ─────────────────────────────────────────────────────── */
 .ts-tb__proj {
@@ -146,24 +145,6 @@
   border-color: var(--mk-error);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--mk-error) 18%, transparent);
 }
-
-/* ── Branch chip ──────────────────────────────────────────────────────────── */
-.ts-tb__branch {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 22px;
-  padding: 0 7px;
-  border: 1px solid var(--mk-bd);
-  border-radius: 5px;
-  background: var(--mk-bg2);
-  color: var(--mk-fg2);
-  font: 500 11px var(--tb-mono);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.ts-tb__branch-glyph { color: var(--mk-fg3); }
-.ts-tb__branch-ahead { color: var(--mk-success); font-weight: 600; }
 
 /* ── Omnibox (center search / command field) ──────────────────────────────── */
 .ts-tb__omni {
