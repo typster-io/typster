@@ -77,6 +77,7 @@ for (const locale of ["en", "ru"]) {
 test("the landing keeps unique reference destinations after distillation", async ({ page }) => {
   await page.goto("/")
 
+  await expect(page.locator("footer").getByRole("heading", { name: "Resources", level: 2 })).toBeVisible()
   const links = page.locator(".mk-foot a")
   await expect(links).toHaveCount(3)
 

@@ -158,7 +158,7 @@
 .mk-foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px; max-width: 1100px; margin: 0 auto; }
 .mk-foot-brand p { max-width: 260px; margin: 10px 0 0; color: var(--mk-fg3); font: 13px/1.62 "Inter", sans-serif; }
 .mk-foot-cols { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 48px; }
-.mk-foot-col h5 { margin: 0 0 14px; color: var(--mk-fg); font: 600 11px "Inter", sans-serif; letter-spacing: .07em; text-transform: uppercase; }
+.mk-foot-col h2 { margin: 0 0 14px; color: var(--mk-fg); font: 600 11px "Inter", sans-serif; letter-spacing: .07em; text-transform: uppercase; }
 .mk-foot-col a { display: block; padding: 5px 0; color: var(--mk-fg3); font: 13px "Inter", sans-serif; text-decoration: none; }
 .mk-foot-col a:hover, .mk-foot-col a:focus-visible { color: var(--mk-fg); text-underline-offset: 3px; }
 .mk-foot-bottom {
