@@ -41,8 +41,10 @@
           phx-hook="SaveStatus"
           class={"ts-savestat ts-savestat--#{@save_status}"}
           title={save_status_label(@save_status)}
+          role="status"
         >
-          <span class="ts-savestat__dot"></span>
+          <span class="ts-savestat__dot" aria-hidden="true"></span>
+          <span class="ts-savestat__label">{save_status_label(@save_status)}</span>
         </div>
       </nav>
 
@@ -621,59 +623,125 @@
               <% end %>
             </div>
 
+            <%!-- Formatting: frequent marks scroll on narrow panes; Insert,
+                  soft wrap and Find stay pinned at the end so they are
+                  always reachable. --%>
             <div
               :if={@current_file}
+              id="editor-formatbar"
               class="ts-formatbar"
+              phx-hook="LucideIcons"
               role="toolbar"
               aria-label={gettext("editor.source")}
             >
-              <button
-                type="button"
-                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "bold"})}
-                aria-label={gettext("editor.format.bold")}
-                title={gettext("editor.format.bold")}
-              >
-                <i data-lucide="bold" aria-hidden="true"></i>
-              </button>
-              <button
-                type="button"
-                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "italic"})}
-                aria-label={gettext("editor.format.italic")}
-                title={gettext("editor.format.italic")}
-              >
-                <i data-lucide="italic" aria-hidden="true"></i>
-              </button>
-              <span class="ts-formatbar__sep"></span>
-              <button
-                type="button"
-                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "heading"})}
-                aria-label={gettext("editor.format.heading")}
-                title={gettext("editor.format.heading")}
-              >
-                <i data-lucide="heading" aria-hidden="true"></i>
-              </button>
-              <button
-                type="button"
-                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "list"})}
-                aria-label={gettext("editor.format.list")}
-                title={gettext("editor.format.list")}
-              >
-                <i data-lucide="list" aria-hidden="true"></i>
-              </button>
-              <span class="ts-formatbar__sep"></span>
-              <button
-                type="button"
-                class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-                phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "search"})}
-                aria-label={gettext("editor.find")}
-                title={gettext("editor.find")}
-              >
-                <i data-lucide="search" aria-hidden="true"></i>
-              </button>
+              <div class="ts-formatbar__scroll">
+                <% groups = [
+                  [
+                    {"bold", "bold", gettext("editor.format.bold"), "Meta+B Control+B"},
+                    {"italic", "italic", gettext("editor.format.italic"), "Meta+I Control+I"},
+                    {"code", "code", gettext("editor.format.code"), "Meta+E Control+E"},
+                    {"math", "sigma", gettext("editor.format.math"), nil}
+                  ],
+                  [
+                    {"heading", "heading", gettext("editor.format.heading"), nil},
+                    {"list", "list", gettext("editor.format.list"),
+                     "Meta+Shift+8 Control+Shift+8"},
+                    {"enum", "list-ordered", gettext("editor.format.enum"),
+                     "Meta+Shift+7 Control+Shift+7"}
+                  ],
+                  [
+                    {"link", "link-2", gettext("editor.format.link"), nil},
+                    {"comment", "square-slash", gettext("editor.format.comment"),
+                     "Meta+/ Control+/"}
+                  ]
+                ] %>
+                <%= for {group, gi} <- Enum.with_index(groups) do %>
+                  <span :if={gi > 0} class="ts-formatbar__sep"></span>
+                  <button
+                    :for={{cmd, icon, label, keys} <- group}
+                    type="button"
+                    id={"format-#{cmd}"}
+                    class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                    phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: cmd})}
+                    aria-label={label}
+                    aria-keyshortcuts={keys}
+                    title={label}
+                  >
+                    <i data-lucide={icon} aria-hidden="true"></i>
+                  </button>
+                <% end %>
+              </div>
+              <div class="ts-formatbar__end">
+                <button
+                  type="button"
+                  id="format-insert"
+                  class="ts-btn ts-btn--ghost ts-btn--sm ts-formatbar__menu"
+                  popovertarget="format-insert-menu"
+                  aria-haspopup="menu"
+                  title={gettext("editor.format.insert")}
+                >
+                  <i data-lucide="square-plus" aria-hidden="true"></i>
+                  <span class="ts-formatbar__menu-label">{gettext("editor.format.insert")}</span>
+                  <i data-lucide="chevron-down" aria-hidden="true"></i>
+                </button>
+                <div
+                  id="format-insert-menu"
+                  class="ts-pop"
+                  popover="auto"
+                  role="menu"
+                  data-anchor-pop
+                  data-align="end"
+                  aria-label={gettext("editor.format.insert")}
+                >
+                  <button
+                    :for={
+                      {cmd, icon, label} <- [
+                        {"table", "table", gettext("editor.insert.table")},
+                        {"figure", "image", gettext("editor.insert.figure")},
+                        {"equation", "sigma", gettext("editor.insert.equation")},
+                        {"footnote", "superscript", gettext("editor.insert.footnote")},
+                        {"citation", "quote", gettext("editor.insert.citation")},
+                        {"codeblock", "square-code", gettext("editor.insert.codeblock")},
+                        {"pagebreak", "separator-horizontal", gettext("editor.insert.pagebreak")}
+                      ]
+                    }
+                    type="button"
+                    id={"insert-#{cmd}"}
+                    role="menuitem"
+                    class="ts-pop__item"
+                    popovertarget="format-insert-menu"
+                    popovertargetaction="hide"
+                    phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: cmd})}
+                  >
+                    <i data-lucide={icon} aria-hidden="true"></i>
+                    <span>{label}</span>
+                  </button>
+                </div>
+                <span class="ts-formatbar__sep"></span>
+                <span id="wrap-toggle" phx-hook="WrapToggle" phx-update="ignore" class="contents">
+                  <button
+                    type="button"
+                    class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm ts-formatbar__toggle"
+                    phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "wrap"})}
+                    aria-pressed="true"
+                    aria-label={gettext("editor.wrap")}
+                    aria-keyshortcuts="Alt+Z"
+                    title={gettext("editor.wrap")}
+                  >
+                    <i data-lucide="text-wrap" aria-hidden="true"></i>
+                  </button>
+                </span>
+                <button
+                  type="button"
+                  class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                  phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "search"})}
+                  aria-label={gettext("editor.find")}
+                  aria-keyshortcuts="Meta+F Control+F"
+                  title={gettext("editor.find")}
+                >
+                  <i data-lucide="search" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -755,14 +823,88 @@
                 </span>
             <% end %>
             <div class="ts-spacer" />
-            <div id="preview-zoom" phx-hook="PreviewZoom" phx-update="ignore" class="ts-seg">
-              <button type="button" data-zoom="out" aria-label={gettext("editor.zoom_out")}>
-                −
-              </button>
-              <button type="button" data-zoom="reset" id="zoom-level">100%</button>
-              <button type="button" data-zoom="in" aria-label={gettext("editor.zoom_in")}>
-                +
-              </button>
+            <%!-- Page jumps + zoom. Client-owned (phx-update="ignore"): the hook
+                  re-reads the pages after every compile. --%>
+            <div
+              id="preview-nav"
+              class="ts-pvnav"
+              phx-hook="PreviewNav"
+              phx-update="ignore"
+              data-store-key="typster:preview_zoom"
+            >
+              <div
+                class="ts-pvnav__pages"
+                role="group"
+                aria-label={gettext("editor.preview.pages")}
+                data-multipage-only
+                hidden
+              >
+                <button
+                  type="button"
+                  data-page="prev"
+                  disabled
+                  aria-label={gettext("editor.preview.prev_page")}
+                  title={gettext("editor.preview.prev_page")}
+                >
+                  <i data-lucide="chevron-up" aria-hidden="true"></i>
+                </button>
+                <span
+                  class="ts-pvnav__label"
+                  data-page-label
+                  data-template={
+                    gettext("editor.preview.page_of", page: "%{page}", count: "%{count}")
+                  }
+                >
+                  –
+                </span>
+                <button
+                  type="button"
+                  data-page="next"
+                  disabled
+                  aria-label={gettext("editor.preview.next_page")}
+                  title={gettext("editor.preview.next_page")}
+                >
+                  <i data-lucide="chevron-down" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span class="ts-pvnav__sep" data-multipage-only hidden></span>
+              <div class="ts-pvnav__zoom" role="group" aria-label={gettext("editor.preview.zoom")}>
+                <button
+                  type="button"
+                  data-zoom="out"
+                  aria-label={gettext("editor.zoom_out")}
+                  title={gettext("editor.zoom_out")}
+                >
+                  <i data-lucide="minus" aria-hidden="true"></i>
+                </button>
+                <button
+                  type="button"
+                  data-zoom="reset"
+                  id="zoom-level"
+                  class="ts-pvnav__label"
+                  data-zoom-label
+                  title={gettext("editor.zoom_reset")}
+                >
+                  100%
+                </button>
+                <button
+                  type="button"
+                  data-zoom="in"
+                  aria-label={gettext("editor.zoom_in")}
+                  title={gettext("editor.zoom_in")}
+                >
+                  <i data-lucide="plus" aria-hidden="true"></i>
+                </button>
+                <button
+                  type="button"
+                  data-zoom="fit"
+                  aria-pressed="false"
+                  aria-label={gettext("editor.zoom_fit")}
+                  title={gettext("editor.zoom_fit")}
+                >
+                  <i data-lucide="move-horizontal" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
             <button
               type="button"
@@ -779,6 +921,8 @@
             phx-hook="Preview"
             phx-update="ignore"
             class="ts-preview__scroll"
+            tabindex="0"
+            aria-label={gettext("editor.preview.document")}
           >
             <div id="preview-placeholder" class="ts-preview__placeholder">
               <span style="color: var(--fg4);">
@@ -901,7 +1045,7 @@
               editor/compile facts pinned right (cursor, line endings,
               encoding, compile time, log). --%>
         <div class="ts-statusbar">
-          <span class="ts-statusbar__item">
+          <span class="ts-statusbar__item ts-statusbar__lang">
             <span class="ts-statusbar__dot"></span>{String.upcase(@editor_language)}
           </span>
           <%!-- Word count of the compiled document (what the reader sees),
@@ -931,7 +1075,7 @@
           <span class="ts-statusbar__sep"></span>
           <span
             :if={@compile_history != []}
-            class="ts-statusbar__item"
+            class="ts-statusbar__item ts-statusbar__time"
             title={gettext("editor.status.compile_times")}
           >
             <span class="ts-spark">
@@ -1012,7 +1156,8 @@
           <div
             :if={
               palette_match?(query, gettext("editor.palette.compile")) or
-                palette_match?(query, gettext("editor.palette.settings"))
+                palette_match?(query, gettext("editor.palette.settings")) or
+                (@current_file && palette_match?(query, gettext("editor.palette.wrap")))
             }
             class="ts-palette__group"
           >
@@ -1033,6 +1178,22 @@
               <span class="ts-mac" aria-hidden="true"><i data-lucide="command"></i></span>
               <span class="ts-other">Ctrl</span>
               <i data-lucide="corner-down-left" aria-hidden="true"></i>
+            </span>
+          </button>
+          <button
+            :if={@current_file && palette_match?(query, gettext("editor.palette.wrap"))}
+            type="button"
+            id="palette-wrap"
+            class="ts-palette__item"
+            phx-click={
+              JS.dispatch("phx:editor-command", detail: %{cmd: "wrap"})
+              |> JS.push("close_palette")
+            }
+          >
+            <i data-lucide="text-wrap" class="size-4" aria-hidden="true"></i>
+            <span>{gettext("editor.palette.wrap")}</span>
+            <span class="ts-kbd ts-kbd--combo">
+              <span class="ts-mac">⌥</span><span class="ts-other">Alt</span> Z
             </span>
           </button>
           <button
@@ -1086,7 +1247,13 @@
                   {"math", gettext("editor.palette.equation"), "hero-variable"},
                   {"table", gettext("editor.palette.table"), "hero-table-cells"},
                   {"link", gettext("editor.format.link"), "hero-link"},
-                  {"image", gettext("editor.format.image"), "hero-photo"}
+                  {"image", gettext("editor.format.image"), "hero-photo"},
+                  {"figure", gettext("editor.insert.figure"), "hero-photo"},
+                  {"footnote", gettext("editor.insert.footnote"),
+                   "hero-chat-bubble-bottom-center-text"},
+                  {"citation", gettext("editor.insert.citation"), "hero-bookmark"},
+                  {"codeblock", gettext("editor.insert.codeblock"), "hero-code-bracket"},
+                  {"pagebreak", gettext("editor.insert.pagebreak"), "hero-document-plus"}
                 ],
                 @current_file && palette_match?(query, label),
                 do: {cmd, label, icon} %>

@@ -308,6 +308,12 @@ function colOf(line, needle) {
   return i + 1
 }
 
+// These specs move the caret by logical line with the arrow keys; soft wrap
+// (on by default) would make them move by visual row instead.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('typster:wrap', '0'))
+})
+
 test.describe('Preview ↔ source sync', () => {
   test('clicking the preview moves the caret to the matching source line', async ({ page }) => {
     await createProjectAndOpenEditor(page, 'E2E Sync Click')

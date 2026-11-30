@@ -798,20 +798,16 @@ button.toggle-row { width: 100%; text-align: start; cursor: pointer; }
   overflow: hidden;
   position: relative;
 }
+/* Caption row above the frame: the embed's own bar carries controls now, so
+   nothing may float over it. */
 .embed-preview-wrap .preview-tag {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  z-index: 2;
-  font: 500 10px var(--font-sans);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  font: 500 12px var(--font-sans);
   color: var(--text-mute);
-  background: color-mix(in oklab, var(--surface) 80%, transparent);
-  border: 1px solid var(--border);
-  padding: 3px 7px;
-  border-radius: 999px;
-  backdrop-filter: blur(6px);
 }
 
 /* width frame — visualizes selected embed width inside the host */
@@ -2024,4 +2020,116 @@ button.toggle-row { width: 100%; text-align: start; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .perm-card, .cfg-chip, .toggle-row .switch, .toggle-row .switch::after { transition: none; }
+}
+
+/* ── Embed controls (embed_tools.js) ─────────────────────────────────────────
+   Layout switch, file picker, copy / download, and the floating preview
+   tools. The embed is static (no socket), so state lives in attributes:
+   `data-pane` on .embed-comp, `aria-pressed` / `aria-current` on buttons. */
+
+/* Layouts. `auto` is split on wide frames and preview-only on narrow ones. */
+.share-public--embed .embed-comp[data-pane="source"],
+.share-public--embed .embed-comp[data-pane="preview"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.share-public--embed .embed-comp[data-pane="source"] > .embed-preview,
+.share-public--embed .embed-comp[data-pane="preview"] > .embed-source { display: none; }
+.share-public--embed .embed-comp[data-pane="source"] > .embed-source { border-right: 0; }
+@media (max-width: 640px) {
+  .share-public--embed .embed-comp[data-pane="auto"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .share-public--embed .embed-comp[data-pane="auto"] > .embed-source { display: none; }
+}
+
+/* Bar controls share one 24px rhythm. */
+.share-public .embed-bar { gap: 8px; min-height: 36px; padding: 4px 8px 4px 10px; }
+.share-public .emb-file,
+.share-public .emb-seg button,
+.share-public .emb-act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.share-public .emb-file svg,
+.share-public .emb-seg svg,
+.share-public .emb-act svg { width: 14px; height: 14px; flex: none; }
+.share-public .emb-file:focus-visible,
+.share-public .emb-seg button:focus-visible,
+.share-public .emb-act:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.share-public .emb-file {
+  gap: 5px;
+  min-width: 0;
+  max-width: 42%;
+  padding: 0 6px;
+  font: 500 12px var(--font-mono);
+}
+.share-public .emb-file:hover,
+.share-public .emb-file:has(+ .ts-pop:popover-open) { background: var(--surface-3); color: var(--text); }
+.share-public .emb-file__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.share-public .emb-file svg:last-child { width: 12px; height: 12px; color: var(--text-mute); }
+
+.share-public .emb-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--surface-3);
+}
+.share-public .emb-seg button { width: 28px; height: 22px; }
+.share-public .emb-seg button:hover { color: var(--text); }
+.share-public .emb-seg button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--mk-sh-sm);
+}
+
+.share-public .emb-act { width: 28px; }
+.share-public .emb-act:hover { background: var(--surface-3); color: var(--text); }
+.share-public .emb-act .emb-act__done { display: none; }
+.share-public .emb-act[data-state="copied"] { color: var(--mk-success-h); }
+.share-public .emb-act[data-state="copied"] .emb-act__idle { display: none; }
+.share-public .emb-act[data-state="copied"] .emb-act__done { display: block; }
+.share-public .emb-act[data-state="failed"] { color: var(--mk-error-h); }
+.emb-copy-buffer { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+.share-public .embed-bar .ro-pill--embed { padding-left: 4px; }
+
+/* Floating page + zoom tools over the preview. */
+.share-public .embed-preview { position: relative; }
+.share-public .emb-pvtools {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 4;
+  transform: translateX(-50%);
+  padding: 2px 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface) 94%, transparent);
+  box-shadow: var(--mk-sh-md);
+}
+.share-public .emb-pvtools button { min-width: 28px; height: 28px; border-radius: 999px; }
+/* Leave room under the last page for the floating tools. */
+.share-public .embed-preview > .ts-preview__scroll { padding-bottom: 60px; }
+
+/* Footer type up to a readable size. */
+.share-public .embed-comp .embed-foot { min-height: 36px; padding: 5px 8px 5px 12px; font-size: 12px; }
+.share-public .embed-foot__cta { font-size: 12px; padding: 5px 10px; border-radius: 6px; }
+
+@media (max-width: 560px) {
+  .share-public .ro-pill--embed .ro-pill__lbl { display: none; }
+  .share-public .emb-file { max-width: 46%; }
+  /* The mark keeps the identity; the file name needs the room. */
+  .share-public--embed .embed-bar:has(.emb-file) .slug { display: none; }
+  .share-public .emb-pvtools [data-zoom="fit"] { display: none; }
 }

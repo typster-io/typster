@@ -8,6 +8,7 @@
 
 import { initEditor } from "./editor"
 import { initTypstWorker, compileTypst } from "./typst_worker"
+import { mountEmbedTools } from "./embed_tools"
 
 function parseJsonDataset(value, fallback) {
   if (!value) return fallback
@@ -54,13 +55,14 @@ export function bootEmbed() {
   let content = ""
   let project = { sources: [], assets: [] }
   let language = "typst"
+  let instance = null
 
   if (ec) {
     content = ec.dataset.content || ""
     language = ec.dataset.language || "typst"
     const options = { ...editorOptions(ec), onCursor() {}, onOutline() {} }
     project = options.project
-    initEditor(ec, content, NOOP_HOOK, ec.dataset.fileId || null, options)
+    instance = initEditor(ec, content, NOOP_HOOK, ec.dataset.fileId || null, options)
   }
 
   // initTypstWorker reads its target from `hook.el`, so the stub must carry the
@@ -72,6 +74,13 @@ export function bootEmbed() {
       setTimeout(() => compileTypst(content, project), 100)
     }
   }
+
+  mountEmbedTools(embed, {
+    editor: instance,
+    entry: { path: ec?.dataset.fileName || "", content, language },
+    project,
+    sources: project.sources || [],
+  })
 
   return true
 }

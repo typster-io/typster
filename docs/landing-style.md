@@ -262,7 +262,10 @@ italic accent. Key shared primitives added with the product-UI redesign:
 | `.ts-seg`         | Segmented control (theme/filter switches)                 |
 | `.ts-pill`        | Status pill (`--accent`/`--success`/`--error` variants)   |
 | `.ts-window`      | Shared container for files, source and preview                 |
-| `.ts-formatbar`   | Formatting and find controls for the open file. The command palette also offers equation, table, link and image insertion        |
+| `.ts-formatbar`   | Formatting row for the open file: `__scroll` holds bold, italic, inline code, inline math, heading (cycles `=`→`==`→`===`→plain), bullet and numbered list, link and comment (lists and comments toggle on every selected line); `__end` pins Insert, soft wrap and Find so they stay reachable on phones. Shortcuts: ⌘/Ctrl B, I, E, /, Shift+8, Shift+7; Alt+Z wraps. It gets its own row below the tabs when the source pane is under 44rem |
+| `.ts-pop`         | Anchored popover menu (`popover` + `data-anchor-pop`, placed by `popover_anchor.js` through `--pop-left`/`--pop-top`; `data-align="end"` right-aligns). Items are `.ts-pop__item`; arrow keys move between them, `aria-current` marks the chosen one. Used by the format bar's Insert menu and the embed file picker |
+| `.ts-formatbar__toggle` | Soft-wrap toggle (`aria-pressed`, accent tint when on). Wrap is on by default and stored in `localStorage["typster:wrap"]`; read-only views always wrap |
+| `.ts-pvnav`       | Preview page jumps ("2 / 5", prev/next, PageUp/PageDown/Home/End on the focused preview) and zoom (`preview_nav.js`). 100% is the printed size; the default fits the pane up to 100%; the fit button fills the pane width. Zoom sets the paper's width, not a transform. Page controls show only for multi-page documents. Editor zoom is stored in `localStorage["typster:preview_zoom"]` |
 | `.ts-outline`     | Appears below the file tree when the file has headings. The heading under the cursor gets `.is-active` |
 | `.ts-tb__omni` | Opens the command palette for files, headings and editor actions. Ctrl/⌘P and Ctrl/⌘K also open it. |
 | `.ts-tree__badge` | Red error count on a file row (from compile diagnostics)  |
@@ -270,7 +273,8 @@ italic accent. Key shared primitives added with the product-UI redesign:
 | `.ts-side__foot`  | Pinned "Upload file" row under the outline: opens the picker for every file type the project takes and auto-uploads; hidden under 600px of height |
 | `.ts-side__dropzone` | Overlay covering the sidebar while a desktop file hovers anywhere over the editor (the shell is the drop target, `.ts-editor.phx-drop-target-active`): accent tint and a "Drop to add" label; the rest goes under `--mk-scrim` via `.ts-editor::after`; pointer-events none |
 | `_editor_compact.css` | Viewport fit: `.ts-app` is clipped so the editor never scrolls as a page (only the sidebar lists, CodeMirror, preview and drawer body scroll); the chrome tightens under 760px and again under 600px of height |
-| `.ts-statusbar`   | Editor language, cursor position, document counts and compile log             |
+| `.ts-statusbar`   | Editor language, cursor position, document counts and compile log. One line on phones: the language and compile time drop out under 560px |
+| `.ts-savestat`    | Save state in the top bar: a dot plus a "Saved"/"Saving…" label; the label becomes screen-reader-only under 1100px |
 | `.ts-list__row` | Project name links to the editor. Edit time, file count and shared status identify the project. |
 | `.ts-swatch`      | Settings accent swatch (`--sw` hue)                       |
 | `.ts-emptystate`  | Blank-page prompt with actions to start a file or open a template                            |
@@ -287,7 +291,8 @@ italic accent. Key shared primitives added with the product-UI redesign:
 - The compact editor switches between Files, Source, and Preview. The file tree, CodeMirror, and the rendered paper stay mounted when switching panes. The account popover exposes appearance and navigation, and Escape returns focus to the avatar.
 - The command palette highlights the active result and shows a localized message when a query has no matches.
 - At 640px and below, sharing uses the viewport width with a small gutter. The header and four tab buttons stay visible while the body scrolls. Paid link options sit in a disclosure. The Embed tab offers a copyable iframe. The invitation and PDF export actions wrap onto their own rows.
-- Public links offer a Source/Preview switch on phones. Narrow embeds stack the source above the preview so both remain available without a LiveView connection.
+- Public links offer a Source/Preview switch on phones.
+- The embed (`/embed/:token`, no LiveView socket) wires its bar from `embed_tools.js`: a Source/Split/Preview switch (`.emb-seg`, `data-pane` on `.embed-comp`; `auto` is split on wide frames and preview-only at 640px and below), a file picker for multi-file projects (`.emb-file` + `.ts-pop`, hidden by `tree=0`; it changes the source pane only, the preview stays on the entry document), copy source (`.emb-act`, `data-state="copied"`) and Download PDF when the link allows downloads. Page jumps and zoom float over the preview (`.emb-pvtools`, also on `/p`).
 - Email and password settings open independently below appearance. The email summary displays the current address.
 - Login starts with an email link. Switching to password keeps the address and shows the session preference. Registration offers email signup.
 

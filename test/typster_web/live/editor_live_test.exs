@@ -579,6 +579,47 @@ defmodule TypsterWeb.EditorLiveTest do
     assert has_element?(view, "#tb-account-menu .ts-tb__menu-item.is-danger")
   end
 
+  test "the format bar offers marks, an insert menu, soft wrap and find",
+       %{conn: conn, user: user, project: project} do
+    file_fixture(project, user, %{path: "main.typ"})
+    view = open_editor(conn, project)
+
+    for cmd <- ~w(bold italic code math heading list enum link comment) do
+      assert has_element?(view, "#editor-formatbar #format-#{cmd}")
+    end
+
+    for cmd <- ~w(table figure equation footnote citation codeblock pagebreak) do
+      assert has_element?(view, "#format-insert-menu[popover] #insert-#{cmd}[role='menuitem']")
+    end
+
+    assert has_element?(view, "#format-insert[popovertarget='format-insert-menu']")
+
+    assert has_element?(
+             view,
+             "#wrap-toggle[phx-update='ignore'] button[aria-keyshortcuts='Alt+Z']"
+           )
+
+    assert has_element?(view, "#preview-nav[phx-hook='PreviewNav'] [data-zoom='fit']")
+    assert has_element?(view, "#preview-container[tabindex='0']")
+  end
+
+  test "the top bar labels the save state in text",
+       %{conn: conn, user: user, project: project} do
+    file_fixture(project, user, %{path: "main.typ"})
+    view = open_editor(conn, project)
+
+    assert has_element?(view, "#save-status[role='status'] .ts-savestat__label", "Saved")
+  end
+
+  test "the palette toggles soft wrap for an open file",
+       %{conn: conn, user: user, project: project} do
+    file_fixture(project, user, %{path: "main.typ"})
+    view = open_editor(conn, project)
+
+    render_click(view, "open_palette")
+    assert has_element?(view, "#palette-wrap")
+  end
+
   test "the top bar compile button reflects the latest successful compile",
        %{conn: conn, user: user, project: project} do
     file_fixture(project, user, %{path: "main.typ"})

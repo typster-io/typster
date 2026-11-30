@@ -1,0 +1,178 @@
+/* ── Editor tools: format bar, insert menu, preview navigation ──────────────
+   Consumes the `.ts-*` aliases of the --mk-* tokens (light/dark and the
+   per-user accent retint for free). Loaded after _editor_compact.css so the
+   narrow-pane rules here win where they overlap. */
+
+/* Format bar: the marks scroll, Insert / wrap / Find stay pinned. */
+.ts-formatbar { gap: 0; overflow: visible; }
+.ts-formatbar__scroll {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ts-formatbar__scroll::-webkit-scrollbar { display: none; }
+.ts-formatbar__end {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin-left: auto;
+  padding-left: 4px;
+  flex: none;
+}
+.ts-formatbar__menu { gap: 4px; padding: 0 6px 0 7px; }
+.ts-formatbar__menu svg:last-child { width: 12px; height: 12px; color: var(--fg3); }
+.ts-formatbar__menu[aria-expanded="true"],
+.ts-formatbar__menu:has(+ .ts-pop:popover-open) { background: var(--bd2); color: var(--fg); }
+
+/* Pressed toggles (soft wrap, fit width) read as "on" through the accent. */
+.ts-formatbar__toggle[aria-pressed="true"],
+.ts-pvnav button[aria-pressed="true"] {
+  background: var(--pri-50);
+  color: var(--pri-h);
+}
+.ts-formatbar__toggle[aria-pressed="true"]:hover,
+.ts-pvnav button[aria-pressed="true"]:hover { background: var(--mk-pri-100); }
+
+/* Anchored menu (popover_anchor.js sets --pop-left / --pop-top). */
+.ts-pop {
+  position: fixed;
+  inset: auto;
+  left: var(--pop-left, 0);
+  top: var(--pop-top, 0);
+  margin: 0;
+  min-width: 196px;
+  padding: var(--mk-sp-1);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--sh-md);
+}
+.ts-pop:popover-open { display: grid; gap: 1px; }
+.ts-pop__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--fg2);
+  font: 500 13px 'Inter', system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.ts-pop__item svg { width: 15px; height: 15px; flex: none; color: var(--fg3); }
+.ts-pop__item:hover,
+.ts-pop__item:focus-visible { background: var(--bd2); color: var(--fg); outline: none; }
+.ts-pop__item:hover svg,
+.ts-pop__item:focus-visible svg { color: var(--fg); }
+.ts-pop__item[aria-current="true"] { color: var(--fg); font-weight: 600; }
+.ts-pop__item[aria-current="true"] svg { color: var(--pri); }
+.ts-pop__path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ts-pop:popover-open { animation: ts-pop-in 140ms var(--mk-ease-out, ease-out); }
+}
+@keyframes ts-pop-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Stack tabs and the (now wider) format bar sooner. */
+@container (max-width: 44rem) {
+  .ts-source__chrome { flex-direction: column; }
+  .ts-source__tabs { flex: none; min-height: 34px; }
+  .ts-formatbar {
+    flex: none;
+    min-height: 34px;
+    border-left: 0;
+    border-top: 1px solid var(--bd2);
+  }
+}
+@container (max-width: 30rem) {
+  .ts-formatbar__menu-label { display: none; }
+}
+
+/* ── Preview navigation (page jumps + zoom) ─────────────────────────────── */
+.ts-pvnav { display: flex; align-items: center; gap: 2px; }
+.ts-pvnav__pages,
+.ts-pvnav__zoom { display: flex; align-items: center; gap: 1px; }
+.ts-pvnav button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--fg2);
+  font: 500 12px 'Inter', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.ts-pvnav button:hover:not(:disabled) { background: var(--bd2); color: var(--fg); }
+.ts-pvnav button:disabled { color: var(--fg4); cursor: default; }
+.ts-pvnav button:focus-visible { outline: 2px solid var(--pri); outline-offset: 1px; }
+.ts-pvnav svg { width: 14px; height: 14px; }
+.ts-pvnav__label {
+  min-width: 46px;
+  color: var(--fg2);
+  font: 500 12px 'Inter', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+.ts-pvnav__pages .ts-pvnav__label { min-width: 52px; }
+.ts-pvnav__sep { width: 1px; height: 14px; margin: 0 4px; background: var(--bd); }
+/* A one-page document has nothing to page through (preview_nav.js). */
+.ts-pvnav [data-multipage-only][hidden] { display: none; }
+
+/* The preview scroller takes keyboard focus for PageUp/PageDown paging. */
+.ts-preview__scroll:focus-visible { outline: 2px solid var(--pri); outline-offset: -2px; }
+
+/* Zoom sets the page wrapper's width; drop the stylesheet cap. */
+#typst-svg-output { flex: none; }
+
+/* ── Save state: dot plus a quiet label on wide top bars ───────────────── */
+.ts-tb .ts-tb__mobile-save { display: none; }
+.ts-tb .ts-savestat { gap: 6px; }
+.ts-tb .ts-savestat__label {
+  font: 500 12px 'Inter', system-ui, sans-serif;
+  color: var(--mk-fg3);
+  white-space: nowrap;
+}
+.ts-tb .ts-savestat--error .ts-savestat__label { color: var(--mk-error-h); }
+@media (max-width: 1100px) {
+  .ts-tb .ts-savestat__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 560px) {
+  .ts-tb #editor-save-status-mobile { display: inline-flex; }
+}
+
+/* ── Status bar: one line on phones ─────────────────────────────────────── */
+.ts-statusbar { white-space: nowrap; }
+@media (max-width: 560px) {
+  .ts-statusbar { gap: 8px; padding: 0 10px; overflow: hidden; }
+  .ts-statusbar__lang,
+  .ts-statusbar__lang + .ts-statusbar__sep,
+  .ts-statusbar__time,
+  .ts-statusbar__time + .ts-statusbar__sep { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-pop:popover-open { animation: none; }
+}

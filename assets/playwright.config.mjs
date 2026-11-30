@@ -44,7 +44,8 @@ export default defineConfig({
         /editor_mobile\.spec\.mjs/,
         /collab\.spec\.mjs/,
         /asset_drag\.spec\.mjs/,
-        /preview_sync\.spec\.mjs/
+        /preview_sync\.spec\.mjs/,
+        /editor_tools\.spec\.mjs/
       ]
     },
     {
@@ -53,7 +54,7 @@ export default defineConfig({
         ...devices["Desktop Chrome"],
         storageState: authFile
       },
-      testMatch: [/editor_load\.spec\.mjs/, /wasm\.spec\.mjs/, /preview\.spec\.mjs/, /redesign\.spec\.mjs/, /fork_flow\.spec\.mjs/, /search_panel\.spec\.mjs/, /editor_gutter\.spec\.mjs/, /editor_mobile\.spec\.mjs/, /collab\.spec\.mjs/, /asset_drag\.spec\.mjs/, /preview_sync\.spec\.mjs/],
+      testMatch: [/editor_load\.spec\.mjs/, /wasm\.spec\.mjs/, /preview\.spec\.mjs/, /redesign\.spec\.mjs/, /fork_flow\.spec\.mjs/, /search_panel\.spec\.mjs/, /editor_gutter\.spec\.mjs/, /editor_mobile\.spec\.mjs/, /collab\.spec\.mjs/, /asset_drag\.spec\.mjs/, /preview_sync\.spec\.mjs/, /editor_tools\.spec\.mjs/],
       dependencies: ["setup"]
     }
   ]

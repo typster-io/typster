@@ -16,7 +16,7 @@ import {
   ViewPlugin,
   WidgetType
 } from "@codemirror/view"
-import { EditorState, Compartment } from "@codemirror/state"
+import { EditorState, Compartment, Prec } from "@codemirror/state"
 import {
   StreamLanguage,
   foldGutter,
@@ -167,6 +167,28 @@ export function compileDelay() {
   }
 }
 
+// Soft wrap: on by default, remembered per browser. Every editor on the page
+// follows the same setting; the toggle broadcasts `typster:wrap` so toolbar
+// buttons can mirror it.
+const WRAP_KEY = "typster:wrap"
+
+export function wrapEnabled() {
+  try {
+    return localStorage.getItem(WRAP_KEY) !== "0"
+  } catch (_e) {
+    return true
+  }
+}
+
+function storeWrap(on) {
+  try {
+    localStorage.setItem(WRAP_KEY, on ? "1" : "0")
+  } catch (_e) {
+    // Private mode: the toggle still works for this page.
+  }
+  window.dispatchEvent(new CustomEvent("typster:wrap", { detail: { on } }))
+}
+
 function getCurrentTheme() {
   const html = document.documentElement
   const theme = html.getAttribute("data-theme")
@@ -200,8 +222,8 @@ const lightTheme = EditorView.theme({
   // Reserve room for 5 digits (≤ 99999), right-aligned; CM auto-grows past that.
   // box-sizing is border-box, so add the horizontal padding into the floor.
   ".cm-lineNumbers .cm-gutterElement": {
-    minWidth: "calc(5ch + 24px)",
-    padding: "0 8px 0 16px",
+    minWidth: "calc(5ch + 12px)",
+    padding: "0 4px 0 8px",
     textAlign: "right"
   },
   ".cm-activeLine": { backgroundColor: "rgba(9, 9, 11, 0.045)" },
@@ -236,8 +258,8 @@ const darkTheme = EditorView.theme({
   },
   ".cm-gutters": { backgroundColor: "#18181b", color: "#71717a", border: "none" },
   ".cm-lineNumbers .cm-gutterElement": {
-    minWidth: "calc(5ch + 24px)",
-    padding: "0 8px 0 16px",
+    minWidth: "calc(5ch + 12px)",
+    padding: "0 4px 0 8px",
     textAlign: "right"
   },
   ".cm-activeLine": { backgroundColor: "rgba(250, 250, 250, 0.06)" },
@@ -261,21 +283,42 @@ const MARKERS = {
     bold: ["*", "*"],
     italic: ["_", "_"],
     math: ["$ ", " $"],
-    heading: { line: "= " },
+    code: ["`", "`"],
+    heading: { line: "=", level: true },
     list: { line: "- " },
+    enum: { line: "+ " },
+    comment: { line: "// " },
     link: { snippet: '#link("https://")[text]', placeholder: "text" },
     image: { snippet: '#image("image.png")' },
-    table: { snippet: "#table(\n  columns: 2,\n  [a], [b],\n)" }
+    table: { snippet: "#table(\n  columns: 2,\n  [a], [b],\n)" },
+    figure: {
+      snippet: '#figure(\n  image("image.png", width: 80%),\n  caption: [Caption],\n) <fig:label>',
+      placeholder: "Caption"
+    },
+    footnote: { snippet: "#footnote[Note]", placeholder: "Note" },
+    equation: { snippet: "$\n  E = m c^2\n$", placeholder: "E = m c^2" },
+    codeblock: { snippet: "```typ\ncode\n```", placeholder: "code" },
+    citation: { snippet: "@key", placeholder: "key" },
+    pagebreak: { snippet: "#pagebreak()\n" }
   },
   markdown: {
     bold: ["**", "**"],
     italic: ["*", "*"],
     math: ["$", "$"],
-    heading: { line: "# " },
+    code: ["`", "`"],
+    heading: { line: "#", level: true },
     list: { line: "- " },
+    enum: { line: "1. " },
+    comment: { wrap: ["<!-- ", " -->"] },
     link: { snippet: "[text](https://)", placeholder: "text" },
     image: { snippet: "![](image.png)" },
-    table: { snippet: "| a | b |\n| --- | --- |\n| 1 | 2 |" }
+    table: { snippet: "| a | b |\n| --- | --- |\n| 1 | 2 |" },
+    figure: { snippet: "![Caption](image.png)", placeholder: "Caption" },
+    footnote: { snippet: "[^1]\n\n[^1]: Note", placeholder: "Note" },
+    equation: { snippet: "$$\nE = mc^2\n$$", placeholder: "E = mc^2" },
+    codeblock: { snippet: "```\ncode\n```", placeholder: "code" },
+    citation: { snippet: "[@key]", placeholder: "key" },
+    pagebreak: { snippet: "\n---\n" }
   }
 }
 
@@ -293,13 +336,68 @@ function wrapSelection(view, before, after) {
   view.focus()
 }
 
-function prefixLine(view, prefix) {
-  const line = view.state.doc.lineAt(view.state.selection.main.head)
-  view.dispatch({
-    changes: { from: line.from, insert: prefix },
-    selection: { anchor: view.state.selection.main.head + prefix.length }
-  })
+// The lines touched by the main selection (a selection ending at a line's
+// very start does not count that line).
+function selectedLines(state) {
+  const { from, to } = state.selection.main
+  const first = state.doc.lineAt(from).number
+  let last = state.doc.lineAt(to).number
+  if (to > from && state.doc.line(last).from === to) last -= 1
+  const lines = []
+  for (let n = first; n <= Math.max(first, last); n++) lines.push(state.doc.line(n))
+  return lines
+}
+
+// Toggle a line prefix (`- `, `+ `, `// `) on every selected line: when every
+// non-blank line already carries it the prefix comes off, otherwise it is
+// added where missing. Blank lines are left alone in a multi-line selection.
+function togglePrefix(view, prefix) {
+  const lines = selectedLines(view.state)
+  const multi = lines.length > 1
+  const targets = lines.filter((l) => !multi || l.text.trim() !== "")
+  const indent = (l) => l.text.match(/^\s*/)[0].length
+  const has = (l) => l.text.slice(indent(l)).startsWith(prefix)
+  const remove = targets.length > 0 && targets.every(has)
+  const changes = targets
+    .filter((l) => remove || !has(l))
+    .map((l) => {
+      const at = l.from + indent(l)
+      return remove ? { from: at, to: at + prefix.length } : { from: at, insert: prefix }
+    })
+  view.dispatch({ changes })
   view.focus()
+}
+
+// Headings cycle: plain → level 1 → 2 → 3 → plain (`=`/`#` per language).
+function cycleHeading(view, mark) {
+  const line = view.state.doc.lineAt(view.state.selection.main.head)
+  const match = line.text.match(new RegExp(`^(\\${mark}{1,6})\\s+`))
+  let change
+  if (!match) change = { from: line.from, insert: `${mark} ` }
+  else if (match[1].length >= 3) change = { from: line.from, to: line.from + match[0].length }
+  else change = { from: line.from, insert: mark }
+  view.dispatch({ changes: change })
+  view.focus()
+}
+
+// Wrap the selection, or unwrap it when it is already wrapped by the pair.
+function toggleWrap(view, before, after) {
+  const { from, to } = view.state.selection.main
+  const doc = view.state.doc
+  const outside = doc.sliceString(Math.max(from - before.length, 0), from) === before &&
+    doc.sliceString(to, to + after.length) === after
+  if (outside && to > from) {
+    view.dispatch({
+      changes: [
+        { from: from - before.length, to: from },
+        { from: to, to: to + after.length }
+      ],
+      selection: { anchor: from - before.length, head: to - before.length }
+    })
+    view.focus()
+    return
+  }
+  wrapSelection(view, before, after)
 }
 
 function insertSnippet(view, snippet, placeholder) {
@@ -333,15 +431,29 @@ function runEditorCommand(view, language, cmd, arg = {}) {
     case "bold":
     case "italic":
     case "math":
-      wrapSelection(view, m[cmd][0], m[cmd][1])
+    case "code":
+      toggleWrap(view, m[cmd][0], m[cmd][1])
       break
     case "heading":
+      cycleHeading(view, m.heading.line)
+      break
     case "list":
-      prefixLine(view, m[cmd].line)
+    case "enum":
+      togglePrefix(view, m[cmd].line)
+      break
+    case "comment":
+      if (m.comment.wrap) toggleWrap(view, m.comment.wrap[0], m.comment.wrap[1])
+      else togglePrefix(view, m.comment.line)
       break
     case "link":
     case "image":
     case "table":
+    case "figure":
+    case "footnote":
+    case "equation":
+    case "codeblock":
+    case "citation":
+    case "pagebreak":
       insertSnippet(view, m[cmd].snippet, m[cmd].placeholder)
       break
     case "goto":
@@ -425,6 +537,11 @@ export function initEditor(container, initialContent, socket, fileId, options = 
   let lastOutline = ""
   const themeCompartment = new Compartment()
   const languageCompartment = new Compartment()
+  const wrapCompartment = new Compartment()
+  // Read-only views (share/embed) always wrap: a visitor cannot scroll a
+  // frame sideways comfortably and has no toggle.
+  let wrap = options.readonly ? true : wrapEnabled()
+  const wrapExtension = () => (wrap ? EditorView.lineWrapping : [])
   // Mutable: switching files reconfigures the editor in place, so the current
   // language must follow — otherwise the compile/outline gates go stale and a
   // non-Typst file (e.g. .csv) would be compiled as Typst.
@@ -454,6 +571,9 @@ export function initEditor(container, initialContent, socket, fileId, options = 
   // on the first document change for a collaborative one (Yjs fills it in
   // after mount), or after a grace period if nothing arrives.
   let markReady = null
+  // Set while showDocument swaps in another file's text: that is a view
+  // change, not an edit, so it must not autosave or recompile the preview.
+  let swapping = false
   const ready = new Promise((resolve) => {
     markReady = resolve
   })
@@ -470,7 +590,7 @@ export function initEditor(container, initialContent, socket, fileId, options = 
       onCursor(line, col, update.docChanged)
     }
 
-    if (update.docChanged) {
+    if (update.docChanged && !swapping) {
       clearTimeout(autosaveTimer)
 
       const content = update.state.doc.toString()
@@ -503,9 +623,34 @@ export function initEditor(container, initialContent, socket, fileId, options = 
 
   // Editing aids (lint, v3 assists, autocomplete) are skipped in read-only mode
   // — e.g. a shared/embedded view: just highlighting on a frozen, uneditable doc.
+  const command = (cmd) => (view) => {
+    runEditorCommand(view, language, cmd)
+    return true
+  }
+  const toggleWrapSetting = () => {
+    wrap = !wrap
+    editor.dispatch({ effects: wrapCompartment.reconfigure(wrapExtension()) })
+    storeWrap(wrap)
+    return true
+  }
+  // Formatting shortcuts outrank the default keymap (Mod-i would otherwise
+  // select the parent syntax node, Mod-/ needs a language comment token).
+  const formatKeymap = Prec.high(
+    keymap.of([
+      { key: "Mod-b", run: command("bold") },
+      { key: "Mod-i", run: command("italic") },
+      { key: "Mod-e", run: command("code") },
+      { key: "Mod-/", run: command("comment") },
+      { key: "Mod-Shift-8", run: command("list") },
+      { key: "Mod-Shift-7", run: command("enum") },
+      { key: "Alt-z", run: () => toggleWrapSetting() }
+    ])
+  )
+
   const editingExtensions = options.readonly
     ? [EditorState.readOnly.of(true), EditorView.editable.of(false)]
     : [
+        formatKeymap,
         lintGutter(),
         ...editorV3Extensions,
         // CodeMirror anchors completions at the start of the word. After a
@@ -544,6 +689,7 @@ export function initEditor(container, initialContent, socket, fileId, options = 
       ...(collab ? [collab.extension] : []),
       themeCompartment.of(getThemeExtension()),
       languageCompartment.of(getLanguageExtension(language)),
+      wrapCompartment.of(wrapExtension()),
       ...(language === "typst" ? [typstCloseBrackets, ...typst()] : []),
       updateListener
     ]
@@ -588,6 +734,15 @@ export function initEditor(container, initialContent, socket, fileId, options = 
     })
   }
 
+  // Another editor on the page (or another tab of it) flipped the setting.
+  const onWrapChange = (event) => {
+    const on = !!event.detail?.on
+    if (options.readonly || on === wrap) return
+    wrap = on
+    editor.dispatch({ effects: wrapCompartment.reconfigure(wrapExtension()) })
+  }
+  window.addEventListener("typster:wrap", onWrapChange)
+
   const updateLanguage = (newLang) => {
     language = newLang || "plain"
     editor.dispatch({
@@ -601,6 +756,22 @@ export function initEditor(container, initialContent, socket, fileId, options = 
     updateTheme,
     updateLanguage,
     runCommand: (cmd, arg) => runEditorCommand(editor, language, cmd, arg),
+    toggleWrap: () => toggleWrapSetting(),
+    wrapEnabled: () => wrap,
+    // Show another file's text in place (the read-only embed's file picker).
+    showDocument: (content, lang) => {
+      swapping = true
+      try {
+        editor.dispatch({
+          changes: { from: 0, to: editor.state.doc.length, insert: content || "" },
+          selection: { anchor: 0 },
+          scrollIntoView: true
+        })
+      } finally {
+        swapping = false
+      }
+      updateLanguage(lang)
+    },
     openSearch: () => openSearchPanel(editor),
     setDiagnostics: (diags) => {
       const cm = toCmDiagnostics(editor, diags)
@@ -633,6 +804,7 @@ export function initEditor(container, initialContent, socket, fileId, options = 
       if (compileTimer) clearTimeout(compileTimer)
       if (outlineTimer) clearTimeout(outlineTimer)
       if (collab) collab.destroy()
+      window.removeEventListener("typster:wrap", onWrapChange)
       editor.destroy()
     }
   }

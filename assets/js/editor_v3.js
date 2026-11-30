@@ -119,6 +119,11 @@ export const scrollRail = ViewPlugin.fromClass(
       if (u.docChanged || u.geometryChanged || diagChanged) this.render(u.view)
     }
     render(view) {
+      // An overview rail only helps when the document scrolls; on a buffer that
+      // fits the pane its marks read as stray dots.
+      const scroller = view.scrollDOM
+      this.rail.hidden = scroller.scrollHeight <= scroller.clientHeight + 1
+      if (this.rail.hidden) return
       const doc = view.state.doc
       const total = Math.max(doc.lines, 1)
       const marks = []

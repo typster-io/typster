@@ -18,7 +18,7 @@
 // To load it, simply add a second `<link>` to your `root.html.heex` file.
 
 // Include phoenix_html to handle method=PUT/DELETE in forms and buttons.
-import { createIcons, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bell, Bold, BookText, CaseSensitive, ChartNoAxesColumn, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, CornerDownLeft, CircleX, CloudUpload, Command, Download, Eye, File, FileInput, FileText, Folder, FolderClosed, FolderOpen, GitBranch, GraduationCap, Heading, History, Image, Info, Italic, Link2, List, LogOut, Minus, Moon, NotebookPen, PenLine, Pin, PinOff, Play, Plus, ReceiptText, RefreshCw, Regex, Replace, ReplaceAll, Search, Settings, Share2, Sigma, Sparkles, SquareTerminal, Star, Sun, Table, Trash2, TriangleAlert, Type, Upload, Users, WholeWord, X as XIcon, Zap } from "lucide"
+import { createIcons, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bell, Bold, BookText, CaseSensitive, ChartNoAxesColumn, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleCheck, Code, CodeXml, Columns2, Copy, CornerDownLeft, CircleX, CloudUpload, Command, Download, Eye, File, FileInput, FileText, Files, Folder, FolderClosed, FolderOpen, GitBranch, GraduationCap, Heading, History, Image, Info, Italic, Link2, List, ListOrdered, LogOut, MoveHorizontal, Minus, Moon, NotebookPen, PenLine, Pin, PinOff, Play, Plus, Quote, ReceiptText, RefreshCw, Regex, Replace, ReplaceAll, Search, Settings, SeparatorHorizontal, Share2, Sigma, Sparkles, SquareCode, SquarePlus, SquareSlash, SquareTerminal, Star, Sun, Superscript, Table, TextWrap, Trash2, TriangleAlert, Type, Upload, Users, WholeWord, X as XIcon, Zap } from "lucide"
 import { siGithub, siGoogle } from "simple-icons"
 import "phoenix_html"
 // Establish Phoenix Socket and LiveView configuration.
@@ -28,6 +28,9 @@ import {hooks as colocatedHooks} from "phoenix-colocated/typster"
 import topbar from "../vendor/topbar"
 import * as Hooks from "./hooks"
 import { bootEmbed } from "./embed_boot"
+import { installPopoverAnchors } from "./popover_anchor"
+
+installPopoverAnchors()
 
 // Tag the document with the OS family so shortcut hints can show ⌘ on Apple
 // platforms and Ctrl everywhere else (CSS toggles `.ts-mac` / `.ts-other`).
@@ -47,7 +50,8 @@ const liveSocket = new LiveSocket("/live", Socket, {
     Preview: Hooks.Preview,
     SaveStatus: Hooks.SaveStatus,
     EditorPanelSwitcher: Hooks.EditorPanelSwitcher,
-    PreviewZoom: Hooks.PreviewZoom,
+    PreviewNav: Hooks.PreviewNav,
+    WrapToggle: Hooks.WrapToggle,
     CommandPalette: Hooks.CommandPalette,
     OutlineList: Hooks.OutlineList,
     Palette: Hooks.Palette,
@@ -82,7 +86,7 @@ window.liveSocket = liveSocket
 
 const Github = [["path", { d: siGithub.path, fill: "currentColor", stroke: "none" }]]
 const Google = [["path", { d: siGoogle.path, fill: "currentColor", stroke: "none" }]]
-const mkIconSet = { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bell, Bold, BookText, CaseSensitive, ChartNoAxesColumn, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, CornerDownLeft, CircleX, CloudUpload, Command, Download, Eye, File, FileInput, FileText, Folder, FolderClosed, FolderOpen, GitBranch, GraduationCap, Heading, History, Image, Info, Italic, Link2, List, LogOut, Minus, Moon, NotebookPen, PenLine, Pin, PinOff, Play, Plus, ReceiptText, RefreshCw, Regex, Replace, ReplaceAll, Search, Settings, Share2, Sigma, Sparkles, SquareTerminal, Star, Sun, Table, Trash2, TriangleAlert, Type, Upload, Users, WholeWord, X: XIcon, Zap, Github, Google }
+const mkIconSet = { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bell, Bold, BookText, CaseSensitive, ChartNoAxesColumn, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleCheck, Code, CodeXml, Columns2, Copy, CornerDownLeft, CircleX, CloudUpload, Command, Download, Eye, File, FileInput, FileText, Files, Folder, FolderClosed, FolderOpen, GitBranch, GraduationCap, Heading, History, Image, Info, Italic, Link2, List, ListOrdered, LogOut, MoveHorizontal, Minus, Moon, NotebookPen, PenLine, Pin, PinOff, Play, Plus, Quote, ReceiptText, RefreshCw, Regex, Replace, ReplaceAll, Search, Settings, SeparatorHorizontal, Share2, Sigma, Sparkles, SquareCode, SquarePlus, SquareSlash, SquareTerminal, Star, Sun, Superscript, Table, TextWrap, Trash2, TriangleAlert, Type, Upload, Users, WholeWord, X: XIcon, Zap, Github, Google }
 const mkIcons = (root = document) => {
   createIcons({ icons: mkIconSet, root })
   root.querySelectorAll("svg[data-lucide]").forEach((svg) => svg.removeAttribute("data-lucide"))

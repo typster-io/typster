@@ -1,4 +1,5 @@
-import { initEditor, updateEditorContent, destroyEditor } from "./editor"
+import { initEditor, updateEditorContent, destroyEditor, wrapEnabled } from "./editor"
+import { mountPreviewNav } from "./preview_nav"
 import { initTypstWorker, destroyTypstWorker, compileTypst } from "./typst_worker"
 import { installPreviewSync, syncPreviewToCursor, relocate } from "./preview_sync"
 
@@ -127,6 +128,8 @@ export const CodeMirror = {
         this.editorInstance.download()
       } else if (cmd === "search") {
         this.editorInstance.openSearch()
+      } else if (cmd === "wrap") {
+        this.editorInstance.toggleWrap()
       } else if (cmd === "goto") {
         this.gotoLocation({ file, line, col, source, basis })
       } else if (cmd) {
@@ -710,37 +713,33 @@ export const Palette = {
   }
 }
 
-// Client-side zoom for the rendered Typst SVG. Owns its own DOM
+// Preview zoom + page navigation (see preview_nav.js). Owns its own DOM
 // (phx-update="ignore") so LiveView patches to the preview bar don't reset it.
-export const PreviewZoom = {
+export const PreviewNav = {
   mounted() {
-    this.zoom = 100
-    this.label = this.el.querySelector("#zoom-level")
-
-    this.apply = () => {
-      const svg = document.querySelector("#typst-svg-output")
-      if (svg) {
-        svg.style.transformOrigin = "top center"
-        svg.style.transform = `scale(${this.zoom / 100})`
-      }
-      if (this.label) this.label.textContent = `${this.zoom}%`
-    }
-
-    this.clickHandler = (event) => {
-      const button = event.target.closest("[data-zoom]")
-      if (!button) return
-      const dir = button.dataset.zoom
-      if (dir === "in") this.zoom = Math.min(this.zoom + 10, 300)
-      else if (dir === "out") this.zoom = Math.max(this.zoom - 10, 30)
-      else this.zoom = 100
-      this.apply()
-    }
-
-    this.el.addEventListener("click", this.clickHandler)
+    window.mkIcons?.(this.el)
+    const scroller = document.getElementById(this.el.dataset.scroller || "preview-container")
+    this.nav = mountPreviewNav(this.el, scroller, { storeKey: this.el.dataset.storeKey || null })
   },
 
   destroyed() {
-    if (this.clickHandler) this.el.removeEventListener("click", this.clickHandler)
+    this.nav?.destroy()
+  }
+}
+
+// Mirrors the soft-wrap setting onto its toggle button (aria-pressed). Lives
+// on a phx-update="ignore" wrapper so LiveView never resets the attribute.
+export const WrapToggle = {
+  mounted() {
+    this.button = this.el.querySelector("button")
+    this.sync = (on) => this.button?.setAttribute("aria-pressed", String(on))
+    this.sync(wrapEnabled())
+    this.handler = (event) => this.sync(!!event.detail?.on)
+    window.addEventListener("typster:wrap", this.handler)
+  },
+
+  destroyed() {
+    window.removeEventListener("typster:wrap", this.handler)
   }
 }
 
