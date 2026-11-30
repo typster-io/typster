@@ -129,7 +129,7 @@ defmodule TypsterWeb.SharedProjectLive do
         pane_switch?(assigns) && "embed-comp--pane-#{@mobile_pane}"
       ]}>
         <div class="embed-bar">
-          <span class="t-glyph ts-serif" aria-hidden="true">T</span>
+          <img class="t-glyph" src={~p"/images/typster-mark.svg"} alt="" aria-hidden="true" />
           <span class="slug truncate" title={@project.name}>{@project.name}</span>
           <span :if={@entry} class="file truncate">· {@entry.path}</span>
           <span class="spacer"></span>

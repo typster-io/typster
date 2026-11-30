@@ -51,7 +51,7 @@ defmodule TypsterWeb.Layouts do
     ~H"""
     <header class="mk-nav">
       <a href={~p"/"} class="mk-brand" aria-label="Typster">
-        <div class="mk-brand-mark" aria-hidden="true">T</div>
+        <img class="mk-brand-mark" src={~p"/images/typster-mark.svg"} alt="" aria-hidden="true" />
         <span>Typster</span>
       </a>
       <button

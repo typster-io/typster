@@ -1006,12 +1006,8 @@ button.toggle-row { width: 100%; text-align: start; cursor: pointer; }
 .embed-comp .embed-bar .t-glyph {
   width: 16px;
   height: 16px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, var(--indigo-500), var(--indigo-600));
-  color: var(--accent-text);
-  display: grid;
-  place-items: center;
-  font: 700 9px var(--font-sans);
+  display: block;
+  flex-shrink: 0;
 }
 .embed-comp .embed-bar .slug {
   color: var(--text);

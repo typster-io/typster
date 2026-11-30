@@ -49,13 +49,7 @@
 .ts-tb__proj-glyph {
   width: 20px;
   height: 20px;
-  display: grid;
-  place-items: center;
-  border-radius: 4px;
-  background: var(--mk-pri);
-  color: var(--mk-on-pri);
-  font: 700 11px "Inter", system-ui, sans-serif;
-  line-height: 1;
+  display: block;
   flex-shrink: 0;
 }
 .ts-tb__proj svg { color: var(--mk-fg3); }

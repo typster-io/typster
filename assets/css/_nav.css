@@ -63,14 +63,7 @@
 .mk-brand-mark {
   width: 28px;
   height: 28px;
-  background: var(--mk-pri);
-  border-radius: 7px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--mk-on-pri);
-  font: 600 15px 'JetBrains Mono', monospace;
-  letter-spacing: -.04em;
+  display: block;
   flex-shrink: 0;
 }
 

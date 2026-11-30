@@ -4,6 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
+    <link rel="icon" href={~p"/favicon.ico"} sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={~p"/images/typster-mark.svg"} />
+    <link rel="apple-touch-icon" href={~p"/images/apple-touch-icon.png"} />
     <.live_title default="Typster" suffix=" · Phoenix Framework">
       {assigns[:page_title]}
     </.live_title>

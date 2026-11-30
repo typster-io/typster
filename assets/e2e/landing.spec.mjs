@@ -126,3 +126,16 @@ for (const locale of ["en", "ru"]) {
     await expect(page.locator("html")).toHaveAttribute("lang", locale)
   })
 }
+
+test("the paper koi mark is the brand icon and favicon", async ({ page }) => {
+  await page.goto("/")
+  const marks = page.locator(".mk-nav .mk-brand-mark, .mk-foot .mk-brand-mark")
+  await expect(marks).toHaveCount(2)
+  for (const mark of await marks.all()) {
+    await expect(mark).toHaveAttribute("src", /\/images\/typster-mark(-[0-9a-f]+)?\.svg/)
+    expect(await mark.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true)
+  }
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute("href", /typster-mark/)
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("href", /apple-touch-icon/)
+  expect((await page.request.get("/favicon.ico")).ok()).toBe(true)
+})

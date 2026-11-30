@@ -15,7 +15,12 @@
         class="ts-tb__proj"
         title={gettext("editor.topbar.switch_project")}
       >
-        <span class="ts-tb__proj-glyph">T</span>
+        <img
+          class="ts-tb__proj-glyph"
+          src={~p"/images/typster-mark.svg"}
+          alt=""
+          aria-hidden="true"
+        />
         <span class="truncate">{@project.name}</span>
         <i data-lucide="chevron-down" aria-hidden="true"></i>
       </.link>

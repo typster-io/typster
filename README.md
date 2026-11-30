@@ -1,3 +1,5 @@
+<p align="center"><img src="priv/static/images/typster-mark.svg" width="120" alt="Typster paper koi logo" /></p>
+
 # Typster
 
 [![CLA assistant](https://cla-assistant.io/readme/badge/typster-io/typster)](https://cla-assistant.io/typster-io/typster)
