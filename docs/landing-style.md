@@ -268,6 +268,7 @@ italic accent. Key shared primitives added with the product-UI redesign:
 | `.ts-pvnav`       | Preview page jumps ("2 / 5", prev/next, PageUp/PageDown/Home/End on the focused preview) and zoom (`preview_nav.js`). 100% is the printed size; the default fits the pane up to 100%; the fit button fills the pane width. Zoom sets the paper's width, not a transform. Page controls show only for multi-page documents. Editor zoom is stored in `localStorage["typster:preview_zoom"]` |
 | `.ts-outline`     | Appears below the file tree when the file has headings. The heading under the cursor gets `.is-active` |
 | `.ts-tb__omni` | Opens the command palette for files, headings and editor actions. Ctrl/⌘P and Ctrl/⌘K also open it. |
+| `.ts-tree__item` | File tree row: a 1px bordered box, transparent at rest, grey on hover, accent fill and accent border for the open file. Rows inside a folder draw one 1px guide per level under the ancestors' chevrons (`--depth`, set by `FileTree`); folders carry a folder / folder-open icon |
 | `.ts-tree__badge` | Red error count on a file row (from compile diagnostics)  |
 | `.ts-tree__dir--assets` | Virtual `assets/` folder row: a toggle button plus the upload label |
 | `.ts-side__foot`  | Pinned "Upload file" row under the outline: opens the picker for every file type the project takes and auto-uploads; hidden under 600px of height |

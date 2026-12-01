@@ -485,6 +485,9 @@
                       name={if @assets_open, do: "hero-chevron-down", else: "hero-chevron-right"}
                       class="size-3"
                     />
+                    <span class="ts-tree__ficon" aria-hidden="true">
+                      <i data-lucide={if @assets_open, do: "folder-open", else: "folder"}></i>
+                    </span>
                     <span class="truncate flex-1">{Typster.Assets.reference_dir()}</span>
                   </button>
                 </div>

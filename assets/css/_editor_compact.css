@@ -77,7 +77,6 @@
   cursor: pointer;
 }
 
-.ts-tree__dirbtn:hover { background: var(--mk-bg3); }
 .ts-tree__open {
   display: flex;
   align-items: center;

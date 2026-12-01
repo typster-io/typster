@@ -231,17 +231,29 @@ details[open] > .ts-disclosure > .hero-chevron-right { transform: rotate(90deg);
 .ts-side__empty { margin: var(--mk-sp-2) 14px; padding: var(--mk-sp-5) var(--mk-sp-3); font-size: 13px; }
 .ts-tree { display: flex; flex-direction: column; padding: 0 6px 6px; list-style: none; margin: 0; }
 .ts-tree--nested { padding: 0; }
-.ts-tree__item { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: var(--r-sm); font: 13px 'Inter', system-ui, sans-serif; color: var(--fg2); cursor: pointer; }
-.ts-tree__item:hover { background: rgba(0,0,0,.04); color: var(--fg); }
-[data-theme="dark"] .ts-tree__item:hover { background: rgba(255,255,255,.05); }
-.ts-tree__item.is-active { background: transparent; color: var(--pri-h); }
+/* Each row is a bordered box (transparent until hover or selection) so it reads
+   as one target. Guide lines mark folder depth: one 1px rule under each
+   ancestor's chevron, drawn from --depth (set per row by FileTree). */
+.ts-tree__item {
+  --depth: 0;
+  display: flex; align-items: center; gap: 8px; padding: 4px 8px;
+  border: 1px solid transparent; border-radius: var(--r-sm);
+  font: 13px 'Inter', system-ui, sans-serif; color: var(--fg2); cursor: pointer;
+  background-image: repeating-linear-gradient(90deg, var(--bd) 0 1px, transparent 1px 14px);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-position: 18px 0;
+  background-size: calc(var(--depth) * 14px) 100%;
+}
+.ts-tree__item:hover { background-color: color-mix(in srgb, var(--fg) 6%, transparent); border-color: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg); }
+.ts-tree__item.is-active { background-color: var(--pri-50); border-color: color-mix(in srgb, var(--pri) 38%, transparent); color: var(--pri-h); }
 .ts-tree__item.is-active .ts-tree__open { font-weight: 600; }
 .ts-tree__item.is-disabled { opacity: .5; cursor: not-allowed; }
-.ts-tree__item.is-disabled:hover { background: none; }
+.ts-tree__item.is-disabled:hover { background-color: transparent; border-color: transparent; }
 /* Assets are real project members, just not openable in the editor: keep
    them readable instead of dimmed like an unsupported file. */
 .ts-tree__item.is-asset { cursor: default; }
-.ts-tree__item.is-asset:hover { background: none; }
+.ts-tree__item.is-asset:hover { background-color: transparent; border-color: transparent; }
 .ts-tree__item.is-asset[data-insert] { cursor: grab; }
 .ts-tree__pill { margin-left: auto; font: 500 10px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg4); }
 .ts-tree__dir { color: var(--fg); font-weight: 600; user-select: none; }

@@ -277,7 +277,7 @@ defmodule TypsterWeb.FileTree do
       <%= if node.type == :dir do %>
         <li
           class="ts-tree__item ts-tree__dir"
-          style={"padding-left: #{6 + @depth * 14}px"}
+          style={"padding-left: #{6 + @depth * 14}px; --depth: #{@depth}"}
           data-dnd-dir={if @dnd, do: node.path}
         >
           <button
@@ -296,6 +296,10 @@ defmodule TypsterWeb.FileTree do
               }
               class="size-3"
             />
+            <span class="ts-tree__ficon" aria-hidden="true">
+              <i data-lucide={if expanded?(@collapsed, node.path), do: "folder-open", else: "folder"}>
+              </i>
+            </span>
             <span class="truncate flex-1">{node.name}</span>
           </button>
         </li>
@@ -324,7 +328,7 @@ defmodule TypsterWeb.FileTree do
             (not node.asset? and not node.editable) && "is-disabled",
             (not node.asset? and @current_id == node.id) && "is-active"
           ]}
-          style={"padding-left: #{6 + @depth * 14 + 14}px"}
+          style={"padding-left: #{6 + @depth * 14 + 14}px; --depth: #{@depth}"}
         >
           <button
             :if={selectable}
