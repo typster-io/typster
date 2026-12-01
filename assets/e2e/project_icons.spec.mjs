@@ -43,6 +43,13 @@ test('project rows show a serif italic initial on a flat colored tile', async ({
     expect(style.width).toBe(40)
   }
 
+  // A leading emoji is shown as itself, upright.
+  const emojiName = uniqueProjectName('🦊 fox notes')
+  await createProject(page, emojiName)
+  const emoji = projectRow(page, emojiName).locator('.ts-project-icon')
+  await expect(emoji).toHaveText('🦊')
+  expect((await tileStyle(emoji)).font).toBe('normal')
+
   // Cyrillic has its own italic face instead of falling back to Times.
   expect(await page.evaluate(() => document.fonts.check('italic 23px "Cormorant Cyrillic"', 'Т'))).toBe(true)
   await page.evaluate(() => document.fonts.load('italic 23px "Cormorant Cyrillic"', 'Т'))

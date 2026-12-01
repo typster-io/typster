@@ -68,7 +68,11 @@
         >
           <span
             id={"project-icon-#{project.id}"}
-            class={["ts-project-icon", deep_tile?(project) && "ts-project-icon--deep"]}
+            class={[
+              "ts-project-icon",
+              deep_tile?(project) && "ts-project-icon--deep",
+              emoji_initial?(project.name) && "ts-project-icon--emoji"
+            ]}
             style={tile_style(project)}
             aria-hidden="true"
           >

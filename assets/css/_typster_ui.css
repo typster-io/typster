@@ -139,6 +139,8 @@
   user-select: none;
 }
 .ts-project-icon--deep { --ts-tile-l: 0.52; --ts-tile-fg-l: 0.99; --ts-tile-fg-c: 0.01; }
+/* A leading emoji is shown as itself: upright, in the system emoji font. */
+.ts-project-icon--emoji { padding-right: 0; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; font-style: normal; font-size: 21px; }
 [data-theme="dark"] .ts-project-icon { --ts-tile-l: 0.8; --ts-tile-fg-l: 0.3; --ts-tile-fg-c: 0.1; }
 [data-theme="dark"] .ts-project-icon--deep { --ts-tile-l: 0.5; --ts-tile-fg-l: 0.98; --ts-tile-fg-c: 0.01; }
 @media (prefers-color-scheme: dark) {

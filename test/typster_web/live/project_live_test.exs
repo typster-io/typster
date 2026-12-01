@@ -22,7 +22,7 @@ defmodule TypsterWeb.ProjectLiveTest do
     refute html =~ "Hidden Project"
   end
 
-  test "each project row shows the name's first letter on a palette color keyed to the project",
+  test "each project row shows a leading emoji or the first letter on a palette color",
        %{conn: conn} do
     user = Typster.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
@@ -30,6 +30,8 @@ defmodule TypsterWeb.ProjectLiveTest do
     russian = project_fixture(user, %{name: "тест терминов"})
     dated = project_fixture(user, %{name: "2026 notes"})
     fox = project_fixture(user, %{name: "🦊 fox notes"})
+    flag = project_fixture(user, %{name: "🇷🇺 доклад"})
+    copyright = project_fixture(user, %{name: "© notes"})
     digits = project_fixture(user, %{name: "2026"})
 
     {:ok, view, _html} = live(conn, ~p"/projects")
@@ -37,10 +39,14 @@ defmodule TypsterWeb.ProjectLiveTest do
     assert has_element?(view, "#project-icon-#{thesis.id}[aria-hidden='true']", "T")
     assert has_element?(view, "#project-icon-#{russian.id}", "Т")
     assert has_element?(view, "#project-icon-#{dated.id}", "N")
-    assert has_element?(view, "#project-icon-#{fox.id}", "F")
+    assert has_element?(view, "#project-icon-#{fox.id}.ts-project-icon--emoji", "🦊")
+    assert has_element?(view, "#project-icon-#{flag.id}.ts-project-icon--emoji", "🇷🇺")
+    assert has_element?(view, "#project-icon-#{copyright.id}", "N")
+    refute has_element?(view, "#project-icon-#{copyright.id}.ts-project-icon--emoji")
+    refute has_element?(view, "#project-icon-#{thesis.id}.ts-project-icon--emoji")
     assert has_element?(view, "#project-icon-#{digits.id}", "2")
 
-    for project <- [thesis, russian, dated, fox, digits] do
+    for project <- [thesis, russian, dated, fox, flag, digits] do
       [style] =
         view
         |> element("#project-icon-#{project.id}")

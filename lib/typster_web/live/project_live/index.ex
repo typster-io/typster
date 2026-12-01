@@ -233,15 +233,32 @@ defmodule TypsterWeb.ProjectLive.Index do
 
   defp deep_tile?(project), do: elem(project_tile(project), 2) == :deep
 
-  # The first letter of the name, else its first digit, else a dot: emoji and
-  # punctuation at the start are skipped.
+  # A name that opens with an emoji shows that emoji. Otherwise the first
+  # letter, else the first digit, else a dot.
   defp project_initial(name) do
     name = to_string(name)
 
-    case Regex.run(~r/\p{L}/u, name) || Regex.run(~r/\p{N}/u, name) do
-      [char] -> String.upcase(char)
-      nil -> "·"
+    cond do
+      emoji = leading_emoji(name) ->
+        emoji
+
+      match = Regex.run(~r/\p{L}/u, name) || Regex.run(~r/\p{N}/u, name) ->
+        match |> hd() |> String.upcase()
+
+      true ->
+        "·"
     end
+  end
+
+  defp emoji_initial?(name), do: leading_emoji(to_string(name)) != nil
+
+  # © and ® are pictographic in Unicode but render as text, so they don't count.
+  defp leading_emoji(name) do
+    grapheme = name |> String.trim() |> String.first()
+
+    if grapheme && grapheme not in ["©", "®"] &&
+         Regex.match?(~r/^(\p{Extended_Pictographic}|\p{Regional_Indicator})/u, grapheme),
+       do: grapheme
   end
 
   defp relative_time(%DateTime{} = dt) do
