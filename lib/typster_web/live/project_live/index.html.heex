@@ -68,8 +68,8 @@
         >
           <span
             id={"project-icon-#{project.id}"}
-            class="ts-project-icon"
-            style={"--ts-h: #{project_hue(project)}"}
+            class={["ts-project-icon", deep_tile?(project) && "ts-project-icon--deep"]}
+            style={tile_style(project)}
             aria-hidden="true"
           >
             {project_initial(project.name)}

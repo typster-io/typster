@@ -198,13 +198,49 @@ defmodule TypsterWeb.ProjectLive.Index do
   # Drives the "Shared" badge and gates owner-only actions like delete.
   defp owned?(scope, project), do: project.user_id == scope.user.id
 
-  # Tile hue in degrees, one of 12, keyed on the id so a rename keeps the color.
-  defp project_hue(project), do: :erlang.phash2(project.id, 12) * 30
+  # Project tile colors: {hue, chroma, tier}. Eight deep tiles carry a white
+  # letter, eight pale ones a dark letter, so neighbouring hues still differ in
+  # lightness. Yellows and limes are pale only (deep, they turn olive). Chroma
+  # is capped to stay inside sRGB in both themes.
+  @tile_palette [
+    {20, 0.15, :deep},
+    {145, 0.12, :deep},
+    {185, 0.086, :deep},
+    {235, 0.103, :deep},
+    {265, 0.15, :deep},
+    {290, 0.15, :deep},
+    {320, 0.15, :deep},
+    {350, 0.15, :deep},
+    {5, 0.065, :pale},
+    {45, 0.066, :pale},
+    {75, 0.098, :pale},
+    {100, 0.1, :pale},
+    {125, 0.1, :pale},
+    {165, 0.1, :pale},
+    {210, 0.1, :pale},
+    {300, 0.067, :pale}
+  ]
 
+  # Keyed on the id, so a rename keeps the color.
+  defp project_tile(project) do
+    Enum.at(@tile_palette, :erlang.phash2(project.id, length(@tile_palette)))
+  end
+
+  defp tile_style(project) do
+    {hue, chroma, _tier} = project_tile(project)
+    "--ts-h: #{hue}; --ts-c: #{chroma}"
+  end
+
+  defp deep_tile?(project), do: elem(project_tile(project), 2) == :deep
+
+  # The first letter of the name, else its first digit, else a dot: emoji and
+  # punctuation at the start are skipped.
   defp project_initial(name) do
-    case name |> to_string() |> String.trim() |> String.first() do
+    name = to_string(name)
+
+    case Regex.run(~r/\p{L}/u, name) || Regex.run(~r/\p{N}/u, name) do
+      [char] -> String.upcase(char)
       nil -> "·"
-      letter -> String.upcase(letter)
     end
   end
 

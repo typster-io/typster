@@ -22,20 +22,25 @@ defmodule TypsterWeb.ProjectLiveTest do
     refute html =~ "Hidden Project"
   end
 
-  test "each project row shows its capitalised first letter on a hue keyed to the project", %{
-    conn: conn
-  } do
+  test "each project row shows the name's first letter on a palette color keyed to the project",
+       %{conn: conn} do
     user = Typster.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
     thesis = project_fixture(user, %{name: "  thesis"})
     russian = project_fixture(user, %{name: "тест терминов"})
+    dated = project_fixture(user, %{name: "2026 notes"})
+    fox = project_fixture(user, %{name: "🦊 fox notes"})
+    digits = project_fixture(user, %{name: "2026"})
 
     {:ok, view, _html} = live(conn, ~p"/projects")
 
     assert has_element?(view, "#project-icon-#{thesis.id}[aria-hidden='true']", "T")
     assert has_element?(view, "#project-icon-#{russian.id}", "Т")
+    assert has_element?(view, "#project-icon-#{dated.id}", "N")
+    assert has_element?(view, "#project-icon-#{fox.id}", "F")
+    assert has_element?(view, "#project-icon-#{digits.id}", "2")
 
-    for project <- [thesis, russian] do
+    for project <- [thesis, russian, dated, fox, digits] do
       [style] =
         view
         |> element("#project-icon-#{project.id}")
@@ -43,10 +48,14 @@ defmodule TypsterWeb.ProjectLiveTest do
         |> LazyHTML.from_fragment()
         |> LazyHTML.attribute("style")
 
-      assert style =~ ~r/^--ts-h: (\d+)$/
-      [_, hue] = Regex.run(~r/(\d+)/, style)
-      assert rem(String.to_integer(hue), 30) == 0
+      assert style =~ ~r/^--ts-h: \d+; --ts-c: 0\.\d+$/
     end
+
+    # The same project always gets the same color.
+    {:ok, again, _html} = live(conn, ~p"/projects")
+
+    assert render(element(again, "#project-icon-#{thesis.id}")) ==
+             render(element(view, "#project-icon-#{thesis.id}"))
   end
 
   test "an empty workspace offers project creation and shows sorting after the first project", %{
