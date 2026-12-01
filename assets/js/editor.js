@@ -206,7 +206,7 @@ const lightTheme = EditorView.theme({
     fontFamily: "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
   },
   ".cm-content": {
-    padding: "16px",
+    padding: "16px 16px 16px 4px",
     minHeight: "100%",
     lineHeight: "1.6",
     caretColor: "#09090b",
@@ -219,11 +219,11 @@ const lightTheme = EditorView.theme({
     fontFamily: "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
   },
   ".cm-gutters": { backgroundColor: "#f4f4f5", color: "#a1a1aa", border: "none" },
-  // Reserve room for 5 digits (≤ 99999), right-aligned; CM auto-grows past that.
-  // box-sizing is border-box, so add the horizontal padding into the floor.
+  // Reserve room for 3 digits (≤ 999), right-aligned; CM grows the column
+  // itself for longer files. border-box, so the padding is part of the floor.
   ".cm-lineNumbers .cm-gutterElement": {
-    minWidth: "calc(5ch + 12px)",
-    padding: "0 4px 0 8px",
+    minWidth: "calc(3ch + 8px)",
+    padding: "0 2px 0 6px",
     textAlign: "right"
   },
   ".cm-activeLine": { backgroundColor: "rgba(9, 9, 11, 0.045)" },
@@ -245,7 +245,7 @@ const darkTheme = EditorView.theme({
     fontFamily: "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
   },
   ".cm-content": {
-    padding: "16px",
+    padding: "16px 16px 16px 4px",
     minHeight: "100%",
     lineHeight: "1.6",
     caretColor: "#fafafa",
@@ -258,8 +258,8 @@ const darkTheme = EditorView.theme({
   },
   ".cm-gutters": { backgroundColor: "#18181b", color: "#71717a", border: "none" },
   ".cm-lineNumbers .cm-gutterElement": {
-    minWidth: "calc(5ch + 12px)",
-    padding: "0 4px 0 8px",
+    minWidth: "calc(3ch + 8px)",
+    padding: "0 2px 0 6px",
     textAlign: "right"
   },
   ".cm-activeLine": { backgroundColor: "rgba(250, 250, 250, 0.06)" },

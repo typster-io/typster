@@ -138,6 +138,7 @@
 
 /* Flex-center the marker in the gutter row so the dot sits on the line's
    vertical center (a fixed margin drifts below center on tall line-heights). */
+.cm-editor .cm-gutters .cm-gutter-lint { width: 16px; }
 .cm-gutter-lint .cm-gutterElement { padding: 0; display: flex; align-items: center; justify-content: center; }
 .cm-lint-marker {
   content: none;
