@@ -66,6 +66,14 @@
           id={id}
           class="ts-list__row"
         >
+          <span
+            id={"project-icon-#{project.id}"}
+            class="ts-project-icon"
+            style={"--ts-h: #{project_hue(project)}"}
+            aria-hidden="true"
+          >
+            {project_initial(project.name)}
+          </span>
           <div class="ts-list__main">
             <div class="ts-list__title truncate">
               <.link

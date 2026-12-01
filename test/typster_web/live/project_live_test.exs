@@ -22,6 +22,33 @@ defmodule TypsterWeb.ProjectLiveTest do
     refute html =~ "Hidden Project"
   end
 
+  test "each project row shows its capitalised first letter on a hue keyed to the project", %{
+    conn: conn
+  } do
+    user = Typster.AccountsFixtures.user_fixture()
+    conn = log_in_user(conn, user)
+    thesis = project_fixture(user, %{name: "  thesis"})
+    russian = project_fixture(user, %{name: "тест терминов"})
+
+    {:ok, view, _html} = live(conn, ~p"/projects")
+
+    assert has_element?(view, "#project-icon-#{thesis.id}[aria-hidden='true']", "T")
+    assert has_element?(view, "#project-icon-#{russian.id}", "Т")
+
+    for project <- [thesis, russian] do
+      [style] =
+        view
+        |> element("#project-icon-#{project.id}")
+        |> render()
+        |> LazyHTML.from_fragment()
+        |> LazyHTML.attribute("style")
+
+      assert style =~ ~r/^--ts-h: (\d+)$/
+      [_, hue] = Regex.run(~r/(\d+)/, style)
+      assert rem(String.to_integer(hue), 30) == 0
+    end
+  end
+
   test "an empty workspace offers project creation and shows sorting after the first project", %{
     conn: conn
   } do

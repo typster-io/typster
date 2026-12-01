@@ -276,6 +276,7 @@ italic accent. Key shared primitives added with the product-UI redesign:
 | `.ts-statusbar`   | Editor language, cursor position, document counts and compile log. One line on phones: the language and compile time drop out under 560px |
 | `.ts-savestat`    | Save state in the top bar: a dot plus a "Saved"/"Saving…" label; the label becomes screen-reader-only under 1100px |
 | `.ts-list__row` | Project name links to the editor. Edit time, file count and shared status identify the project. |
+| `.ts-project-icon` | 40px tile leading each project row: the name's first letter, capitalised, in Instrument Serif italic (Cyrillic falls back to the system serif) over a two-hue oklch gradient. `--ts-h` is one of 12 hues, 30° apart, hashed from the project id so a rename keeps the color; light and dark themes set their own lightness and chroma |
 | `.ts-swatch`      | Settings accent swatch (`--sw` hue)                       |
 | `.ts-emptystate`  | Blank-page prompt with actions to start a file or open a template                            |
 | `.ts-settings-section` | Always-visible appearance controls with labelled theme options and color swatches |

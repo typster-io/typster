@@ -198,6 +198,16 @@ defmodule TypsterWeb.ProjectLive.Index do
   # Drives the "Shared" badge and gates owner-only actions like delete.
   defp owned?(scope, project), do: project.user_id == scope.user.id
 
+  # Tile hue in degrees, one of 12, keyed on the id so a rename keeps the color.
+  defp project_hue(project), do: :erlang.phash2(project.id, 12) * 30
+
+  defp project_initial(name) do
+    case name |> to_string() |> String.trim() |> String.first() do
+      nil -> "·"
+      letter -> String.upcase(letter)
+    end
+  end
+
   defp relative_time(%DateTime{} = dt) do
     diff = DateTime.diff(DateTime.utc_now(), dt, :second)
 

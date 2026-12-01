@@ -120,9 +120,24 @@
 
 /* ── List ─────────────────────────────────────────────────────────────────── */
 .ts-list { list-style: none; margin: 0; padding: 0; }
-.ts-list__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--mk-sp-3); padding: var(--mk-sp-3) var(--mk-sp-1); border-bottom: 1px solid var(--bd); }
+.ts-list__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--mk-sp-3); padding: var(--mk-sp-3) var(--mk-sp-1); border-bottom: 1px solid var(--bd); }
 .ts-list__row:nth-child(2) { border-top: 1px solid var(--bd); }
 .ts-list__main { min-width: 0; }
+
+/* ── Project tile: serif-italic initial on a two-hue wash; --ts-h (deg) is set per project ── */
+.ts-project-icon {
+  --ts-icon-l1: 0.9; --ts-icon-l2: 0.8; --ts-icon-c: 0.12; --ts-icon-fg-l: 0.36; --ts-icon-fg-c: 0.14;
+  width: 40px; height: 40px; border-radius: var(--r); display: grid; place-items: center; flex-shrink: 0;
+  padding-right: 2px; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 23px; line-height: 1;
+  color: oklch(var(--ts-icon-fg-l) var(--ts-icon-fg-c) var(--ts-h, 275));
+  background: linear-gradient(140deg, oklch(var(--ts-icon-l1) var(--ts-icon-c) var(--ts-h, 275)), oklch(var(--ts-icon-l2) var(--ts-icon-c) calc(var(--ts-h, 275) + 40)));
+  box-shadow: inset 0 0 0 1px oklch(var(--ts-icon-fg-l) var(--ts-icon-fg-c) var(--ts-h, 275) / 0.12);
+  user-select: none;
+}
+[data-theme="dark"] .ts-project-icon { --ts-icon-l1: 0.46; --ts-icon-l2: 0.34; --ts-icon-c: 0.11; --ts-icon-fg-l: 0.94; --ts-icon-fg-c: 0.05; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ts-project-icon { --ts-icon-l1: 0.46; --ts-icon-l2: 0.34; --ts-icon-c: 0.11; --ts-icon-fg-l: 0.94; --ts-icon-fg-c: 0.05; }
+}
 .ts-list__title { font: 500 15px/1.5 'Inter', system-ui, sans-serif; color: var(--fg); }
 .ts-list__title a { text-underline-offset: 3px; }
 .ts-list__title a:hover, .ts-list__title a:focus-visible { color: var(--pri-h); text-decoration: underline; }
