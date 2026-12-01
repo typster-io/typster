@@ -14,8 +14,6 @@
 const STEPS = [25, 33, 50, 67, 75, 90, 100, 110, 125, 150, 175, 200, 250, 300]
 // CSS px per typographic point: 100% shows a page at its printed size.
 const PX_PER_PT = 96 / 72
-// Below this the pane is too narrow for a padded page; "auto" fills it.
-const GUTTER = 48
 
 function output(scroller) {
   return scroller.querySelector("#typst-svg-output")
