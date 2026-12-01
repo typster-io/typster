@@ -161,6 +161,14 @@ async function clickChar(page, loc, index, after = false) {
   }
   const point = () =>
     loc.evaluate((el, [i, after]) => {
+      // Mouse events carry whole-pixel coordinates, so aim at a whole pixel
+      // inside the wanted half: on a glyph two pixels wide (a period) a
+      // fractional aim can round into the other half.
+      const aim = (x0, x1) => {
+        const mid = (x0 + x1) / 2
+        if (after) return Math.floor(mid) + 1
+        return Math.max(Math.ceil(x0), Math.min(Math.ceil(x0 + Math.max(1, (x1 - x0) / 3)), Math.ceil(mid) - 1))
+      }
       let at = el.textContent.length - el.textContent.trimStart().length + i
       const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
       const graphemes = (t) => Array.from(segmenter.segment(t), (x) => x.segment)
@@ -256,7 +264,7 @@ async function clickChar(page, loc, index, after = false) {
         const x0 = g0 + ((g1 - g0) * j) / n
         const x1 = g0 + ((g1 - g0) * (j + 1)) / n
         const b = el.getBoundingClientRect()
-        return { x: after ? x0 + ((x1 - x0) * 3) / 4 : x0 + Math.max(1, (x1 - x0) / 3), y: b.top + b.height / 2 }
+        return { x: aim(x0, x1), y: b.top + b.height / 2 }
       }
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -265,8 +273,7 @@ async function clickChar(page, loc, index, after = false) {
           r.setStart(node, at)
           r.setEnd(node, at + 1)
           const b = r.getBoundingClientRect()
-          const x = after ? b.left + (b.width * 3) / 4 : b.left + Math.max(1, b.width / 3)
-          return { x, y: b.top + b.height / 2 }
+          return { x: aim(b.left, b.right), y: b.top + b.height / 2 }
         }
         at -= node.length
       }
