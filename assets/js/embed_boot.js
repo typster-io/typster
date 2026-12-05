@@ -38,7 +38,7 @@ const NOOP_HOOK = { pushEvent() {}, pushEventTo() {}, handleEvent() {}, el: null
 
 // Returns true when it booted an embed page (so the caller skips liveSocket).
 export function bootEmbed() {
-  const embed = document.getElementById("typster-embed")
+  const embed = document.getElementById("asler-embed")
   if (!embed) return false
 
   // `?theme=light|dark` is rendered onto the embed wrapper, but CodeMirror's

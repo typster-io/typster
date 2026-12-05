@@ -1,4 +1,4 @@
-# Typster MVP Completion Plan
+# Asler MVP Completion Plan
 
 ## Summary
 Finish the MVP around authenticated project ownership, stable project/file editing, basic JSON endpoints, and the five open GitHub issues: #43, #44, #45, #46, and #47. Use Docker Compose for Postgres/MinIO verification because local Postgres is not assumed to be running.

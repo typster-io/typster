@@ -1,5 +1,5 @@
 {
-  "name": "Typster Dev Container",
+  "name": "Asler Dev Container",
   "dockerComposeFile": "docker-compose.yaml",
   "service": "app",
   "workspaceFolder": "/workspace",

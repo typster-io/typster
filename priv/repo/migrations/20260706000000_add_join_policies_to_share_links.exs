@@ -1,4 +1,4 @@
-defmodule Typster.Repo.Migrations.AddJoinPoliciesToShareLinks do
+defmodule Asler.Repo.Migrations.AddJoinPoliciesToShareLinks do
   use Ecto.Migration
 
   def change do

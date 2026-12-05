@@ -1,4 +1,4 @@
-defmodule Typster.Repo.Migrations.CreateCollaborators do
+defmodule Asler.Repo.Migrations.CreateCollaborators do
   use Ecto.Migration
 
   def change do

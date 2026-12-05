@@ -1,4 +1,4 @@
-# Typster
+# Asler
 
 [![CLA assistant](https://cla-assistant.io/readme/badge/typster-io/typster)](https://cla-assistant.io/typster-io/typster)
 [![CI](https://github.com/typster-io/typster/actions/workflows/ci.yml/badge.svg)](https://github.com/typster-io/typster/actions/workflows/ci.yml)
@@ -6,14 +6,14 @@
 [![Erlang/OTP](https://img.shields.io/badge/erlang%2FOTP-%3E%3D28-A90533?logo=erlang)](https://www.erlang.org)
 [![Bun](https://img.shields.io/badge/bun-%3E%3D1.3-fbf0df?logo=bun)](https://bun.sh)
 [![Conventional Commits](https://img.shields.io/badge/commits-conventional-FE5196?logo=conventionalcommits)](https://www.conventionalcommits.org)
-[![License: Typster NC-SA 1.0](https://img.shields.io/badge/license-Typster%20NC--SA%201.0-blue)](./LICENSE)
+[![License: Asler NC-SA 1.0](https://img.shields.io/badge/license-Asler%20NC--SA%201.0-blue)](./LICENSE)
 [![Pixi](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/prefix-dev/pixi/main/assets/badge/v0.json)](https://pixi.sh)
 [![Dev Containers](https://img.shields.io/badge/dev_containers-supported-0078D4?logo=docker)](https://containers.dev)
 [![Phoenix LiveView](https://img.shields.io/badge/Phoenix_LiveView-1.1.34-FD4F00?logo=phoenixframework)](https://hexdocs.pm/phoenix_live_view)
 
 **The [Typst](https://typst.app) editor for writing that ships.**
 
-Typst is a modern LaTeX alternative — a markup-based language for producing beautiful, structured documents. Typster is the browser IDE around it: a polished three-pane editor (files · source · live preview) with cloud projects, auto-save, keyboard-first UX, and zero install. Write Typst, compile to PDF in ~200 ms, share a link.
+Typst is a modern LaTeX alternative — a markup-based language for producing beautiful, structured documents. Asler is the browser IDE around it: a polished three-pane editor (files · source · live preview) with cloud projects, auto-save, keyboard-first UX, and zero install. Write Typst, compile to PDF in ~200 ms, share a link.
 
 | Light | Dark |
 |---|---|
@@ -39,7 +39,7 @@ Typst is a modern LaTeX alternative — a markup-based language for producing be
 
 ## Quick start
 
-The fastest way to run Typster is with Docker. Everything runs in containers — no toolchain setup needed.
+The fastest way to run Asler is with Docker. Everything runs in containers — no toolchain setup needed.
 
 ```bash
 docker compose up

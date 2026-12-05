@@ -14,7 +14,7 @@ export const meta = {
 //   fix      fix the confirmed defects in preview_sync.js (default true)
 const A = args || {}
 if (!A.groups || !A.groups.length) throw new Error('mutation-hunt needs args.groups')
-const S = A.scratch || '/tmp/typster-mutation-hunt'
+const S = A.scratch || '/tmp/asler-mutation-hunt'
 const FIX = A.fix !== false
 
 const CTX = `Work from the repository root. assets/js/preview_sync.js aligns the Typst preview's text runs with the sources (preview <-> source sync, #149); docs/preview-sync.md explains how.

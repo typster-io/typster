@@ -1,6 +1,6 @@
 export const meta = {
   name: 'ui-check',
-  description: 'Check a Typster UI behaviour on the real app: independent gates, optional fix rounds until they pass',
+  description: 'Check a Asler UI behaviour on the real app: independent gates, optional fix rounds until they pass',
   whenToUse: 'Verifying or hardening any editor/preview/UI behaviour end to end. args: {goal, scenarios[], mode: verify|fix, rounds, gates[], baseline, issue, files[], scratch, collab, commit}',
   phases: [{ title: 'Fix' }, { title: 'Tests' }, { title: 'Gate' }, { title: 'Commit' }],
 }
@@ -15,7 +15,7 @@ export const meta = {
 //   issue      GitHub issue number, used in commit messages
 //   files      paths the change is expected to touch, to focus the agents
 //   scratch    directory for harness scripts, screenshots and backups (pass the session scratchpad)
-//   collab     true to also run the collab specs on a temporary TYPSTER_COLLAB=1 server
+//   collab     true to also run the collab specs on a temporary ASLER_COLLAB=1 server
 //   commit     in fix mode, commit each round whose suite gate passes (default true, never pushes)
 const A = args || {}
 if (!A.goal) throw new Error('ui-check needs args.goal')
@@ -23,17 +23,17 @@ const MODE = A.mode === 'fix' ? 'fix' : 'verify'
 const ROUNDS = MODE === 'fix' ? A.rounds || 2 : 0
 const GATES = A.gates && A.gates.length ? A.gates : ['user', 'suite', 'design']
 const BASE = A.baseline || 'origin/main'
-const S = A.scratch || '/tmp/typster-ui-check'
+const S = A.scratch || '/tmp/asler-ui-check'
 const SCEN = (A.scenarios || []).map((s, i) => `${i + 1}. ${s}`).join('\n') || '(none given: derive them from the goal and the linked issue)'
 
-const CTX = `Work from the repository root (Typster: Phoenix 1.8 + LiveView, CodeMirror 6, typst.ts preview in a Web Worker, Playwright specs in assets/e2e).
+const CTX = `Work from the repository root (Asler: Phoenix 1.8 + LiveView, CodeMirror 6, typst.ts preview in a Web Worker, Playwright specs in assets/e2e).
 Goal under check: ${A.goal}${A.issue ? ` (issue #${A.issue})` : ''}.
 ${A.files && A.files.length ? `Expected files: ${A.files.join(', ')}.\n` : ''}User scenarios, judged by what the user sees on screen:
 ${SCEN}
 Environment rules:
 - The MIX_ENV=test server on port 4002 serves the app for browser checks. If it is down, start it (MIX_ENV=test PHX_SERVER=true PORT=4002 mix phx.server, in the background) and say so. Never stop it, never touch port 4000 (the user's dev server), never run ecto.reset or mix precommit.
 - Login state: assets/e2e/.auth/session.json; refresh with: cd assets && PORT=4002 ./node_modules/.bin/playwright test --project=setup.
-- After any JS/CSS edit rebuild the served bundle: mix bun js && mix bun worker && mix tailwind typster. After .ex/.heex edits the 4002 server needs a restart by PID (check its cmdline first).
+- After any JS/CSS edit rebuild the served bundle: mix bun js && mix bun worker && mix tailwind asler. After .ex/.heex edits the 4002 server needs a restart by PID (check its cmdline first).
 - Full browser suite: cd assets && PORT=4002 ./node_modules/.bin/playwright test. Create projects with unique names (assets/e2e/unique_project.mjs).
 - No hardcoding for particular documents, words, file names or the user's project: every rule must follow from the syntax, the data or the rendered output.
 - Keep the style of the surrounding code. No inline SVG anywhere. User-facing copy goes through gettext with en and ru filled.
@@ -68,10 +68,10 @@ pass = every scenario right, no console errors caused by the change, no non-pree
 
 You are an independent gate${r ? ` for fix round ${r}` : ''}. Do not edit source files.
 1. Full Playwright suite twice in a row without a DB reset; report counts, flaky tests and skipped test names.
-2. mix test (whole suite). A failure caused only by leftover e2e rows in the shared typster_test DB is expected: prove that cause by re-running the failing file, or with MIX_TEST_PARTITION=2 (drop typster_test2 afterwards).
+2. mix test (whole suite). A failure caused only by leftover e2e rows in the shared asler_test DB is expected: prove that cause by re-running the failing file, or with MIX_TEST_PARTITION=2 (drop asler_test2 afterwards).
 3. Regressions: for every test file and harness the diff against ${BASE} touches, confirm what passed on ${BASE} still passes.
 4. mix compile --warnings-as-errors, mix format --check-formatted, cd assets && bun run lint:css.${A.collab ? `
-5. Start a temporary MIX_ENV=test TYPSTER_COLLAB=1 PHX_SERVER=true PORT=4003 server, run the collab specs 3 times, then stop it by PID after checking its cmdline.` : ''}
+5. Start a temporary MIX_ENV=test ASLER_COLLAB=1 PHX_SERVER=true PORT=4003 server, run the collab specs 3 times, then stop it by PID after checking its cmdline.` : ''}
 pass = all of the above green, except the documented expected DB-leftover cause.`,
   design: (r) => `${CTX}
 

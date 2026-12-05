@@ -1,4 +1,4 @@
-defmodule Typster.Repo.Migrations.AddPinnedToFiles do
+defmodule Asler.Repo.Migrations.AddPinnedToFiles do
   use Ecto.Migration
 
   def change do

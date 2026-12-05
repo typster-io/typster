@@ -1,4 +1,4 @@
-defmodule Typster.Repo.Migrations.UniqueFilePathPerProject do
+defmodule Asler.Repo.Migrations.UniqueFilePathPerProject do
   use Ecto.Migration
 
   def up do

@@ -46,7 +46,7 @@ WORKDIR /app
 
 RUN chown nobody:nobody /app
 
-COPY --from=builder --chown=nobody:nobody /app/_build/prod/rel/typster ./
+COPY --from=builder --chown=nobody:nobody /app/_build/prod/rel/asler ./
 
 USER nobody:nobody
 
@@ -55,4 +55,4 @@ ENV MIX_ENV=prod
 
 EXPOSE 4000
 
-CMD ["/app/bin/typster", "start"]
+CMD ["/app/bin/asler", "start"]

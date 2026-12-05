@@ -1,6 +1,6 @@
 # Dev Container Setup
 
-This directory contains the configuration for developing Typster in a Dev Container.
+This directory contains the configuration for developing Asler in a Dev Container.
 
 ## Prerequisites
 

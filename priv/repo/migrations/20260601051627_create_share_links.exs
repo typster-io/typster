@@ -1,4 +1,4 @@
-defmodule Typster.Repo.Migrations.CreateShareLinks do
+defmodule Asler.Repo.Migrations.CreateShareLinks do
   use Ecto.Migration
 
   def change do

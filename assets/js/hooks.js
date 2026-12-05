@@ -1,4 +1,5 @@
 import { initEditor, updateEditorContent, destroyEditor } from "./editor"
+import { readEditorPreference } from "./editor_storage"
 import { initTypstWorker, destroyTypstWorker, compileTypst } from "./typst_worker"
 import { installPreviewSync, syncPreviewToCursor, relocate } from "./preview_sync"
 
@@ -701,10 +702,10 @@ export const Clipboard = {
 // Persist the auto-recompile debounce (read by editor.js' compileDelay()).
 export const CompileDelay = {
   mounted() {
-    const stored = localStorage.getItem("typster:compile_delay")
+    const stored = readEditorPreference("asler:compile_delay")
     if (stored !== null) this.el.value = stored
     this.el.addEventListener("change", () => {
-      localStorage.setItem("typster:compile_delay", this.el.value)
+      localStorage.setItem("asler:compile_delay", this.el.value)
     })
   }
 }

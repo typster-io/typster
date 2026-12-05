@@ -11,302 +11,302 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100 != 11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10||n%100>=20) ? 1 : 2);\n"
 
-#: lib/typster_web/components/core_components.ex:334
+#: lib/asler_web/components/core_components.ex:334
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Действия"
 
-#: lib/typster_web/components/core_components.ex:67
+#: lib/asler_web/components/core_components.ex:67
 #, elixir-autogen, elixir-format
 msgid "close"
 msgstr "закрыть"
 
-#: lib/typster_web/components/layouts.ex:183
+#: lib/asler_web/components/layouts.ex:181
 #, elixir-autogen, elixir-format
 msgid "app.connection_lost"
 msgstr "Связь прервалась — переподключаемся"
 
-#: lib/typster_web/components/layouts.ex:125
-#: lib/typster_web/live/user_live/confirmation.ex:57
-#: lib/typster_web/live/user_live/registration.ex:14
+#: lib/asler_web/components/layouts.ex:123
+#: lib/asler_web/live/user_live/confirmation.ex:57
+#: lib/asler_web/live/user_live/registration.ex:14
 #, elixir-autogen, elixir-format
 msgid "auth.log_in"
 msgstr "Войти"
 
-#: lib/typster_web/components/layouts.ex:113
-#: lib/typster_web/components/layouts.ex:121
-#: lib/typster_web/live/editor_live/index.html.heex:205
+#: lib/asler_web/components/layouts.ex:111
+#: lib/asler_web/components/layouts.ex:119
+#: lib/asler_web/live/editor_live/index.html.heex:213
 #, elixir-autogen, elixir-format
 msgid "auth.log_out"
 msgstr "Выйти"
 
-#: lib/typster_web/live/user_live/confirmation.ex:54
-#: lib/typster_web/live/user_live/confirmation.ex:64
-#: lib/typster_web/live/user_live/confirmation.ex:71
+#: lib/asler_web/live/user_live/confirmation.ex:54
+#: lib/asler_web/live/user_live/confirmation.ex:64
+#: lib/asler_web/live/user_live/confirmation.ex:71
 #, elixir-autogen, elixir-format
 msgid "auth.logging_in"
 msgstr "Вход…"
 
-#: lib/typster_web/components/layouts.ex:128
-#: lib/typster_web/live/user_live/login.ex:16
+#: lib/asler_web/components/layouts.ex:126
+#: lib/asler_web/live/user_live/login.ex:16
 #, elixir-autogen, elixir-format
 msgid "auth.sign_up"
 msgstr "Создать аккаунт"
 
-#: lib/typster_web/live/project_live/index.html.heex:212
+#: lib/asler_web/live/project_live/index.html.heex:212
 #, elixir-autogen, elixir-format
 msgid "common.cancel"
 msgstr "Не сейчас"
 
-#: lib/typster_web/live/project_live/show.html.heex:14
+#: lib/asler_web/live/project_live/show.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "common.created_date"
 msgstr "Создано %{date}"
 
-#: lib/typster_web/live/user_live/login.ex:43
-#: lib/typster_web/live/user_live/login.ex:69
-#: lib/typster_web/live/user_live/registration.ex:23
-#: lib/typster_web/live/user_live/settings.ex:67
-#: lib/typster_web/live/user_live/settings.ex:72
+#: lib/asler_web/live/user_live/login.ex:43
+#: lib/asler_web/live/user_live/login.ex:69
+#: lib/asler_web/live/user_live/registration.ex:23
+#: lib/asler_web/live/user_live/settings.ex:67
+#: lib/asler_web/live/user_live/settings.ex:72
 #, elixir-autogen, elixir-format
 msgid "common.email"
 msgstr "Email"
 
-#: lib/typster_web/live/project_live/index.html.heex:112
+#: lib/asler_web/live/project_live/index.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "common.open"
 msgstr "Открыть"
 
-#: lib/typster_web/live/user_live/login.ex:55
+#: lib/asler_web/live/user_live/login.ex:55
 #, elixir-autogen, elixir-format
 msgid "common.or"
 msgstr "или"
 
-#: lib/typster_web/live/user_live/login.ex:78
-#: lib/typster_web/live/user_live/settings.ex:112
+#: lib/asler_web/live/user_live/login.ex:78
+#: lib/asler_web/live/user_live/settings.ex:112
 #, elixir-autogen, elixir-format
 msgid "common.password"
 msgstr "Пароль"
 
-#: lib/typster_web/live/user_live/settings.ex:142
+#: lib/asler_web/live/user_live/settings.ex:142
 #, elixir-autogen, elixir-format
 msgid "common.saving"
 msgstr "Сохраняем…"
 
-#: lib/typster_web/live/user_live/confirmation.ex:37
+#: lib/asler_web/live/user_live/confirmation.ex:37
 #, elixir-autogen, elixir-format
 msgid "confirmation.confirm_once"
 msgstr "Подтвердить один раз"
 
-#: lib/typster_web/live/user_live/confirmation.ex:30
+#: lib/asler_web/live/user_live/confirmation.ex:30
 #, elixir-autogen, elixir-format
 msgid "confirmation.confirm_stay_logged_in"
 msgstr "Подтвердить и остаться в аккаунте"
 
-#: lib/typster_web/live/user_live/confirmation.ex:27
-#: lib/typster_web/live/user_live/confirmation.ex:34
+#: lib/asler_web/live/user_live/confirmation.ex:27
+#: lib/asler_web/live/user_live/confirmation.ex:34
 #, elixir-autogen, elixir-format
 msgid "confirmation.confirming"
 msgstr "Проверяем ссылку…"
 
-#: lib/typster_web/live/user_live/confirmation.ex:101
+#: lib/asler_web/live/user_live/confirmation.ex:101
 #, elixir-autogen, elixir-format
 msgid "confirmation.flash.invalid_magic_link"
 msgstr "Magic link недействителен или уже истек."
 
-#: lib/typster_web/live/user_live/confirmation.ex:67
+#: lib/asler_web/live/user_live/confirmation.ex:67
 #, elixir-autogen, elixir-format
 msgid "confirmation.keep_logged_in"
 msgstr "Остаться в аккаунте"
 
-#: lib/typster_web/live/user_live/confirmation.ex:74
+#: lib/asler_web/live/user_live/confirmation.ex:74
 #, elixir-autogen, elixir-format
 msgid "confirmation.log_in_once"
 msgstr "Войти один раз"
 
-#: lib/typster_web/live/user_live/confirmation.ex:84
+#: lib/asler_web/live/user_live/confirmation.ex:84
 #, elixir-autogen, elixir-format
 msgid "confirmation.password_tip"
 msgstr "После подтверждения можно включить вход по паролю в настройках."
 
-#: lib/typster_web/live/user_live/confirmation.ex:10
+#: lib/asler_web/live/user_live/confirmation.ex:10
 #, elixir-autogen, elixir-format
 msgid "confirmation.welcome"
 msgstr "С возвращением"
 
-#: lib/typster_web/live/editor_live/index.html.heex:118
+#: lib/asler_web/live/editor_live/index.html.heex:126
 #, elixir-autogen, elixir-format
 msgid "editor.compile"
 msgstr "Скомпилировать"
 
-#: lib/typster_web/live/editor_live/index.html.heex:727
-#: lib/typster_web/live/editor_live/index.html.heex:728
+#: lib/asler_web/live/editor_live/index.html.heex:740
+#: lib/asler_web/live/editor_live/index.html.heex:741
 #, elixir-autogen, elixir-format
 msgid "editor.download"
 msgstr "Скачать"
 
-#: lib/typster_web/live/editor_live/index.html.heex:255
+#: lib/asler_web/live/editor_live/index.html.heex:269
 #, elixir-autogen, elixir-format
 msgid "editor.files"
 msgstr "Файлы"
 
-#: lib/typster_web/live/editor_live/index.ex:928
+#: lib/asler_web/live/editor_live/index.ex:954
 #, elixir-autogen, elixir-format
 msgid "editor.flash.asset_upload_failed"
 msgstr "Ассет не загрузился."
 
-#: lib/typster_web/live/editor_live/index.ex:453
+#: lib/asler_web/live/editor_live/index.ex:448
 #, elixir-autogen, elixir-format
 msgid "editor.flash.binary_asset"
 msgstr "Бинарные ассеты нельзя открыть в редакторе."
 
-#: lib/typster_web/live/editor_live/index.ex:739
+#: lib/asler_web/live/editor_live/index.ex:765
 #, elixir-autogen, elixir-format
 msgid "editor.flash.create_failed"
 msgstr "Файл не удалось создать."
 
-#: lib/typster_web/live/editor_live/index.ex:582
-#: lib/typster_web/live/editor_live/index.ex:605
-#: lib/typster_web/live/editor_live/index.ex:875
-#: lib/typster_web/live/editor_live/index.ex:931
+#: lib/asler_web/live/editor_live/index.ex:607
+#: lib/asler_web/live/editor_live/index.ex:630
+#: lib/asler_web/live/editor_live/index.ex:901
+#: lib/asler_web/live/editor_live/index.ex:957
 #, elixir-autogen, elixir-format
 msgid "editor.flash.unsupported_file"
 msgstr "Неподдерживаемый формат файла."
 
-#: lib/typster_web/live/editor_live/index.html.heex:278
+#: lib/asler_web/live/editor_live/index.html.heex:292
 #, elixir-autogen
 msgid "editor.new_file"
 msgstr "Новый файл"
 
-#: lib/typster_web/live/editor_live/index.html.heex:542
+#: lib/asler_web/live/editor_live/index.html.heex:555
 #, elixir-autogen, elixir-format
 msgid "editor.no_file"
 msgstr "Файла нет"
 
-#: lib/typster_web/live/editor_live/index.html.heex:320
+#: lib/asler_web/live/editor_live/index.html.heex:334
 #, elixir-autogen, elixir-format
 msgid "editor.no_files"
 msgstr "Файлов пока нет"
 
-#: lib/typster_web/live/editor_live/index.html.heex:680
+#: lib/asler_web/live/editor_live/index.html.heex:693
 #, elixir-autogen, elixir-format
 msgid "editor.preview"
 msgstr "Превью"
 
-#: lib/typster_web/live/editor_live/index.html.heex:743
-#: lib/typster_web/live/shared_project_live.ex:412
+#: lib/asler_web/live/editor_live/index.html.heex:756
+#: lib/asler_web/live/shared_project_live.ex:412
 #, elixir-autogen, elixir-format
 msgid "editor.preview_placeholder"
 msgstr "Превью появится здесь, когда Typst все посчитает"
 
-#: lib/typster_web/live/editor_live/index.ex:816
+#: lib/asler_web/live/editor_live/index.ex:842
 #, elixir-autogen, elixir-format
 msgid "editor.status.error"
 msgstr "Ошибка"
 
-#: lib/typster_web/live/editor_live/index.ex:814
+#: lib/asler_web/live/editor_live/index.ex:840
 #, elixir-autogen, elixir-format
 msgid "editor.status.saved"
 msgstr "Сохранено"
 
-#: lib/typster_web/live/editor_live/index.ex:815
+#: lib/asler_web/live/editor_live/index.ex:841
 #, elixir-autogen, elixir-format
 msgid "editor.status.saving"
 msgstr "Сохраняем"
 
-#: lib/typster_web/components/layouts.ex:241
-#: lib/typster_web/live/editor_live/index.html.heex:190
+#: lib/asler_web/components/layouts.ex:239
+#: lib/asler_web/live/editor_live/index.html.heex:198
 #, elixir-autogen, elixir-format
 msgid "layout.theme.dark"
 msgstr "Темная тема"
 
-#: lib/typster_web/components/layouts.ex:233
-#: lib/typster_web/live/editor_live/index.html.heex:187
+#: lib/asler_web/components/layouts.ex:231
+#: lib/asler_web/live/editor_live/index.html.heex:195
 #, elixir-autogen, elixir-format
 msgid "layout.theme.light"
 msgstr "Светлая тема"
 
-#: lib/typster_web/components/layouts.ex:225
-#: lib/typster_web/live/editor_live/index.html.heex:193
+#: lib/asler_web/components/layouts.ex:223
+#: lib/asler_web/live/editor_live/index.html.heex:201
 #, elixir-autogen, elixir-format
 msgid "layout.theme.system"
 msgstr "Как в системе"
 
-#: lib/typster_web/components/layouts.ex:101
-#: lib/typster_web/live/editor_live/index.html.heex:147
+#: lib/asler_web/components/layouts.ex:99
+#: lib/asler_web/live/editor_live/index.html.heex:155
 #, elixir-autogen, elixir-format
 msgid "layout.theme.toggle"
 msgstr "Переключить тему"
 
-#: lib/typster_web/live/user_live/login.ex:51
+#: lib/asler_web/live/user_live/login.ex:51
 #, elixir-autogen, elixir-format
 msgid "login.email_link"
 msgstr "Отправить ссылку на email"
 
-#: lib/typster_web/live/user_live/login.ex:124
+#: lib/asler_web/live/user_live/login.ex:124
 #, elixir-autogen, elixir-format
 msgid "login.flash.instructions_sent"
 msgstr "Если email есть в системе, инструкции для входа уже в пути."
 
-#: lib/typster_web/live/user_live/login.ex:25
+#: lib/asler_web/live/user_live/login.ex:25
 #, elixir-autogen, elixir-format
 msgid "login.local_mail.active"
 msgstr "Локальная почта включена."
 
-#: lib/typster_web/live/user_live/login.ex:26
+#: lib/asler_web/live/user_live/login.ex:26
 #, elixir-autogen, elixir-format
 msgid "login.local_mail.mailbox"
 msgstr "почтовом ящике"
 
-#: lib/typster_web/live/user_live/login.ex:26
+#: lib/asler_web/live/user_live/login.ex:26
 #, elixir-autogen, elixir-format
 msgid "login.local_mail.view_sent"
 msgstr "Отправленные письма лежат в"
 
-#: lib/typster_web/live/user_live/login.ex:15
+#: lib/asler_web/live/user_live/login.ex:15
 #, elixir-autogen, elixir-format
 msgid "login.no_account"
 msgstr "Аккаунта еще нет?"
 
-#: lib/typster_web/live/user_live/login.ex:13
+#: lib/asler_web/live/user_live/login.ex:13
 #, elixir-autogen, elixir-format
 msgid "login.reauth"
 msgstr "Войдите еще раз, чтобы открыть важные настройки аккаунта."
 
-#: lib/typster_web/live/user_live/login.ex:92
+#: lib/asler_web/live/user_live/login.ex:92
 #, elixir-autogen, elixir-format
 msgid "login.session_only"
 msgstr "Только эта сессия"
 
-#: lib/typster_web/live/user_live/login.ex:89
+#: lib/asler_web/live/user_live/login.ex:89
 #, elixir-autogen, elixir-format
 msgid "login.stay_signed_in"
 msgstr "Остаться в системе"
 
-#: lib/typster_web/live/user_live/login.ex:10
+#: lib/asler_web/live/user_live/login.ex:10
 #, elixir-autogen, elixir-format
 msgid "login.title_prefix"
 msgstr "Войти в"
 
-#: lib/typster_web/components/layouts.ex:118
+#: lib/asler_web/components/layouts.ex:116
 #, elixir-autogen, elixir-format
 msgid "nav.my_projects"
 msgstr "Мои проекты"
 
-#: lib/typster_web/components/layouts.ex:169
-#: lib/typster_web/live/editor_live/index.html.heex:198
-#: lib/typster_web/live/project_live/show.html.heex:8
+#: lib/asler_web/components/layouts.ex:167
+#: lib/asler_web/live/editor_live/index.html.heex:206
+#: lib/asler_web/live/project_live/show.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "nav.projects"
 msgstr "Проекты"
 
-#: lib/typster_web/components/layouts.ex:171
-#: lib/typster_web/live/editor_live/index.html.heex:201
+#: lib/asler_web/components/layouts.ex:169
+#: lib/asler_web/live/editor_live/index.html.heex:209
 #, elixir-autogen, elixir-format
 msgid "nav.settings"
 msgstr "Настройки"
 
-#: lib/typster_web/live/project_live/show.html.heex:29
+#: lib/asler_web/live/project_live/show.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "project.entries.one"
 msgid_plural "project.entries.other"
@@ -314,32 +314,32 @@ msgstr[0] "%{count} запись"
 msgstr[1] "%{count} записи"
 msgstr[2] "%{count} записей"
 
-#: lib/typster_web/live/project_live/show.html.heex:55
+#: lib/asler_web/live/project_live/show.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "project.file.delete.confirm"
 msgstr "Удалить файл? Отката не будет."
 
-#: lib/typster_web/live/project_live/show.html.heex:57
+#: lib/asler_web/live/project_live/show.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "project.file.delete.label"
 msgstr "Удалить файл"
 
-#: lib/typster_web/live/project_live/show.html.heex:27
+#: lib/asler_web/live/project_live/show.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "project.files"
 msgstr "Файлы"
 
-#: lib/typster_web/live/project_live/show.html.heex:40
+#: lib/asler_web/live/project_live/show.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "project.files.empty"
 msgstr "Открой редактор, чтобы создать первый файл"
 
-#: lib/typster_web/live/project_live/show.html.heex:20
+#: lib/asler_web/live/project_live/show.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "project.open_editor"
 msgstr "Открыть редактор"
 
-#: lib/typster_web/live/project_live/index.html.heex:55
+#: lib/asler_web/live/project_live/index.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "projects.count.one"
 msgid_plural "projects.count.other"
@@ -347,347 +347,347 @@ msgstr[0] "%{count} проект"
 msgstr[1] "%{count} проекта"
 msgstr[2] "%{count} проектов"
 
-#: lib/typster_web/live/project_live/index.html.heex:215
+#: lib/asler_web/live/project_live/index.html.heex:215
 #, elixir-autogen, elixir-format
 msgid "projects.create"
 msgstr "Создать проект"
 
-#: lib/typster_web/live/project_live/index.html.heex:101
+#: lib/asler_web/live/project_live/index.html.heex:101
 #, elixir-autogen, elixir-format
 msgid "projects.delete.confirm"
 msgstr "Удалить проект? Отката не будет."
 
-#: lib/typster_web/live/project_live/index.html.heex:103
+#: lib/asler_web/live/project_live/index.html.heex:103
 #, elixir-autogen, elixir-format
 msgid "projects.delete.label"
 msgstr "Удалить проект"
 
-#: lib/typster_web/live/project_live/index.html.heex:189
+#: lib/asler_web/live/project_live/index.html.heex:189
 #, elixir-autogen, elixir-format
 msgid "projects.dialog.description"
 msgstr "Назови коротко, чтобы будущий ты сразу понял."
 
-#: lib/typster_web/live/project_live/index.html.heex:61
+#: lib/asler_web/live/project_live/index.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "projects.empty"
 msgstr "Проектов пока нет. Чистый лист, слегка подозрительно. Пора начать новый? 🤔"
 
-#: lib/typster_web/live/project_live/index.html.heex:10
+#: lib/asler_web/live/project_live/index.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "projects.index.subtitle"
 msgstr "Открой существующий проект или начни новый. Документ сам себя не соберет."
 
-#: lib/typster_web/live/project_live/index.ex:26
+#: lib/asler_web/live/project_live/index.ex:26
 #, elixir-autogen, elixir-format
 msgid "projects.index.title"
 msgstr "Проекты"
 
-#: lib/typster_web/live/project_live/index.html.heex:194
+#: lib/asler_web/live/project_live/index.html.heex:194
 #, elixir-autogen, elixir-format
 msgid "projects.name.label"
 msgstr "Название проекта"
 
-#: lib/typster_web/live/project_live/index.html.heex:199
+#: lib/asler_web/live/project_live/index.html.heex:199
 #, elixir-autogen, elixir-format
 msgid "projects.name.placeholder"
 msgstr "Диплом без паники"
 
-#: lib/typster_web/live/project_live/index.html.heex:17
-#: lib/typster_web/live/project_live/index.html.heex:188
+#: lib/asler_web/live/project_live/index.html.heex:17
+#: lib/asler_web/live/project_live/index.html.heex:188
 #, elixir-autogen, elixir-format
 msgid "projects.new"
 msgstr "Новый проект"
 
-#: lib/typster_web/live/project_live/index.html.heex:29
+#: lib/asler_web/live/project_live/index.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "projects.search.placeholder"
 msgstr "Найти проект"
 
-#: lib/typster_web/live/user_live/registration.ex:35
+#: lib/asler_web/live/user_live/registration.ex:35
 #, elixir-autogen, elixir-format
 msgid "registration.create_account"
 msgstr "Создать аккаунт"
 
-#: lib/typster_web/live/user_live/registration.ex:33
+#: lib/asler_web/live/user_live/registration.ex:33
 #, elixir-autogen, elixir-format
 msgid "registration.creating"
 msgstr "Собираем аккаунт…"
 
-#: lib/typster_web/live/user_live/registration.ex:68
+#: lib/asler_web/live/user_live/registration.ex:68
 #, elixir-autogen, elixir-format
 msgid "registration.flash.instructions_sent"
 msgstr "Письмо ушло на %{email}. Открой ссылку с почты, чтобы подтвердить аккаунт."
 
-#: lib/typster_web/live/user_live/registration.ex:13
+#: lib/asler_web/live/user_live/registration.ex:13
 #, elixir-autogen, elixir-format
 msgid "registration.have_account"
 msgstr "Аккаунт уже есть?"
 
-#: lib/typster_web/live/user_live/registration.ex:11
+#: lib/asler_web/live/user_live/registration.ex:11
 #, elixir-autogen, elixir-format
 msgid "registration.title_prefix"
 msgstr "Пиши с"
 
-#: lib/typster_web/live/user_live/settings.ex:159
+#: lib/asler_web/live/user_live/settings.ex:159
 #, elixir-autogen, elixir-format
 msgid "settings.danger.delete_account"
 msgstr "Удалить аккаунт"
 
-#: lib/typster_web/live/user_live/settings.ex:154
+#: lib/asler_web/live/user_live/settings.ex:154
 #, elixir-autogen, elixir-format
 msgid "settings.danger.description"
 msgstr "Аккаунт и все связанные проекты исчезнут НАВСЕГДА."
 
-#: lib/typster_web/live/user_live/settings.ex:152
+#: lib/asler_web/live/user_live/settings.ex:152
 #, elixir-autogen, elixir-format
 msgid "settings.danger.title"
 msgstr "Опасная зона"
 
-#: lib/typster_web/live/user_live/settings.ex:88
+#: lib/asler_web/live/user_live/settings.ex:88
 #, elixir-autogen, elixir-format
 msgid "settings.email.change"
 msgstr "Сменить email"
 
-#: lib/typster_web/live/user_live/settings.ex:86
+#: lib/asler_web/live/user_live/settings.ex:86
 #, elixir-autogen, elixir-format
 msgid "settings.email.changing"
 msgstr "Меняем…"
 
-#: lib/typster_web/live/user_live/settings.ex:68
+#: lib/asler_web/live/user_live/settings.ex:68
 #, elixir-autogen, elixir-format
 msgid "settings.email.description"
 msgstr "Нужен для входа и писем аккаунта. Скучно, но важно."
 
-#: lib/typster_web/live/user_live/settings.ex:189
+#: lib/asler_web/live/user_live/settings.ex:189
 #, elixir-autogen, elixir-format
 msgid "settings.flash.email_change_invalid"
 msgstr "Ссылка для смены email недействительна или уже истекла."
 
-#: lib/typster_web/live/user_live/settings.ex:250
+#: lib/asler_web/live/user_live/settings.ex:250
 #, elixir-autogen, elixir-format
 msgid "settings.flash.email_change_sent"
 msgstr "Ссылка для смены email ушла на новый адрес."
 
-#: lib/typster_web/live/user_live/settings.ex:186
+#: lib/asler_web/live/user_live/settings.ex:186
 #, elixir-autogen, elixir-format
 msgid "settings.flash.email_changed"
 msgstr "Email изменен."
 
-#: lib/typster_web/live/user_live/settings.ex:129
+#: lib/asler_web/live/user_live/settings.ex:129
 #, elixir-autogen, elixir-format
 msgid "settings.password.confirm_label"
 msgstr "Повторите новый пароль"
 
-#: lib/typster_web/live/user_live/settings.ex:114
+#: lib/asler_web/live/user_live/settings.ex:114
 #, elixir-autogen, elixir-format
 msgid "settings.password.description"
 msgstr "Перед сменой отправим письмо с подтверждением."
 
-#: lib/typster_web/live/user_live/settings.ex:119
+#: lib/asler_web/live/user_live/settings.ex:119
 #, elixir-autogen, elixir-format
 msgid "settings.password.new_label"
 msgstr "Новый пароль"
 
-#: lib/typster_web/live/user_live/settings.ex:144
+#: lib/asler_web/live/user_live/settings.ex:144
 #, elixir-autogen, elixir-format
 msgid "settings.password.save"
 msgstr "Сохранить пароль"
 
-#: lib/typster_web/live/user_live/settings.ex:18
+#: lib/asler_web/live/user_live/settings.ex:18
 #, elixir-autogen, elixir-format
 msgid "settings.subtitle"
 msgstr "Держите email и пароль в порядке. Будущий Вы оценит!"
 
-#: lib/typster_web/live/user_live/settings.ex:16
+#: lib/asler_web/live/user_live/settings.ex:16
 #, elixir-autogen, elixir-format
 msgid "settings.title"
 msgstr "Настройки аккаунта"
 
-#: lib/typster_web/live/editor_live/index.html.heex:108
-#: lib/typster_web/live/editor_live/index.html.heex:697
+#: lib/asler_web/live/editor_live/index.html.heex:116
+#: lib/asler_web/live/editor_live/index.html.heex:710
 #, elixir-autogen, elixir-format
 msgid "editor.compiled"
 msgstr "Готово"
 
-#: lib/typster_web/live/editor_live/index.html.heex:87
-#: lib/typster_web/live/editor_live/index.html.heex:693
+#: lib/asler_web/live/editor_live/index.html.heex:95
+#: lib/asler_web/live/editor_live/index.html.heex:706
 #, elixir-autogen, elixir-format
 msgid "editor.compiling"
 msgstr "Компиляция…"
 
-#: lib/typster_web/live/editor_live/index.html.heex:551
-#: lib/typster_web/live/editor_live/index.html.heex:552
+#: lib/asler_web/live/editor_live/index.html.heex:564
+#: lib/asler_web/live/editor_live/index.html.heex:565
 #, elixir-autogen, elixir-format
 msgid "editor.format.bold"
 msgstr "Полужирный"
 
-#: lib/typster_web/live/editor_live/index.html.heex:570
-#: lib/typster_web/live/editor_live/index.html.heex:571
+#: lib/asler_web/live/editor_live/index.html.heex:583
+#: lib/asler_web/live/editor_live/index.html.heex:584
 #, elixir-autogen, elixir-format
 msgid "editor.format.heading"
 msgstr "Заголовок"
 
-#: lib/typster_web/live/editor_live/index.html.heex:617
-#: lib/typster_web/live/editor_live/index.html.heex:618
+#: lib/asler_web/live/editor_live/index.html.heex:630
+#: lib/asler_web/live/editor_live/index.html.heex:631
 #, elixir-autogen, elixir-format
 msgid "editor.format.image"
 msgstr "Изображение"
 
-#: lib/typster_web/live/editor_live/index.html.heex:560
-#: lib/typster_web/live/editor_live/index.html.heex:561
+#: lib/asler_web/live/editor_live/index.html.heex:573
+#: lib/asler_web/live/editor_live/index.html.heex:574
 #, elixir-autogen, elixir-format
 msgid "editor.format.italic"
 msgstr "Курсив"
 
-#: lib/typster_web/live/editor_live/index.html.heex:598
-#: lib/typster_web/live/editor_live/index.html.heex:599
+#: lib/asler_web/live/editor_live/index.html.heex:611
+#: lib/asler_web/live/editor_live/index.html.heex:612
 #, elixir-autogen, elixir-format
 msgid "editor.format.link"
 msgstr "Ссылка"
 
-#: lib/typster_web/live/editor_live/index.html.heex:579
-#: lib/typster_web/live/editor_live/index.html.heex:580
+#: lib/asler_web/live/editor_live/index.html.heex:592
+#: lib/asler_web/live/editor_live/index.html.heex:593
 #, elixir-autogen, elixir-format
 msgid "editor.format.list"
 msgstr "Список"
 
-#: lib/typster_web/live/editor_live/index.html.heex:589
-#: lib/typster_web/live/editor_live/index.html.heex:590
+#: lib/asler_web/live/editor_live/index.html.heex:602
+#: lib/asler_web/live/editor_live/index.html.heex:603
 #, elixir-autogen, elixir-format
 msgid "editor.format.math"
 msgstr "Формула"
 
-#: lib/typster_web/live/editor_live/index.html.heex:607
-#: lib/typster_web/live/editor_live/index.html.heex:608
+#: lib/asler_web/live/editor_live/index.html.heex:620
+#: lib/asler_web/live/editor_live/index.html.heex:621
 #, elixir-autogen, elixir-format
 msgid "editor.format.table"
 msgstr "Таблица"
 
-#: lib/typster_web/live/editor_live/index.html.heex:458
+#: lib/asler_web/live/editor_live/index.html.heex:472
 #, elixir-autogen, elixir-format
 msgid "editor.outline"
 msgstr "Структура"
 
-#: lib/typster_web/live/editor_live/index.html.heex:469
+#: lib/asler_web/live/editor_live/index.html.heex:483
 #, elixir-autogen, elixir-format
 msgid "editor.outline_empty"
 msgstr "Здесь появятся заголовки"
 
-#: lib/typster_web/live/editor_live/index.html.heex:952
-#: lib/typster_web/live/editor_live/index.html.heex:960
-#: lib/typster_web/live/editor_live/index.html.heex:969
+#: lib/asler_web/live/editor_live/index.html.heex:971
+#: lib/asler_web/live/editor_live/index.html.heex:979
+#: lib/asler_web/live/editor_live/index.html.heex:988
 #, elixir-autogen, elixir-format
 msgid "editor.palette.compile"
 msgstr "Скомпилировать документ"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1024
-#: lib/typster_web/live/editor_live/index.html.heex:1032
-#: lib/typster_web/live/editor_live/index.html.heex:1041
+#: lib/asler_web/live/editor_live/index.html.heex:1043
+#: lib/asler_web/live/editor_live/index.html.heex:1051
+#: lib/asler_web/live/editor_live/index.html.heex:1060
 #, elixir-autogen, elixir-format
 msgid "editor.palette.equation"
 msgstr "Блок формулы"
 
-#: lib/typster_web/live/editor_live/index.html.heex:987
+#: lib/asler_web/live/editor_live/index.html.heex:1006
 #, elixir-autogen, elixir-format
 msgid "editor.palette.files"
 msgstr "Файлы"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1029
+#: lib/asler_web/live/editor_live/index.html.heex:1048
 #, elixir-autogen, elixir-format
 msgid "editor.palette.insert"
 msgstr "Вставить"
 
-#: lib/typster_web/live/editor_live/index.html.heex:944
+#: lib/asler_web/live/editor_live/index.html.heex:963
 #, elixir-autogen, elixir-format
 msgid "editor.palette.placeholder"
 msgstr "Введите команду или запрос…"
 
-#: lib/typster_web/live/editor_live/index.html.heex:953
-#: lib/typster_web/live/editor_live/index.html.heex:977
-#: lib/typster_web/live/editor_live/index.html.heex:983
+#: lib/asler_web/live/editor_live/index.html.heex:972
+#: lib/asler_web/live/editor_live/index.html.heex:996
+#: lib/asler_web/live/editor_live/index.html.heex:1002
 #, elixir-autogen, elixir-format
 msgid "editor.palette.settings"
 msgstr "Настройки"
 
-#: lib/typster_web/live/editor_live/index.html.heex:957
+#: lib/asler_web/live/editor_live/index.html.heex:976
 #, elixir-autogen, elixir-format
 msgid "editor.palette.suggested"
 msgstr "Рекомендуемые"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1025
-#: lib/typster_web/live/editor_live/index.html.heex:1044
-#: lib/typster_web/live/editor_live/index.html.heex:1053
+#: lib/asler_web/live/editor_live/index.html.heex:1044
+#: lib/asler_web/live/editor_live/index.html.heex:1063
+#: lib/asler_web/live/editor_live/index.html.heex:1072
 #, elixir-autogen, elixir-format
 msgid "editor.palette.table"
 msgstr "Таблица"
 
-#: lib/typster_web/live/editor_live/index.html.heex:688
+#: lib/asler_web/live/editor_live/index.html.heex:701
 #, elixir-autogen, elixir-format
 msgid "editor.preview_failed"
 msgstr "Ошибка сборки"
 
-#: lib/typster_web/live/editor_live/index.html.heex:719
+#: lib/asler_web/live/editor_live/index.html.heex:732
 #, elixir-autogen, elixir-format
 msgid "editor.refresh"
 msgstr "Перекомпилировать"
 
-#: lib/typster_web/live/editor_live/index.html.heex:79
-#: lib/typster_web/live/editor_live/index.html.heex:81
+#: lib/asler_web/live/editor_live/index.html.heex:87
+#: lib/asler_web/live/editor_live/index.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "editor.share"
 msgstr "Поделиться"
 
-#: lib/typster_web/live/editor_live/index.html.heex:702
+#: lib/asler_web/live/editor_live/index.html.heex:715
 #, elixir-autogen, elixir-format
 msgid "editor.status_ready"
 msgstr "Готов"
 
-#: lib/typster_web/live/editor_live/index.html.heex:711
+#: lib/asler_web/live/editor_live/index.html.heex:724
 #, elixir-autogen, elixir-format
 msgid "editor.zoom_in"
 msgstr "Увеличить"
 
-#: lib/typster_web/live/editor_live/index.html.heex:707
+#: lib/asler_web/live/editor_live/index.html.heex:720
 #, elixir-autogen, elixir-format
 msgid "editor.zoom_out"
 msgstr "Уменьшить"
 
-#: lib/typster_web/live/user_live/settings.ex:38
+#: lib/asler_web/live/user_live/settings.ex:38
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.accent"
 msgstr "Акцент"
 
-#: lib/typster_web/live/user_live/settings.ex:39
+#: lib/asler_web/live/user_live/settings.ex:39
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.accent_hint"
 msgstr "Используется в кнопках, ссылках и выделениях."
 
-#: lib/typster_web/live/user_live/settings.ex:220
+#: lib/asler_web/live/user_live/settings.ex:220
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.accent_invalid"
 msgstr "Такой акцент недоступен."
 
-#: lib/typster_web/live/user_live/settings.ex:26
+#: lib/asler_web/live/user_live/settings.ex:26
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.description"
-msgstr "Как выглядит Typster, пока вы пишете."
+msgstr "Как выглядит Asler, пока вы пишете."
 
-#: lib/typster_web/live/user_live/settings.ex:31
+#: lib/asler_web/live/user_live/settings.ex:31
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.theme"
 msgstr "Тема"
 
-#: lib/typster_web/live/user_live/settings.ex:32
+#: lib/asler_web/live/user_live/settings.ex:32
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.theme_hint"
 msgstr "Светлая, тёмная или как в системе."
 
-#: lib/typster_web/live/user_live/settings.ex:25
+#: lib/asler_web/live/user_live/settings.ex:25
 #, elixir-autogen, elixir-format
 msgid "settings.appearance.title"
 msgstr "Внешний вид"
 
-#: lib/typster_web/live/project_live/index.ex:207
+#: lib/asler_web/live/project_live/index.ex:207
 #, elixir-autogen, elixir-format
 msgid "1 day ago"
 msgid_plural "%{count} days ago"
@@ -695,7 +695,7 @@ msgstr[0] "%{count} день назад"
 msgstr[1] "%{count} дня назад"
 msgstr[2] "%{count} дней назад"
 
-#: lib/typster_web/live/project_live/index.html.heex:79
+#: lib/asler_web/live/project_live/index.html.heex:79
 #, elixir-autogen, elixir-format
 msgid "1 file"
 msgid_plural "%{count} files"
@@ -703,7 +703,7 @@ msgstr[0] "%{count} файл"
 msgstr[1] "%{count} файла"
 msgstr[2] "%{count} файлов"
 
-#: lib/typster_web/live/project_live/index.ex:206
+#: lib/asler_web/live/project_live/index.ex:206
 #, elixir-autogen, elixir-format
 msgid "1 hour ago"
 msgid_plural "%{count} hours ago"
@@ -711,7 +711,7 @@ msgstr[0] "%{count} час назад"
 msgstr[1] "%{count} часа назад"
 msgstr[2] "%{count} часов назад"
 
-#: lib/typster_web/live/project_live/index.ex:205
+#: lib/asler_web/live/project_live/index.ex:205
 #, elixir-autogen, elixir-format
 msgid "1 minute ago"
 msgid_plural "%{count} minutes ago"
@@ -719,1362 +719,1362 @@ msgstr[0] "%{count} минуту назад"
 msgstr[1] "%{count} минуты назад"
 msgstr[2] "%{count} минут назад"
 
-#: lib/typster_web/live/project_live/index.html.heex:38
+#: lib/asler_web/live/project_live/index.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "projects.filter.all"
 msgstr "Все"
 
-#: lib/typster_web/live/project_live/index.html.heex:41
+#: lib/asler_web/live/project_live/index.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "projects.filter.archive"
 msgstr "Архив"
 
-#: lib/typster_web/live/project_live/index.html.heex:39
+#: lib/asler_web/live/project_live/index.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "projects.filter.recent"
 msgstr "Недавние"
 
-#: lib/typster_web/live/project_live/index.html.heex:40
+#: lib/asler_web/live/project_live/index.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "projects.filter.starred"
 msgstr "Избранные"
 
-#: lib/typster_web/live/project_live/index.html.heex:8
+#: lib/asler_web/live/project_live/index.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "projects.heading_accent"
 msgstr "проекты"
 
-#: lib/typster_web/live/project_live/index.html.heex:7
+#: lib/asler_web/live/project_live/index.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "projects.heading_lead"
 msgstr "Ваши"
 
-#: lib/typster_web/live/project_live/index.html.heex:128
+#: lib/asler_web/live/project_live/index.html.heex:128
 #, elixir-autogen, elixir-format
 msgid "projects.import.soon"
 msgstr "Импорт скоро появится"
 
-#: lib/typster_web/live/project_live/index.html.heex:134
+#: lib/asler_web/live/project_live/index.html.heex:134
 #, elixir-autogen, elixir-format
 msgid "projects.import.sub"
 msgstr "Перетащите или вставьте ссылку на GitHub"
 
-#: lib/typster_web/live/project_live/index.html.heex:133
+#: lib/asler_web/live/project_live/index.html.heex:133
 #, elixir-autogen, elixir-format
 msgid "projects.import.title"
 msgstr "Импорт .zip или git-репозитория"
 
-#: lib/typster_web/live/project_live/index.html.heex:79
+#: lib/asler_web/live/project_live/index.html.heex:79
 #, elixir-autogen, elixir-format
 msgid "projects.row.edited"
 msgstr "Изменён"
 
-#: lib/typster_web/live/project_live/index.html.heex:91
-#: lib/typster_web/live/project_live/index.html.heex:92
+#: lib/asler_web/live/project_live/index.html.heex:91
+#: lib/asler_web/live/project_live/index.html.heex:92
 #, elixir-autogen, elixir-format
 msgid "projects.star_soon"
 msgstr "Избранное скоро появится"
 
-#: lib/typster_web/live/project_live/index.html.heex:124
+#: lib/asler_web/live/project_live/index.html.heex:124
 #, elixir-autogen, elixir-format
 msgid "projects.template.sub"
 msgstr "IEEE, диссертация, резюме, счёт, слайды"
 
-#: lib/typster_web/live/project_live/index.html.heex:123
+#: lib/asler_web/live/project_live/index.html.heex:123
 #, elixir-autogen, elixir-format
 msgid "projects.template.title"
 msgstr "Начать с шаблона"
 
-#: lib/typster_web/live/project_live/index.ex:204
+#: lib/asler_web/live/project_live/index.ex:204
 #, elixir-autogen, elixir-format
 msgid "time.just_now"
 msgstr "только что"
 
-#: lib/typster_web/components/layouts.ex:62
+#: lib/asler_web/components/layouts.ex:62
 #, elixir-autogen, elixir-format
 msgid "auth.oauth.github"
 msgstr "Войти через GitHub"
 
-#: lib/typster_web/components/layouts.ex:54
+#: lib/asler_web/components/layouts.ex:54
 #, elixir-autogen, elixir-format
 msgid "auth.oauth.google"
 msgstr "Войти через Google"
 
-#: lib/typster_web/components/layouts.ex:65
+#: lib/asler_web/components/layouts.ex:65
 #, elixir-autogen, elixir-format
 msgid "auth.oauth.or_email"
 msgstr "или по почте"
 
-#: lib/typster_web/components/layouts.ex:52
-#: lib/typster_web/components/layouts.ex:60
+#: lib/asler_web/components/layouts.ex:52
+#: lib/asler_web/components/layouts.ex:60
 #, elixir-autogen, elixir-format
 msgid "auth.oauth.soon"
 msgstr "Вход через соцсети скоро появится"
 
-#: lib/typster_web/live/editor_live/index.html.heex:663
+#: lib/asler_web/live/editor_live/index.html.heex:676
 #, elixir-autogen, elixir-format
 msgid "editor.empty.new_file"
 msgstr "Новый файл"
 
-#: lib/typster_web/live/editor_live/index.html.heex:671
+#: lib/asler_web/live/editor_live/index.html.heex:684
 #, elixir-autogen, elixir-format
 msgid "editor.empty.open_template"
 msgstr "Открыть шаблон"
 
-#: lib/typster_web/live/editor_live/index.html.heex:660
+#: lib/asler_web/live/editor_live/index.html.heex:673
 #, elixir-autogen, elixir-format
 msgid "editor.empty.sub"
 msgstr "Выберите файл в дереве слева или начните новый документ."
 
-#: lib/typster_web/live/editor_live/index.html.heex:669
+#: lib/asler_web/live/editor_live/index.html.heex:682
 #, elixir-autogen, elixir-format
 msgid "editor.empty.template_soon"
 msgstr "Шаблоны скоро появятся"
 
-#: lib/typster_web/live/editor_live/index.html.heex:658
+#: lib/asler_web/live/editor_live/index.html.heex:671
 #, elixir-autogen, elixir-format
 msgid "editor.empty.title_accent"
 msgstr "страница"
 
-#: lib/typster_web/live/editor_live/index.html.heex:657
+#: lib/asler_web/live/editor_live/index.html.heex:670
 #, elixir-autogen, elixir-format
 msgid "editor.empty.title_lead"
 msgstr "Чистая"
 
-#: lib/typster_web/live/editor_live/index.html.heex:627
-#: lib/typster_web/live/editor_live/index.html.heex:628
+#: lib/asler_web/live/editor_live/index.html.heex:640
+#: lib/asler_web/live/editor_live/index.html.heex:641
 #, elixir-autogen, elixir-format
 msgid "editor.find"
 msgstr "Поиск и замена"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:240
-#: lib/typster_web/controllers/page_html/home.html.heex:251
+#: lib/asler_web/controllers/page_html/home.html.heex:240
+#: lib/asler_web/controllers/page_html/home.html.heex:251
 #, elixir-autogen, elixir-format
 msgid "landing.badge.later"
 msgstr "Позже"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:207
-#: lib/typster_web/controllers/page_html/home.html.heex:218
-#: lib/typster_web/controllers/page_html/home.html.heex:229
+#: lib/asler_web/controllers/page_html/home.html.heex:207
+#: lib/asler_web/controllers/page_html/home.html.heex:218
+#: lib/asler_web/controllers/page_html/home.html.heex:229
 #, elixir-autogen, elixir-format
 msgid "landing.badge.soon"
 msgstr "Скоро"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:317
+#: lib/asler_web/controllers/page_html/home.html.heex:317
 #, elixir-autogen, elixir-format
 msgid "landing.cta.button"
 msgstr "Создать бесплатный аккаунт"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:314
+#: lib/asler_web/controllers/page_html/home.html.heex:314
 #, elixir-autogen, elixir-format
 msgid "landing.cta.h"
-msgstr "Хватит воевать с редактором. Станьте <em>Typster</em>'ом."
+msgstr "Хватит воевать с редактором. Станьте <em>Asler</em>'ом."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:315
+#: lib/asler_web/controllers/page_html/home.html.heex:315
 #, elixir-autogen, elixir-format
 msgid "landing.cta.sub"
 msgstr "2 400 авторов уже залипли. Бесплатно навсегда, без карты."
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:142
+#: lib/asler_web/controllers/page_html/demo.html.heex:142
 #, elixir-autogen, elixir-format
 msgid "landing.demo.cv.pdf.edu"
 msgstr "Бакалавр информатики, MIT, 2019"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:139
+#: lib/asler_web/controllers/page_html/demo.html.heex:139
 #, elixir-autogen, elixir-format
 msgid "landing.demo.cv.pdf.exp"
 msgstr "<b>Старший инженер</b> — Acme Corp <span style=\"color:#71717a;font-size:9pt\">2022–н. в.</span><br />• Возглавил переписывание бэкенда, снизил p99 на 60%<br />• Нанял и вырастил команду до 8 инженеров"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:141
+#: lib/asler_web/controllers/page_html/demo.html.heex:141
 #, elixir-autogen, elixir-format
 msgid "landing.demo.cv.pdf.h_edu"
 msgstr "Образование"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:137
+#: lib/asler_web/controllers/page_html/demo.html.heex:137
 #, elixir-autogen, elixir-format
 msgid "landing.demo.cv.pdf.h_exp"
 msgstr "Опыт"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:116
+#: lib/asler_web/controllers/page_html/demo.html.heex:116
 #, elixir-autogen, elixir-format
 msgid "landing.demo.cv.src.dates"
 msgstr "// 2022 – н. в."
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:130
+#: lib/asler_web/controllers/page_html/demo.html.heex:130
 #, elixir-autogen, elixir-format
 msgid "landing.demo.cv.src.edu"
 msgstr "Бакалавр информатики, MIT, 2019"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:126
+#: lib/asler_web/controllers/page_html/demo.html.heex:126
 #, elixir-autogen, elixir-format
 msgid "landing.demo.cv.src.h_edu"
 msgstr "== Образование"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:109
+#: lib/asler_web/controllers/page_html/demo.html.heex:109
 #, elixir-autogen, elixir-format
 msgid "landing.demo.cv.src.h_exp"
 msgstr "== Опыт"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:119
+#: lib/asler_web/controllers/page_html/demo.html.heex:119
 #, elixir-autogen, elixir-format
 msgid "landing.demo.cv.src.li1"
 msgstr "- Возглавил переписывание бэкенда, снизил p99 на 60%"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:122
+#: lib/asler_web/controllers/page_html/demo.html.heex:122
 #, elixir-autogen, elixir-format
 msgid "landing.demo.cv.src.li2"
 msgstr "- Нанял и вырастил команду до 8 инженеров"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:113
+#: lib/asler_web/controllers/page_html/demo.html.heex:113
 #, elixir-autogen, elixir-format
 msgid "landing.demo.cv.src.role"
 msgstr "Старший инженер"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:113
+#: lib/asler_web/controllers/page_html/demo.html.heex:113
 #, elixir-autogen, elixir-format
 msgid "landing.demo.cv.src.role_co"
 msgstr " — Acme Corp"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:3
+#: lib/asler_web/controllers/page_html/demo.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "landing.demo.eyebrow"
 msgstr "Посмотрите в деле"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:5
+#: lib/asler_web/controllers/page_html/demo.html.heex:5
 #, elixir-autogen, elixir-format
 msgid "landing.demo.h"
-msgstr "Статьи, резюме, отчёты, счета — Typster справится со всем."
+msgstr "Статьи, резюме, отчёты, счета — Asler справится со всем."
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:243
+#: lib/asler_web/controllers/page_html/demo.html.heex:243
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.pdf.date"
 msgstr "30 апреля 2026"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:245
+#: lib/asler_web/controllers/page_html/demo.html.heex:245
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.pdf.fromto"
 msgstr "<b>От:</b> Jane Smith Consulting<br /><b>Кому:</b> Acme Corp"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:242
+#: lib/asler_web/controllers/page_html/demo.html.heex:242
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.pdf.h1"
 msgstr "Счёт №042"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:254
+#: lib/asler_web/controllers/page_html/demo.html.heex:254
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.pdf.r1"
 msgstr "Дизайн"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:259
+#: lib/asler_web/controllers/page_html/demo.html.heex:259
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.pdf.r2"
 msgstr "Разработка"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:251
+#: lib/asler_web/controllers/page_html/demo.html.heex:251
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.pdf.th_amount"
 msgstr "Сумма"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:249
+#: lib/asler_web/controllers/page_html/demo.html.heex:249
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.pdf.th_desc"
 msgstr "Описание"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:250
+#: lib/asler_web/controllers/page_html/demo.html.heex:250
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.pdf.th_qty"
 msgstr "Кол-во"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:265
+#: lib/asler_web/controllers/page_html/demo.html.heex:265
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.pdf.total"
 msgstr "Итого: $3 360"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:219
+#: lib/asler_web/controllers/page_html/demo.html.heex:219
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.src.date"
 msgstr "Дата:"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:213
+#: lib/asler_web/controllers/page_html/demo.html.heex:213
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.src.from"
 msgstr "От:"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:213
+#: lib/asler_web/controllers/page_html/demo.html.heex:213
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.src.from_v"
 msgstr " Jane Smith Consulting"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:209
+#: lib/asler_web/controllers/page_html/demo.html.heex:209
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.src.h1"
 msgstr "= Счёт №042"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:216
+#: lib/asler_web/controllers/page_html/demo.html.heex:216
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.src.to"
 msgstr "Кому:"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:216
+#: lib/asler_web/controllers/page_html/demo.html.heex:216
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.src.to_v"
 msgstr " Acme Corp"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:237
+#: lib/asler_web/controllers/page_html/demo.html.heex:237
 #, elixir-autogen, elixir-format
 msgid "landing.demo.invoice.src.total"
 msgstr "Итого: $3 360"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:194
+#: lib/asler_web/controllers/page_html/demo.html.heex:194
 #, elixir-autogen, elixir-format
 msgid "landing.demo.paper.pdf.abstract"
 msgstr "<b>Аннотация.</b> Мы предлагаем новую архитектуру, основанную исключительно на механизмах внимания и полностью отказывающуюся от рекуррентности. Эксперименты на двух задачах машинного перевода показывают её превосходство по качеству."
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:196
+#: lib/asler_web/controllers/page_html/demo.html.heex:196
 #, elixir-autogen, elixir-format
 msgid "landing.demo.paper.pdf.h_intro"
 msgstr "1. Введение"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:198
+#: lib/asler_web/controllers/page_html/demo.html.heex:198
 #, elixir-autogen, elixir-format
 msgid "landing.demo.paper.pdf.intro"
 msgstr "Рекуррентные модели долго доминировали в задачах преобразования последовательностей. Transformer допускает значительно большую параллелизацию."
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:163
+#: lib/asler_web/controllers/page_html/demo.html.heex:163
 #, elixir-autogen, elixir-format
 msgid "landing.demo.paper.src.abstract"
 msgstr "Аннотация"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:177
+#: lib/asler_web/controllers/page_html/demo.html.heex:177
 #, elixir-autogen, elixir-format
 msgid "landing.demo.paper.src.h_intro"
 msgstr "== 1. Введение"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:167
+#: lib/asler_web/controllers/page_html/demo.html.heex:167
 #, elixir-autogen, elixir-format
 msgid "landing.demo.paper.src.p1"
 msgstr "Мы предлагаем новую архитектуру,"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:170
+#: lib/asler_web/controllers/page_html/demo.html.heex:170
 #, elixir-autogen, elixir-format
 msgid "landing.demo.paper.src.p2"
 msgstr "основанную исключительно на механизмах внимания"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:173
+#: lib/asler_web/controllers/page_html/demo.html.heex:173
 #, elixir-autogen, elixir-format
 msgid "landing.demo.paper.src.p3"
 msgstr "и полностью отказывающуюся от рекуррентности."
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:181
+#: lib/asler_web/controllers/page_html/demo.html.heex:181
 #, elixir-autogen, elixir-format
 msgid "landing.demo.paper.src.p4"
 msgstr "Рекуррентные модели долго доминировали в"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:184
+#: lib/asler_web/controllers/page_html/demo.html.heex:184
 #, elixir-autogen, elixir-format
 msgid "landing.demo.paper.src.p5a"
 msgstr "задачах преобразования последовательностей "
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:71
+#: lib/asler_web/controllers/page_html/demo.html.heex:71
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.pdf.date"
 msgstr "30 апреля 2026"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:70
+#: lib/asler_web/controllers/page_html/demo.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.pdf.h1"
 msgstr "Отчёт за II кв. 2026"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:72
+#: lib/asler_web/controllers/page_html/demo.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.pdf.h2"
 msgstr "Краткое резюме"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:74
+#: lib/asler_web/controllers/page_html/demo.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.pdf.h3"
 msgstr "Метрики"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:73
+#: lib/asler_web/controllers/page_html/demo.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.pdf.summary"
 msgstr "Выручка выросла на <b>34%</b> год к году. Отток остался ниже 3%."
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:77
+#: lib/asler_web/controllers/page_html/demo.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.pdf.th_metric"
 msgstr "Метрика"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:78
+#: lib/asler_web/controllers/page_html/demo.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.pdf.th_value"
 msgstr "Значение"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:85
+#: lib/asler_web/controllers/page_html/demo.html.heex:85
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.pdf.users"
 msgstr "Пользователи"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:34
+#: lib/asler_web/controllers/page_html/demo.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.src.h1"
 msgstr "= Отчёт за II кв. 2026"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:41
+#: lib/asler_web/controllers/page_html/demo.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.src.h2"
 msgstr "== Краткое резюме"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:52
+#: lib/asler_web/controllers/page_html/demo.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.src.h3"
 msgstr "== Метрики"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:45
+#: lib/asler_web/controllers/page_html/demo.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.src.p1a"
 msgstr "Выручка выросла на "
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:45
+#: lib/asler_web/controllers/page_html/demo.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.src.p1b"
 msgstr " год к году."
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:48
+#: lib/asler_web/controllers/page_html/demo.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "landing.demo.report.src.p2"
 msgstr "Отток остался ниже 3%."
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:12
+#: lib/asler_web/controllers/page_html/demo.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "landing.demo.tab.cv"
 msgstr "CV / Резюме"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:18
+#: lib/asler_web/controllers/page_html/demo.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "landing.demo.tab.invoice"
 msgstr "Счёт"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:15
+#: lib/asler_web/controllers/page_html/demo.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "landing.demo.tab.paper"
 msgstr "Научная статья"
 
-#: lib/typster_web/controllers/page_html/demo.html.heex:9
+#: lib/asler_web/controllers/page_html/demo.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "landing.demo.tab.report"
 msgstr "Квартальный отчёт"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:273
+#: lib/asler_web/controllers/page_html/home.html.heex:273
 #, elixir-autogen, elixir-format
 msgid "landing.faq.a1"
-msgstr "Не-а. Typster работает в браузере; компилятор Typst встроен в наш edge-рантайм. Откройте вкладку и пишите."
+msgstr "Не-а. Asler работает в браузере; компилятор Typst встроен в наш edge-рантайм. Откройте вкладку и пишите."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:279
+#: lib/asler_web/controllers/page_html/home.html.heex:279
 #, elixir-autogen, elixir-format
 msgid "landing.faq.a2"
-msgstr "Если LaTeX вас устраивает — оставайтесь. У Typst проще синтаксис, сборка за миллисекунды, и он не мешает. Typster — редактор, который это раскрывает."
+msgstr "Если LaTeX вас устраивает — оставайтесь. У Typst проще синтаксис, сборка за миллисекунды, и он не мешает. Asler — редактор, который это раскрывает."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:287
+#: lib/asler_web/controllers/page_html/home.html.heex:287
 #, elixir-autogen, elixir-format
 msgid "landing.faq.a3"
 msgstr "Да. Многофайловые проекты, ссылки (<code>.bib</code>), свои шрифты, побайтово стабильная сборка и шаблон вашей кафедры — всё поддерживается."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:293
+#: lib/asler_web/controllers/page_html/home.html.heex:293
 #, elixir-autogen, elixir-format
 msgid "landing.faq.a4"
-msgstr "Да — загрузите TTF или OTF в проект либо вставьте ссылку на Google Fonts, и Typster сам их подгрузит. В любом случае ваши шрифты участвуют в каждой сборке, без подмен."
+msgstr "Да — загрузите TTF или OTF в проект либо вставьте ссылку на Google Fonts, и Asler сам их подгрузит. В любом случае ваши шрифты участвуют в каждой сборке, без подмен."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:299
+#: lib/asler_web/controllers/page_html/home.html.heex:299
 #, elixir-autogen, elixir-format
 msgid "landing.faq.a5"
 msgstr "В планах. А пока веб-приложение управляется с клавиатуры и работает офлайн после загрузки — большинство не замечает разницы."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:305
+#: lib/asler_web/controllers/page_html/home.html.heex:305
 #, elixir-autogen, elixir-format
 msgid "landing.faq.a6"
 msgstr "Проекты приватны по умолчанию. Доступ открывается по желанию и отзывается — для каждого проекта и каждой ссылки."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:267
+#: lib/asler_web/controllers/page_html/home.html.heex:267
 #, elixir-autogen, elixir-format
 msgid "landing.faq.eyebrow"
 msgstr "Вопросы и ответы"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:268
+#: lib/asler_web/controllers/page_html/home.html.heex:268
 #, elixir-autogen, elixir-format
 msgid "landing.faq.h"
 msgstr "Отвечаем на вопросы."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:271
+#: lib/asler_web/controllers/page_html/home.html.heex:271
 #, elixir-autogen, elixir-format
 msgid "landing.faq.q1"
 msgstr "Нужно ли что-то устанавливать?"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:277
+#: lib/asler_web/controllers/page_html/home.html.heex:277
 #, elixir-autogen, elixir-format
 msgid "landing.faq.q2"
 msgstr "Почему не Overleaf?"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:284
+#: lib/asler_web/controllers/page_html/home.html.heex:284
 #, elixir-autogen, elixir-format
 msgid "landing.faq.q3"
-msgstr "Подойдёт ли Typster для диссертации?"
+msgstr "Подойдёт ли Asler для диссертации?"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:291
+#: lib/asler_web/controllers/page_html/home.html.heex:291
 #, elixir-autogen, elixir-format
 msgid "landing.faq.q4"
 msgstr "Можно ли использовать свои шрифты?"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:297
+#: lib/asler_web/controllers/page_html/home.html.heex:297
 #, elixir-autogen, elixir-format
 msgid "landing.faq.q5"
 msgstr "Есть ли десктопное приложение?"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:303
+#: lib/asler_web/controllers/page_html/home.html.heex:303
 #, elixir-autogen, elixir-format
 msgid "landing.faq.q6"
 msgstr "Мои документы приватны?"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:86
+#: lib/asler_web/controllers/page_html/home.html.heex:86
 #, elixir-autogen, elixir-format
 msgid "landing.feat.cloud.body"
 msgstr "Автосохранение и автосинхронизация. Откройте любой проект на любом устройстве ровно там, где остановились."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:84
+#: lib/asler_web/controllers/page_html/home.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "landing.feat.cloud.title"
 msgstr "Облачные проекты"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:68
+#: lib/asler_web/controllers/page_html/home.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "landing.feat.compile.body"
 msgstr "Компиляция Typst на edge. Сохранили → видите PDF ещё до того, как отпустили ⌘S."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:66
+#: lib/asler_web/controllers/page_html/home.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "landing.feat.compile.title"
 msgstr "Сборка за миллисекунды"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:98
+#: lib/asler_web/controllers/page_html/home.html.heex:98
 #, elixir-autogen, elixir-format
 msgid "landing.feat.fonts.body"
-msgstr "Загрузите TTF/OTF в проект. Typster читает их при каждой сборке — точно как задумано, без подмен."
+msgstr "Загрузите TTF/OTF в проект. Asler читает их при каждой сборке — точно как задумано, без подмен."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:96
+#: lib/asler_web/controllers/page_html/home.html.heex:96
 #, elixir-autogen, elixir-format
 msgid "landing.feat.fonts.title"
 msgstr "Свои шрифты"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:74
+#: lib/asler_web/controllers/page_html/home.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "landing.feat.keyboard.body"
 msgstr "Любое действие — за ⌘⇧P. Сохранить, найти, переключить, поделиться — руки остаются на основном ряду."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:72
+#: lib/asler_web/controllers/page_html/home.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "landing.feat.keyboard.title"
 msgstr "Сначала клавиатура"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:80
+#: lib/asler_web/controllers/page_html/home.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "landing.feat.layout.body"
-msgstr "Файлы · исходник · предпросмотр — всё на экране. Настройте размеры один раз — Typster запомнит их к следующему открытию проекта."
+msgstr "Файлы · исходник · предпросмотр — всё на экране. Настройте размеры один раз — Asler запомнит их к следующему открытию проекта."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:78
+#: lib/asler_web/controllers/page_html/home.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "landing.feat.layout.title"
 msgstr "Живая раскладка из трёх панелей"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:92
+#: lib/asler_web/controllers/page_html/home.html.heex:92
 #, elixir-autogen, elixir-format
 msgid "landing.feat.share.body"
 msgstr "Отправьте ссылку только для чтения. Получатели откроют PDF в браузере, без регистрации."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:90
+#: lib/asler_web/controllers/page_html/home.html.heex:90
 #, elixir-autogen, elixir-format
 msgid "landing.feat.share.title"
 msgstr "Ссылки для обмена"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:59
+#: lib/asler_web/controllers/page_html/home.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "landing.features.eyebrow"
-msgstr "Почему Typster"
+msgstr "Почему Asler"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:60
+#: lib/asler_web/controllers/page_html/home.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "landing.features.h"
 msgstr "Создан для авторов, которым важен результат."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:62
+#: lib/asler_web/controllers/page_html/home.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "landing.features.sub"
 msgstr "Вся строгость LaTeX. Без ада с пакетами. Без ожидания."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:348
+#: lib/asler_web/controllers/page_html/home.html.heex:348
 #, elixir-autogen, elixir-format
 msgid "landing.foot.about"
 msgstr "О нас"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:349
+#: lib/asler_web/controllers/page_html/home.html.heex:349
 #, elixir-autogen, elixir-format
 msgid "landing.foot.blog"
 msgstr "Блог"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:336
+#: lib/asler_web/controllers/page_html/home.html.heex:336
 #, elixir-autogen, elixir-format
 msgid "landing.foot.changelog"
 msgstr "История изменений"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:347
+#: lib/asler_web/controllers/page_html/home.html.heex:347
 #, elixir-autogen, elixir-format
 msgid "landing.foot.company"
 msgstr "Компания"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:350
+#: lib/asler_web/controllers/page_html/home.html.heex:350
 #, elixir-autogen, elixir-format
 msgid "landing.foot.contact"
 msgstr "Контакты"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:356
+#: lib/asler_web/controllers/page_html/home.html.heex:356
 #, elixir-autogen, elixir-format
 msgid "landing.foot.copyright"
-msgstr "© 2026 Typster. Исходный код доступен по лицензии Typster NC-SA."
+msgstr "© 2026 Asler. Исходный код доступен по лицензии Asler NC-SA."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:341
+#: lib/asler_web/controllers/page_html/home.html.heex:341
 #, elixir-autogen, elixir-format
 msgid "landing.foot.docs"
 msgstr "Документация"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:334
+#: lib/asler_web/controllers/page_html/home.html.heex:334
 #, elixir-autogen, elixir-format
 msgid "landing.foot.features"
 msgstr "Возможности"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:342
+#: lib/asler_web/controllers/page_html/home.html.heex:342
 #, elixir-autogen, elixir-format
 msgid "landing.foot.guide"
 msgstr "Гид по Typst"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:357
+#: lib/asler_web/controllers/page_html/home.html.heex:357
 #, elixir-autogen, elixir-format
 msgid "landing.foot.madewith"
 msgstr "Сделано с Typst, Phoenix и заботой."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:335
+#: lib/asler_web/controllers/page_html/home.html.heex:335
 #, elixir-autogen, elixir-format
 msgid "landing.foot.pricing"
 msgstr "Цены"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:351
+#: lib/asler_web/controllers/page_html/home.html.heex:351
 #, elixir-autogen, elixir-format
 msgid "landing.foot.privacy"
 msgstr "Конфиденциальность"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:333
+#: lib/asler_web/controllers/page_html/home.html.heex:333
 #, elixir-autogen, elixir-format
 msgid "landing.foot.product"
 msgstr "Продукт"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:340
+#: lib/asler_web/controllers/page_html/home.html.heex:340
 #, elixir-autogen, elixir-format
 msgid "landing.foot.resources"
 msgstr "Ресурсы"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:337
+#: lib/asler_web/controllers/page_html/home.html.heex:337
 #, elixir-autogen, elixir-format
 msgid "landing.foot.roadmap"
 msgstr "Планы"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:344
+#: lib/asler_web/controllers/page_html/home.html.heex:344
 #, elixir-autogen, elixir-format
 msgid "landing.foot.status"
 msgstr "Статус"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:329
+#: lib/asler_web/controllers/page_html/home.html.heex:329
 #, elixir-autogen, elixir-format
 msgid "landing.foot.tagline"
 msgstr "Редактор Typst для текстов, которые попадают в цель.<br />Делается у всех на виду. Публичный код."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:343
+#: lib/asler_web/controllers/page_html/home.html.heex:343
 #, elixir-autogen, elixir-format
 msgid "landing.foot.templates"
 msgstr "Шаблоны"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:3
+#: lib/asler_web/controllers/page_html/hero.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "landing.hero.badge"
 msgstr "v1.0 · Публичная бета"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:14
+#: lib/asler_web/controllers/page_html/hero.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "landing.hero.cta_github"
 msgstr "Звезду на GitHub"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:11
+#: lib/asler_web/controllers/page_html/hero.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "landing.hero.cta_primary"
 msgstr "Начать писать — бесплатно"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:17
+#: lib/asler_web/controllers/page_html/hero.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "landing.hero.fine"
 msgstr "Без карты · 3 бесплатных проекта · 100 МБ хранилища"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:106
+#: lib/asler_web/controllers/page_html/hero.html.heex:106
 #, elixir-autogen, elixir-format
 msgid "landing.hero.pdf.date"
 msgstr "30 апреля 2026"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:105
+#: lib/asler_web/controllers/page_html/hero.html.heex:105
 #, elixir-autogen, elixir-format
 msgid "landing.hero.pdf.h1"
 msgstr "Квартальный отчёт"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:111
+#: lib/asler_web/controllers/page_html/hero.html.heex:111
 #, elixir-autogen, elixir-format
 msgid "landing.hero.pdf.h2_highlights"
 msgstr "Главное"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:107
+#: lib/asler_web/controllers/page_html/hero.html.heex:107
 #, elixir-autogen, elixir-format
 msgid "landing.hero.pdf.h2_summary"
 msgstr "Сводка"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:113
+#: lib/asler_web/controllers/page_html/hero.html.heex:113
 #, elixir-autogen, elixir-format
 msgid "landing.hero.pdf.highlights"
 msgstr "• Редактор из трёх панелей с живым предпросмотром<br />• Вход по волшебной ссылке<br />• Командная палитра под клавиатуру<br />• Облачные проекты и автосохранение"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:109
+#: lib/asler_web/controllers/page_html/hero.html.heex:109
 #, elixir-autogen, elixir-format
 msgid "landing.hero.pdf.summary"
-msgstr "В этом квартале <b>Typster</b> запустил первую публичную бету. Мы выросли до <i>2 400 пользователей в неделю</i> и обработали более 18 тыс. задач компиляции."
+msgstr "В этом квартале <b>Asler</b> запустил первую публичную бету. Мы выросли до <i>2 400 пользователей в неделю</i> и обработали более 18 тыс. задач компиляции."
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:56
+#: lib/asler_web/controllers/page_html/hero.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.comment"
 msgstr "// main.typ — квартальный отчёт"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:66
+#: lib/asler_web/controllers/page_html/hero.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.h1"
 msgstr "= Квартальный отчёт"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:90
+#: lib/asler_web/controllers/page_html/hero.html.heex:90
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.h2_highlights"
 msgstr "== Главное"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:73
+#: lib/asler_web/controllers/page_html/hero.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.h2_summary"
 msgstr "== Сводка"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:94
+#: lib/asler_web/controllers/page_html/hero.html.heex:94
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.li1"
 msgstr "- Редактор из трёх панелей"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:97
+#: lib/asler_web/controllers/page_html/hero.html.heex:97
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.li2"
 msgstr "- Живой предпросмотр"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:100
+#: lib/asler_web/controllers/page_html/hero.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.li3"
 msgstr "- Вход по волшебной ссылке"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:77
+#: lib/asler_web/controllers/page_html/hero.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p1a"
 msgstr "В этом квартале "
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:77
+#: lib/asler_web/controllers/page_html/hero.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p1b"
 msgstr " запустил"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:80
+#: lib/asler_web/controllers/page_html/hero.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p2"
 msgstr "первую публичную бету. Мы выросли"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:83
+#: lib/asler_web/controllers/page_html/hero.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p3a"
 msgstr "до "
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:83
+#: lib/asler_web/controllers/page_html/hero.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p3b"
 msgstr " и"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:83
+#: lib/asler_web/controllers/page_html/hero.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p3em"
 msgstr "_2 400 пользователей в неделю_"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:86
+#: lib/asler_web/controllers/page_html/hero.html.heex:86
 #, elixir-autogen, elixir-format
 msgid "landing.hero.src.p4"
 msgstr "обработали 18 тыс. задач компиляции."
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:7
+#: lib/asler_web/controllers/page_html/hero.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "landing.hero.sub"
 msgstr "Три панели, живой предпросмотр, каждая команда на сочетании клавиш. Залипайте в текст, пишите на Typst и собирайте PDF за миллисекунды."
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:5
+#: lib/asler_web/controllers/page_html/hero.html.heex:5
 #, elixir-autogen, elixir-format
 msgid "landing.hero.title"
-msgstr "Пишите на Typst.<br /><em>Typster</em> сделает остальное."
+msgstr "Пишите на Typst.<br /><em>Asler</em> сделает остальное."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:42
+#: lib/asler_web/controllers/page_html/home.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "landing.hiw.compile.desc"
 msgstr "Нажмите сохранить. Предпросмотр обновится рядом с исходником — собирается на edge, обычно ещё до того, как вы отпустите ⌘S."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:40
+#: lib/asler_web/controllers/page_html/home.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "landing.hiw.compile.title"
 msgstr "Собирайте"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:28
+#: lib/asler_web/controllers/page_html/home.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "landing.hiw.eyebrow"
 msgstr "Как это работает"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:29
+#: lib/asler_web/controllers/page_html/home.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "landing.hiw.h"
 msgstr "От идеи до PDF за секунды."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:49
+#: lib/asler_web/controllers/page_html/home.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "landing.hiw.share.desc"
 msgstr "Скачайте PDF или скопируйте ссылку только для чтения. Получатели откроют её в браузере — без регистрации."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:47
+#: lib/asler_web/controllers/page_html/home.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "landing.hiw.share.title"
 msgstr "Делитесь"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:35
+#: lib/asler_web/controllers/page_html/home.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "landing.hiw.write.desc"
-msgstr "Откройте Typster. Печатайте на Typst. Ничего не нужно устанавливать, настраивать или нянчить — только чистый файл и ваши идеи."
+msgstr "Откройте Asler. Печатайте на Typst. Ничего не нужно устанавливать, настраивать или нянчить — только чистый файл и ваши идеи."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:33
+#: lib/asler_web/controllers/page_html/home.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "landing.hiw.write.title"
 msgstr "Пишите"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:140
+#: lib/asler_web/controllers/page_html/home.html.heex:140
 #, elixir-autogen, elixir-format
 msgid "landing.kb.closefile"
 msgstr "Закрыть файл"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:107
+#: lib/asler_web/controllers/page_html/home.html.heex:107
 #, elixir-autogen, elixir-format
 msgid "landing.kb.eyebrow"
 msgstr "Сначала клавиатура"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:108
+#: lib/asler_web/controllers/page_html/home.html.heex:108
 #, elixir-autogen, elixir-format
 msgid "landing.kb.h"
 msgstr "Реже трогайте мышь."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:136
+#: lib/asler_web/controllers/page_html/home.html.heex:136
 #, elixir-autogen, elixir-format
 msgid "landing.kb.newfile"
 msgstr "Новый файл"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:118
+#: lib/asler_web/controllers/page_html/home.html.heex:118
 #, elixir-autogen, elixir-format
 msgid "landing.kb.palette"
 msgstr "Командная палитра"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:128
+#: lib/asler_web/controllers/page_html/home.html.heex:128
 #, elixir-autogen, elixir-format
 msgid "landing.kb.preview"
 msgstr "Предпросмотр"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:114
+#: lib/asler_web/controllers/page_html/home.html.heex:114
 #, elixir-autogen, elixir-format
 msgid "landing.kb.save"
 msgstr "Сохранить документ"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:132
+#: lib/asler_web/controllers/page_html/home.html.heex:132
 #, elixir-autogen, elixir-format
 msgid "landing.kb.search"
 msgstr "Поиск в файле"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:124
+#: lib/asler_web/controllers/page_html/home.html.heex:124
 #, elixir-autogen, elixir-format
 msgid "landing.kb.sidebar"
 msgstr "Боковая панель"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:110
+#: lib/asler_web/controllers/page_html/home.html.heex:110
 #, elixir-autogen, elixir-format
 msgid "landing.kb.sub"
-msgstr "Любая команда Typster — в двух нажатиях. Для тех, кто мыслит горячими клавишами."
+msgstr "Любая команда Asler — в двух нажатиях. Для тех, кто мыслит горячими клавишами."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:144
+#: lib/asler_web/controllers/page_html/home.html.heex:144
 #, elixir-autogen, elixir-format
 msgid "landing.kb.switch"
 msgstr "Переключиться на файл 1–9"
 
-#: lib/typster_web/components/layouts/marketing.html.heex:8
+#: lib/asler_web/components/layouts/marketing.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "landing.meta.title"
-msgstr "Typster — редактор Typst для текстов, которые попадают в цель"
+msgstr "Asler — редактор Typst для текстов, которые попадают в цель"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:49
+#: lib/asler_web/controllers/page_html/hero.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "landing.mock.assets"
 msgstr "Ресурсы"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:28
+#: lib/asler_web/controllers/page_html/hero.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "landing.mock.autosaved"
 msgstr "Автосохранение"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:31
+#: lib/asler_web/controllers/page_html/hero.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "landing.mock.compiled"
 msgstr "Собрано"
 
-#: lib/typster_web/controllers/page_html/hero.html.heex:36
+#: lib/asler_web/controllers/page_html/hero.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "landing.mock.files"
 msgstr "Файлы"
 
-#: lib/typster_web/components/layouts/marketing.html.heex:76
+#: lib/asler_web/components/layouts/marketing.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "landing.nav.docs"
 msgstr "Документация"
 
-#: lib/typster_web/components/layouts/marketing.html.heex:75
+#: lib/asler_web/components/layouts/marketing.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "landing.nav.faq"
 msgstr "Вопросы"
 
-#: lib/typster_web/components/layouts/marketing.html.heex:73
+#: lib/asler_web/components/layouts/marketing.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "landing.nav.features"
 msgstr "Возможности"
 
-#: lib/typster_web/components/layouts/marketing.html.heex:74
+#: lib/asler_web/components/layouts/marketing.html.heex:74
 #, elixir-autogen, elixir-format
 msgid "landing.nav.pricing"
 msgstr "Цены"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:3
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.eyebrow"
 msgstr "Цены"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:18
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.free.cta"
 msgstr "Начать бесплатно"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:11
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.free.desc"
 msgstr "Всё необходимое, чтобы начать писать."
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:21
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.free.f1"
 msgstr "3 проекта"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:22
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.free.f2"
 msgstr "100 МБ хранилища ресурсов"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:23
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.free.f3"
 msgstr "Публичные ссылки для обмена"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:24
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.free.f4"
 msgstr "Поддержка сообщества"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:10
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.free.name"
 msgstr "Бесплатный"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:12
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.free.period"
 msgstr "навсегда"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:4
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.h"
 msgstr "Простые тарифы. Без сюрпризов."
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:28
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.popular"
 msgstr "Самый популярный"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:39
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.cta"
 msgstr "Попробовать Pro бесплатно"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:31
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.desc"
 msgstr "Для тех, кто пишет постоянно — безлимит проектов, свои шрифты, приватный обмен."
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:42
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.f1"
 msgstr "Безлимит проектов"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:43
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.f2"
 msgstr "5 ГБ хранилища ресурсов"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:44
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.f3"
 msgstr "Приватные ссылки для обмена"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:45
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.f4"
 msgstr "Свои шрифты"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:46
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.f5"
 msgstr "Поддержка по почте"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:29
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.name"
 msgstr "Pro"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:33
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.pro.period"
 msgstr "в месяц"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:6
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.sub"
 msgstr "Бесплатного хватает большинству. Pro и Team открываются, когда перерастёте его."
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:60
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.cta"
 msgstr "Связаться с отделом продаж"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:51
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.desc"
 msgstr "Для организаций, выпускающих документы в больших объёмах."
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:63
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.f1"
 msgstr "Всё из Pro"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:64
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.f2"
 msgstr "Общие рабочие пространства"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:65
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.f3"
 msgstr "SSO + журнал аудита"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:66
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.f4"
 msgstr "Приоритетная поддержка"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:67
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.f5"
 msgstr "SLA 99,9%"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:50
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.name"
 msgstr "Команда"
 
-#: lib/typster_web/controllers/page_html/pricing_section.html.heex:53
+#: lib/asler_web/controllers/page_html/pricing_section.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "landing.pricing.team.period"
 msgstr "за место / мес"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:233
+#: lib/asler_web/controllers/page_html/home.html.heex:233
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.ai.body"
 msgstr "Черновики разделов, подсказки по ссылкам и рефакторинг с учётом Typst. Включается по желанию для каждого проекта — ваш черновик остаётся вашим."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:227
+#: lib/asler_web/controllers/page_html/home.html.heex:227
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.ai.title"
 msgstr "ИИ-помощник в письме"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:211
+#: lib/asler_web/controllers/page_html/home.html.heex:211
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.collab.body"
 msgstr "Общая панель редактирования с соавторами. Курсоры, выделения и комментарии прямо в тексте — тот же клавиатурный поток, но вдвоём."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:205
+#: lib/asler_web/controllers/page_html/home.html.heex:205
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.collab.title"
 msgstr "Совместная работа в реальном времени"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:197
+#: lib/asler_web/controllers/page_html/home.html.heex:197
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.eyebrow"
 msgstr "В планах"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:198
+#: lib/asler_web/controllers/page_html/home.html.heex:198
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.h"
-msgstr "Куда движется <em>Typster</em>."
+msgstr "Куда движется <em>Asler</em>."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:244
+#: lib/asler_web/controllers/page_html/home.html.heex:244
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.source.body"
-msgstr "Бросьте набор markdown, PDF статьи или папку с заметками. Typster соберёт каркас проекта Typst — главы, ссылки, вёрстку — полностью в вашем владении."
+msgstr "Бросьте набор markdown, PDF статьи или папку с заметками. Asler соберёт каркас проекта Typst — главы, ссылки, вёрстку — полностью в вашем владении."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:238
+#: lib/asler_web/controllers/page_html/home.html.heex:238
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.source.title"
 msgstr "Проект из исходников"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:200
+#: lib/asler_web/controllers/page_html/home.html.heex:200
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.sub"
 msgstr "Уже в работе; выйдет в ближайшие кварталы. Делаем открыто — без пустых обещаний."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:255
+#: lib/asler_web/controllers/page_html/home.html.heex:255
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.wysiwyg.body"
 msgstr "Переключитесь в режим готового вида, чтобы печатать, форматировать и расставлять рисунки без разметки. Вернитесь к исходнику, когда дело дойдёт до серьёзной математики."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:249
+#: lib/asler_web/controllers/page_html/home.html.heex:249
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.wysiwyg.title"
 msgstr "Режим WYSIWYG"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:222
+#: lib/asler_web/controllers/page_html/home.html.heex:222
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.zotero.body"
 msgstr "Подключите библиотеку Zotero к любому проекту. Ссылайтесь по горячей клавише, импортируйте <code>.bib</code> автоматически, ссылки всегда синхронны — больше не нужно вставлять ключи вручную."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:216
+#: lib/asler_web/controllers/page_html/home.html.heex:216
 #, elixir-autogen, elixir-format
 msgid "landing.roadmap.zotero.title"
 msgstr "Синхронизация с Zotero"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:20
+#: lib/asler_web/controllers/page_html/home.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "landing.stats.browser"
 msgstr "В браузере. Всегда."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:12
+#: lib/asler_web/controllers/page_html/home.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "landing.stats.pdfs"
 msgstr "PDF собрано за неделю"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:16
+#: lib/asler_web/controllers/page_html/home.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "landing.stats.save"
 msgstr "От сохранения до PDF"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:8
+#: lib/asler_web/controllers/page_html/home.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "landing.stats.weekly"
-msgstr "Typster'ов пишут каждую неделю"
+msgstr "пользователей пишут в Asler каждую неделю"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:163
+#: lib/asler_web/controllers/page_html/home.html.heex:163
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.academic.body"
 msgstr "Многоколоночная вёрстка, ссылки, математические формулы и библиография — точно как требуют журналы."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:161
+#: lib/asler_web/controllers/page_html/home.html.heex:161
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.academic.title"
 msgstr "Научные статьи"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:169
+#: lib/asler_web/controllers/page_html/home.html.heex:169
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.cv.body"
 msgstr "Идеальные одностраничники. Обновили один раз — всё перестроилось без борьбы со стилями Word."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:167
+#: lib/asler_web/controllers/page_html/home.html.heex:167
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.cv.title"
 msgstr "Резюме и CV"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:157
+#: lib/asler_web/controllers/page_html/home.html.heex:157
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.eyebrow"
 msgstr "Сценарии"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:158
+#: lib/asler_web/controllers/page_html/home.html.heex:158
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.h"
-msgstr "Что бы вы ни писали, <em>Typster</em> подойдёт."
+msgstr "Что бы вы ни писали, <em>Asler</em> подойдёт."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:181
+#: lib/asler_web/controllers/page_html/home.html.heex:181
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.invoices.body"
-msgstr "Фирменные документы из структурированных данных. Typster держит все счета единообразными — без графического редактора."
+msgstr "Фирменные документы из структурированных данных. Asler держит все счета единообразными — без графического редактора."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:179
+#: lib/asler_web/controllers/page_html/home.html.heex:179
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.invoices.title"
 msgstr "Счета и договоры"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:187
+#: lib/asler_web/controllers/page_html/home.html.heex:187
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.notes.body"
 msgstr "Материалы с обилием формул, не похожие на Word '97. PDF за секунды."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:185
+#: lib/asler_web/controllers/page_html/home.html.heex:185
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.notes.title"
 msgstr "Конспекты лекций"
 
-#: lib/typster_web/controllers/page_html/home.html.heex:175
+#: lib/asler_web/controllers/page_html/home.html.heex:175
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.reports.body"
 msgstr "Таблицы, блоки кода, перекрёстные ссылки и исходник под контролем версий. Никакого расхождения PDF."
 
-#: lib/typster_web/controllers/page_html/home.html.heex:173
+#: lib/asler_web/controllers/page_html/home.html.heex:173
 #, elixir-autogen, elixir-format
 msgid "landing.usecase.reports.title"
 msgstr "Технические отчёты"
 
-#: lib/typster_web/file_tree.ex:12
+#: lib/asler_web/file_tree.ex:12
 #, elixir-autogen, elixir-format
 msgid "editor.view.flat"
 msgstr "Плоско"
 
-#: lib/typster_web/live/editor_live/index.html.heex:296
+#: lib/asler_web/live/editor_live/index.html.heex:310
 #, elixir-autogen, elixir-format
 msgid "editor.view.flat_desc"
 msgstr "Полные пути"
 
-#: lib/typster_web/live/editor_live/index.html.heex:296
+#: lib/asler_web/live/editor_live/index.html.heex:310
 #, elixir-autogen, elixir-format
 msgid "editor.view.flat_label"
 msgstr "Плоско"
 
-#: lib/typster_web/live/editor_live/index.html.heex:261
+#: lib/asler_web/live/editor_live/index.html.heex:275
 #, elixir-autogen, elixir-format
 msgid "editor.view.label"
 msgstr "Вид списка файлов"
 
-#: lib/typster_web/file_tree.ex:11
+#: lib/asler_web/file_tree.ex:11
 #, elixir-autogen, elixir-format
 msgid "editor.view.smart"
 msgstr "Свёрнуто"
 
-#: lib/typster_web/live/editor_live/index.html.heex:295
+#: lib/asler_web/live/editor_live/index.html.heex:309
 #, elixir-autogen, elixir-format
 msgid "editor.view.smart_desc"
 msgstr "Папки с одним файлом — в строку"
 
-#: lib/typster_web/live/editor_live/index.html.heex:294
+#: lib/asler_web/live/editor_live/index.html.heex:308
 #, elixir-autogen, elixir-format
 msgid "editor.view.smart_label"
 msgstr "Умное сворачивание"
 
-#: lib/typster_web/file_tree.ex:13
-#: lib/typster_web/live/editor_live/index.html.heex:293
+#: lib/asler_web/file_tree.ex:13
+#: lib/asler_web/live/editor_live/index.html.heex:307
 #, elixir-autogen, elixir-format
 msgid "editor.view.tree"
 msgstr "Дерево"
 
-#: lib/typster_web/live/editor_live/index.html.heex:293
+#: lib/asler_web/live/editor_live/index.html.heex:307
 #, elixir-autogen, elixir-format
 msgid "editor.view.tree_desc"
 msgstr "Сворачиваемые папки"
 
-#: lib/typster_web/live/editor_live/index.html.heex:373
+#: lib/asler_web/live/editor_live/index.html.heex:387
 #, elixir-autogen, elixir-format
 msgid "editor.newfile.append_hint"
 msgstr "Добавится по нажатию Enter"
 
-#: lib/typster_web/live/editor_live/index.html.heex:360
+#: lib/asler_web/live/editor_live/index.html.heex:374
 #, elixir-autogen, elixir-format
 msgid "editor.newfile.placeholder"
 msgstr "имя файла"
 
-#: lib/typster_web/live/editor_live/index.ex:547
-#: lib/typster_web/live/editor_live/index.ex:593
-#: lib/typster_web/live/editor_live/index.ex:738
+#: lib/asler_web/live/editor_live/index.ex:572
+#: lib/asler_web/live/editor_live/index.ex:618
+#: lib/asler_web/live/editor_live/index.ex:764
 #, elixir-autogen, elixir-format
 msgid "editor.flash.file_exists"
 msgstr "Файл с таким путём уже существует — выбери другое имя."
 
-#: lib/typster_web/live/editor_live/index.html.heex:62
+#: lib/asler_web/live/editor_live/index.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "editor.command_open"
 msgstr "Открыть палитру команд"
 
-#: lib/typster_web/live/editor_live/index.ex:708
+#: lib/asler_web/live/editor_live/index.ex:733
 #, elixir-autogen, elixir-format
 msgid "editor.flash.asset_deleted"
 msgstr "Ассет удалён."
 
-#: lib/typster_web/live/editor_live/index.ex:664
+#: lib/asler_web/live/editor_live/index.ex:689
 #, elixir-autogen, elixir-format
 msgid "editor.flash.file_deleted"
 msgstr "Файл удалён."
 
-#: lib/typster_web/live/editor_live/index.html.heex:237
+#: lib/asler_web/live/editor_live/index.html.heex:251
 #, elixir-autogen, elixir-format
 msgid "editor.pinned"
 msgstr "Закреплённые"
 
-#: lib/typster_web/file_tree.ex:343
+#: lib/asler_web/file_tree.ex:343
 #, elixir-autogen, elixir-format
 msgid "editor.tree.delete"
 msgstr "Удалить файл"
 
-#: lib/typster_web/file_tree.ex:342
+#: lib/asler_web/file_tree.ex:342
 #, elixir-autogen, elixir-format
 msgid "editor.tree.delete_confirm"
 msgstr "Удалить этот файл? Это нельзя отменить."
 
-#: lib/typster_web/file_tree.ex:327
+#: lib/asler_web/file_tree.ex:327
 #, elixir-autogen, elixir-format
 msgid "editor.tree.pin"
 msgstr "Закрепить файл"
 
-#: lib/typster_web/file_tree.ex:313
-#: lib/typster_web/live/editor_live/index.html.heex:522
+#: lib/asler_web/file_tree.ex:313
+#: lib/asler_web/live/editor_live/index.html.heex:535
 #, elixir-autogen, elixir-format
 msgid "editor.tree.pinned"
 msgstr "Закреплён"
 
-#: lib/typster_web/file_tree.ex:326
+#: lib/asler_web/file_tree.ex:326
 #, elixir-autogen, elixir-format
 msgid "editor.tree.unpin"
 msgstr "Открепить файл"
 
-#: lib/typster_web/live/editor_live/index.html.heex:464
+#: lib/asler_web/live/editor_live/index.html.heex:478
 #, elixir-autogen, elixir-format
 msgid "%{count} section"
 msgid_plural "%{count} sections"
@@ -2082,35 +2082,35 @@ msgstr[0] "%{count} раздел"
 msgstr[1] "%{count} раздела"
 msgstr[2] "%{count} разделов"
 
-#: lib/typster_web/live/editor_live/index.html.heex:270
+#: lib/asler_web/live/editor_live/index.html.heex:284
 #, elixir-autogen, elixir-format
 msgid "editor.new_folder"
 msgstr "Новая папка"
 
-#: lib/typster_web/live/editor_live/index.html.heex:359
+#: lib/asler_web/live/editor_live/index.html.heex:373
 #, elixir-autogen, elixir-format
 msgid "editor.newfolder.placeholder"
 msgstr "имя папки"
 
-#: lib/typster_web/live/editor_live/index.html.heex:34
+#: lib/asler_web/live/editor_live/index.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "editor.breadcrumb"
 msgstr "Хлебные крошки"
 
-#: lib/typster_web/live/editor_live/index.html.heex:535
+#: lib/asler_web/live/editor_live/index.html.heex:548
 #, elixir-autogen, elixir-format
 msgid "editor.tab.close"
 msgstr "Закрыть вкладку"
 
-#: lib/typster_web/live/editor_live/index.ex:849
+#: lib/asler_web/live/editor_live/index.ex:875
 #, elixir-autogen, elixir-format
 msgid "editor.flash.dropped_added"
 msgstr "Добавлено в проект."
 
-#: lib/typster_web/file_tree.ex:306
-#: lib/typster_web/live/editor_live/index.ex:1390
-#: lib/typster_web/live/editor_live/index.html.heex:686
-#: lib/typster_web/live/editor_live/index.html.heex:917
+#: lib/asler_web/file_tree.ex:306
+#: lib/asler_web/live/editor_live/index.ex:1457
+#: lib/asler_web/live/editor_live/index.html.heex:699
+#: lib/asler_web/live/editor_live/index.html.heex:936
 #, elixir-autogen, elixir-format
 msgid "%{count} error"
 msgid_plural "%{count} errors"
@@ -2118,7 +2118,7 @@ msgstr[0] "%{count} ошибка"
 msgstr[1] "%{count} ошибки"
 msgstr[2] "%{count} ошибок"
 
-#: lib/typster_web/live/editor_live/index.ex:1392
+#: lib/asler_web/live/editor_live/index.ex:1459
 #, elixir-autogen, elixir-format
 msgid "%{count} warning"
 msgid_plural "%{count} warnings"
@@ -2126,879 +2126,874 @@ msgstr[0] "%{count} предупреждение"
 msgstr[1] "%{count} предупреждения"
 msgstr[2] "%{count} предупреждений"
 
-#: lib/typster_web/live/editor_live/index.ex:1396
+#: lib/asler_web/live/editor_live/index.ex:1463
 #, elixir-autogen, elixir-format
 msgid "editor.compile_failed"
 msgstr "Ошибка компиляции"
 
-#: lib/typster_web/live/editor_live/index.html.heex:800
+#: lib/asler_web/live/editor_live/index.html.heex:817
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.clear"
 msgstr "Очистить лог"
 
-#: lib/typster_web/live/editor_live/index.html.heex:806
+#: lib/asler_web/live/editor_live/index.html.heex:823
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.close"
 msgstr "Закрыть панель"
 
-#: lib/typster_web/live/editor_live/index.html.heex:782
+#: lib/asler_web/live/editor_live/index.html.heex:799
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.jump_first"
 msgstr "К первой"
 
-#: lib/typster_web/live/editor_live/index.html.heex:757
-#: lib/typster_web/live/editor_live/index.html.heex:919
+#: lib/asler_web/live/editor_live/index.html.heex:770
+#: lib/asler_web/live/editor_live/index.html.heex:938
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.log"
 msgstr "Лог компиляции"
 
-#: lib/typster_web/live/editor_live/index.html.heex:814
+#: lib/asler_web/live/editor_live/index.html.heex:831
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.log_empty"
 msgstr "Пока нет компиляций"
 
-#: lib/typster_web/live/editor_live/index.html.heex:827
+#: lib/asler_web/live/editor_live/index.html.heex:844
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.no_problems"
 msgstr "Нет проблем"
 
-#: lib/typster_web/live/editor_live/index.html.heex:766
+#: lib/asler_web/live/editor_live/index.html.heex:779
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.problems"
 msgstr "Проблемы"
 
-#: lib/typster_web/live/editor_live/index.html.heex:910
+#: lib/asler_web/live/editor_live/index.html.heex:929
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.toggle"
 msgstr "Показать панель компиляции"
 
-#: lib/typster_web/live/editor_live/index.html.heex:787
+#: lib/asler_web/live/editor_live/index.html.heex:804
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.delay_off"
 msgstr "Выкл"
 
-#: lib/typster_web/live/editor_live/index.html.heex:785
+#: lib/asler_web/live/editor_live/index.html.heex:802
 #, elixir-autogen, elixir-format
 msgid "editor.drawer.recompile"
 msgstr "Перекомпиляция через"
 
-#: lib/typster_web/live/editor_live/index.ex:971
+#: lib/asler_web/live/editor_live/index.ex:997
 #, elixir-autogen, elixir-format
 msgid "editor.flash.file_moved"
 msgstr "Файл перемещён."
 
-#: lib/typster_web/live/editor_live/index.ex:958
+#: lib/asler_web/live/editor_live/index.ex:984
 #, elixir-autogen, elixir-format
 msgid "editor.flash.move_conflict"
 msgstr "Там уже лежит файл с таким именем."
 
-#: lib/typster_web/live/editor_live/index.html.heex:168
+#: lib/asler_web/live/editor_live/index.html.heex:176
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.account"
 msgstr "Аккаунт"
 
-#: lib/typster_web/live/editor_live/index.html.heex:184
+#: lib/asler_web/live/editor_live/index.html.heex:192
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.appearance"
 msgstr "Оформление"
 
-#: lib/typster_web/live/editor_live/index.html.heex:21
+#: lib/asler_web/live/editor_live/index.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.back"
 msgstr "Назад"
 
-#: lib/typster_web/live/editor_live/index.html.heex:129
+#: lib/asler_web/live/editor_live/index.html.heex:137
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.collaborators"
 msgstr "Соавторы"
 
-#: lib/typster_web/live/editor_live/index.html.heex:96
+#: lib/asler_web/live/editor_live/index.html.heex:104
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.failed"
 msgstr "Ошибка"
 
-#: lib/typster_web/live/editor_live/index.html.heex:29
+#: lib/asler_web/live/editor_live/index.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.forward"
 msgstr "Вперёд"
 
-#: lib/typster_web/live/editor_live/index.ex:1042
+#: lib/asler_web/live/editor_live/index.ex:1074
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.guest"
 msgstr "Гость"
 
-#: lib/typster_web/live/editor_live/index.html.heex:157
+#: lib/asler_web/live/editor_live/index.html.heex:165
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.language"
 msgstr "Язык"
 
-#: lib/typster_web/live/editor_live/index.html.heex:65
+#: lib/asler_web/live/editor_live/index.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.omni_placeholder"
 msgstr "Поиск файлов, команды, переходы…"
 
-#: lib/typster_web/live/editor_live/index.html.heex:8
+#: lib/asler_web/live/editor_live/index.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.switch_project"
 msgstr "Сменить проект"
 
-#: lib/typster_web/live/editor_live/index.html.heex:54
+#: lib/asler_web/live/editor_live/index.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "editor.topbar.branch"
 msgstr "Ветка"
 
-#: lib/typster_web/live/editor_live/index.html.heex:889
+#: lib/asler_web/live/editor_live/index.html.heex:908
 #, elixir-autogen, elixir-format
 msgid "editor.status.compile_times"
 msgstr "Время компиляции (последние 12)"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1081
+#: lib/asler_web/live/editor_live/index.html.heex:1100
 #, elixir-autogen, elixir-format
 msgid "common.close"
 msgstr "Закрыть"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1204
-#: lib/typster_web/live/editor_live/index.html.heex:1535
+#: lib/asler_web/live/editor_live/index.html.heex:1223
+#: lib/asler_web/live/editor_live/index.html.heex:1554
 #, elixir-autogen, elixir-format
 msgid "common.copy"
 msgstr "Копировать"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1576
+#: lib/asler_web/live/editor_live/index.html.heex:1595
 #, elixir-autogen, elixir-format
 msgid "common.done"
 msgstr "Готово"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1311
+#: lib/asler_web/live/editor_live/index.html.heex:1330
 #, elixir-autogen, elixir-format
 msgid "share.adv.download"
 msgstr "Разрешить скачивание"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1312
+#: lib/asler_web/live/editor_live/index.html.heex:1331
 #, elixir-autogen, elixir-format
 msgid "share.adv.download_sub"
 msgstr "Посетители могут скачать готовый PDF."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1361
+#: lib/asler_web/live/editor_live/index.html.heex:1380
 #, elixir-autogen, elixir-format
 msgid "share.adv.expires"
 msgstr "Истекает через 30 дней"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1362
+#: lib/asler_web/live/editor_live/index.html.heex:1381
 #, elixir-autogen, elixir-format
 msgid "share.adv.expires_sub"
 msgstr "Автоматически отзывает ссылку по сроку."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1365
+#: lib/asler_web/live/editor_live/index.html.heex:1384
 #, elixir-autogen, elixir-format
 msgid "share.adv.password"
 msgstr "Пароль"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1366
+#: lib/asler_web/live/editor_live/index.html.heex:1385
 #, elixir-autogen, elixir-format
 msgid "share.adv.password_sub"
 msgstr "Посетитель вводит пароль перед открытием."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1356
+#: lib/asler_web/live/editor_live/index.html.heex:1375
 #, elixir-autogen, elixir-format
 msgid "share.adv.signin"
 msgstr "Требовать вход"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1357
+#: lib/asler_web/live/editor_live/index.html.heex:1376
 #, elixir-autogen, elixir-format
 msgid "share.adv.signin_sub"
-msgstr "Нужен вход в аккаунт Typster."
+msgstr "Нужен вход в аккаунт Asler."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1418
+#: lib/asler_web/live/editor_live/index.html.heex:1437
 #, elixir-autogen, elixir-format
 msgid "share.embed.components"
 msgstr "Компоненты"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1432
+#: lib/asler_web/live/editor_live/index.html.heex:1451
 #, elixir-autogen, elixir-format
 msgid "share.embed.editable"
 msgstr "Гость может править"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1422
+#: lib/asler_web/live/editor_live/index.html.heex:1441
 #, elixir-autogen, elixir-format
 msgid "share.embed.file_tree"
 msgstr "Дерево файлов"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1410
+#: lib/asler_web/live/editor_live/index.html.heex:1429
 #, elixir-autogen, elixir-format
 msgid "share.embed.free_desc"
 msgstr "Гости могут читать и открывать проект на любом тарифе. Обновитесь до Pro, чтобы они правили прямо в браузере."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1409
+#: lib/asler_web/live/editor_live/index.html.heex:1428
 #, elixir-autogen, elixir-format
 msgid "share.embed.free_title"
 msgstr "Встраивание бесплатно — интерактивная песочница в Pro"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1427
+#: lib/asler_web/live/editor_live/index.html.heex:1446
 #, elixir-autogen, elixir-format
 msgid "share.embed.preview"
 msgstr "Превью"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1561
+#: lib/asler_web/live/editor_live/index.html.heex:1580
 #, elixir-autogen, elixir-format
 msgid "share.export.download"
 msgstr "Скачать PDF"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1567
+#: lib/asler_web/live/editor_live/index.html.heex:1586
 #, elixir-autogen, elixir-format
 msgid "share.export.hint"
 msgstr "Экспортирует документ, собранный в вашем браузере."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1545
+#: lib/asler_web/live/editor_live/index.html.heex:1564
 #, elixir-autogen, elixir-format
 msgid "share.export.label"
 msgstr "Последний успешный результат"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1553
+#: lib/asler_web/live/editor_live/index.html.heex:1572
 #, elixir-autogen, elixir-format
 msgid "share.export.meta"
 msgstr "Со встроенными шрифтами. Переэкспортируйте для обновления."
 
-#: lib/typster_web/live/editor_live/index.ex:410
+#: lib/asler_web/live/editor_live/index.ex:419
 #, elixir-autogen, elixir-format
 msgid "share.flash.invite_failed"
 msgstr "Не удалось отправить приглашение."
 
-#: lib/typster_web/live/editor_live/index.ex:407
+#: lib/asler_web/live/editor_live/index.ex:416
 #, elixir-autogen, elixir-format
 msgid "share.flash.invited"
 msgstr "Приглашён %{email}"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1573
+#: lib/asler_web/live/editor_live/index.html.heex:1592
 #, elixir-autogen, elixir-format
 msgid "share.learn"
 msgstr "О правах доступа →"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1373
+#: lib/asler_web/live/editor_live/index.html.heex:1392
 #, elixir-autogen, elixir-format
 msgid "share.link.activity"
 msgstr "Активность ссылки"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1305
+#: lib/asler_web/live/editor_live/index.html.heex:1324
 #, elixir-autogen, elixir-format
 msgid "share.link.advanced"
 msgstr "Дополнительно"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1191
+#: lib/asler_web/live/editor_live/index.html.heex:1210
 #, elixir-autogen, elixir-format
 msgid "share.link.label"
 msgstr "Ссылка"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1226
+#: lib/asler_web/live/editor_live/index.html.heex:1245
 #, elixir-autogen, elixir-format
 msgid "share.link.perm_label"
 msgstr "Любой по ссылке может…"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1214
+#: lib/asler_web/live/editor_live/index.html.heex:1233
 #, elixir-autogen, elixir-format
 msgid "share.link.rotate"
 msgstr "Сменить ключ"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1208
+#: lib/asler_web/live/editor_live/index.html.heex:1227
 #, elixir-autogen, elixir-format
 msgid "share.link.rotate_hint"
 msgstr "Смена ключа мгновенно отзывает текущую ссылку."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1127
+#: lib/asler_web/live/editor_live/index.html.heex:1146
 #, elixir-autogen, elixir-format
 msgid "share.people.add_placeholder"
 msgstr "Добавить по email…"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1114
+#: lib/asler_web/live/editor_live/index.html.heex:1133
 #, elixir-autogen, elixir-format
 msgid "share.people.invite"
 msgstr "Пригласить людей"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1140
+#: lib/asler_web/live/editor_live/index.html.heex:1159
 #, elixir-autogen, elixir-format
 msgid "share.people.invite_hint"
 msgstr "Приглашённые получат письмо со ссылкой и смогут редактировать после входа."
 
-#: lib/typster_web/live/editor_live/index.ex:1149
+#: lib/asler_web/live/editor_live/index.ex:1181
 #, elixir-autogen, elixir-format
 msgid "share.people.invite_sent"
 msgstr "Приглашение отправлено"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1172
+#: lib/asler_web/live/editor_live/index.html.heex:1191
 #, elixir-autogen, elixir-format
 msgid "share.people.pending"
 msgstr "Ожидает"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1179
+#: lib/asler_web/live/editor_live/index.html.heex:1198
 #, elixir-autogen, elixir-format
 msgid "share.people.remove"
 msgstr "Удалить"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1137
+#: lib/asler_web/live/editor_live/index.html.heex:1156
 #, elixir-autogen, elixir-format
 msgid "share.people.send"
 msgstr "Отправить"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1145
+#: lib/asler_web/live/editor_live/index.html.heex:1164
 #, elixir-autogen, elixir-format
 msgid "share.people.with_access"
 msgstr "Есть доступ"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1155
+#: lib/asler_web/live/editor_live/index.html.heex:1174
 #, elixir-autogen, elixir-format
 msgid "share.people.you"
 msgstr "вы"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1297
+#: lib/asler_web/live/editor_live/index.html.heex:1316
 #, elixir-autogen, elixir-format
 msgid "share.perm.careful"
 msgstr "осторожно"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1298
+#: lib/asler_web/live/editor_live/index.html.heex:1317
 #, elixir-autogen, elixir-format
 msgid "share.perm.full"
 msgstr "Полный доступ"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1299
+#: lib/asler_web/live/editor_live/index.html.heex:1318
 #, elixir-autogen, elixir-format
 msgid "share.perm.full_desc"
 msgstr "Чтение и запись всего, управление ссылкой. Как у владельца."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1242
+#: lib/asler_web/live/editor_live/index.html.heex:1261
 #, elixir-autogen, elixir-format
 msgid "share.perm.output"
 msgstr "Только результат"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1243
+#: lib/asler_web/live/editor_live/index.html.heex:1262
 #, elixir-autogen, elixir-format
 msgid "share.perm.output_desc"
 msgstr "Скрывает исходник. Показывает последний успешный результат."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1241
+#: lib/asler_web/live/editor_live/index.html.heex:1260
 #, elixir-autogen, elixir-format
 msgid "share.perm.pdf_only"
 msgstr "только PDF"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1233
+#: lib/asler_web/live/editor_live/index.html.heex:1252
 #, elixir-autogen, elixir-format
 msgid "share.perm.read"
 msgstr "Чтение"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1234
+#: lib/asler_web/live/editor_live/index.html.heex:1253
 #, elixir-autogen, elixir-format
 msgid "share.perm.read_desc"
 msgstr "Видит исходник и превью в реальном времени. Без правок."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1268
+#: lib/asler_web/live/editor_live/index.html.heex:1287
 #, elixir-autogen, elixir-format
 msgid "share.perm.write"
 msgstr "Запись — выбранные файлы"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1276
+#: lib/asler_web/live/editor_live/index.html.heex:1295
 #, elixir-autogen, elixir-format
 msgid "share.perm.write_desc"
 msgstr "Выберите, какие файлы можно редактировать."
 
-#: lib/typster_web/live/editor_live/index.ex:1142
+#: lib/asler_web/live/editor_live/index.ex:1174
 #, elixir-autogen, elixir-format
 msgid "share.plan.free"
 msgstr "Free"
 
-#: lib/typster_web/live/editor_live/index.ex:1142
+#: lib/asler_web/live/editor_live/index.ex:1174
 #, elixir-autogen, elixir-format
 msgid "share.plan.pro"
 msgstr "Pro"
 
-#: lib/typster_web/live/shared_project_live.ex:113
+#: lib/asler_web/live/shared_project_live.ex:113
 #, elixir-autogen, elixir-format
 msgid "share.public.home"
 msgstr "На главную"
 
-#: lib/typster_web/live/shared_project_live.ex:27
+#: lib/asler_web/live/shared_project_live.ex:27
 #, elixir-autogen, elixir-format
 msgid "share.public.invalid"
 msgstr "Недействительная ссылка"
 
-#: lib/typster_web/live/shared_project_live.ex:112
+#: lib/asler_web/live/shared_project_live.ex:112
 #, elixir-autogen, elixir-format
 msgid "share.public.invalid_sub"
 msgstr "Ссылку могли сменить или отозвать."
 
-#: lib/typster_web/live/shared_project_live.ex:111
+#: lib/asler_web/live/shared_project_live.ex:111
 #, elixir-autogen, elixir-format
 msgid "share.public.invalid_title"
 msgstr "Ссылка недействительна"
 
-#: lib/typster_web/live/shared_project_live.ex:452
-#, elixir-autogen, elixir-format
-msgid "share.public.open_in_typster"
-msgstr "Открыть в Typster ↗"
-
-#: lib/typster_web/live/editor_live/index.ex:1147
-#: lib/typster_web/live/editor_live/index.html.heex:1133
+#: lib/asler_web/live/editor_live/index.ex:1179
+#: lib/asler_web/live/editor_live/index.html.heex:1152
 #, elixir-autogen, elixir-format
 msgid "share.role.editor"
 msgstr "Редактор"
 
-#: lib/typster_web/live/editor_live/index.ex:1145
-#: lib/typster_web/live/editor_live/index.html.heex:1161
+#: lib/asler_web/live/editor_live/index.ex:1177
+#: lib/asler_web/live/editor_live/index.html.heex:1180
 #, elixir-autogen, elixir-format
 msgid "share.role.owner"
 msgstr "Владелец"
 
-#: lib/typster_web/live/editor_live/index.ex:1146
-#: lib/typster_web/live/editor_live/index.html.heex:1134
+#: lib/asler_web/live/editor_live/index.ex:1178
+#: lib/asler_web/live/editor_live/index.html.heex:1153
 #, elixir-autogen, elixir-format
 msgid "share.role.viewer"
 msgstr "Читатель"
 
-#: lib/typster_web/live/shared_project_live.ex:609
+#: lib/asler_web/live/shared_project_live.ex:609
 #, elixir-autogen, elixir-format
 msgid "share.scope.full"
 msgstr "Полный доступ"
 
-#: lib/typster_web/live/shared_project_live.ex:608
+#: lib/asler_web/live/shared_project_live.ex:608
 #, elixir-autogen, elixir-format
 msgid "share.scope.output"
 msgstr "Только результат"
 
-#: lib/typster_web/live/shared_project_live.ex:610
+#: lib/asler_web/live/shared_project_live.ex:610
 #, elixir-autogen, elixir-format
 msgid "share.scope.read"
 msgstr "Только чтение"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1388
+#: lib/asler_web/live/editor_live/index.html.heex:1407
 #, elixir-autogen, elixir-format
 msgid "share.stats.created"
 msgstr "Ссылка создана"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1384
+#: lib/asler_web/live/editor_live/index.html.heex:1403
 #, elixir-autogen, elixir-format
 msgid "share.stats.editors"
 msgstr "Сейчас редактируют"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1380
+#: lib/asler_web/live/editor_live/index.html.heex:1399
 #, elixir-autogen, elixir-format
 msgid "share.stats.opens"
 msgstr "Открытий за 7 дней"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1073
+#: lib/asler_web/live/editor_live/index.html.heex:1092
 #, elixir-autogen, elixir-format
 msgid "share.subtitle"
 msgstr "Пригласите соавторов, поделитесь ссылкой, встройте проект или скачайте PDF."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1094
+#: lib/asler_web/live/editor_live/index.html.heex:1113
 #, elixir-autogen, elixir-format
 msgid "share.tab.embed"
 msgstr "Встроить"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1095
+#: lib/asler_web/live/editor_live/index.html.heex:1114
 #, elixir-autogen, elixir-format
 msgid "share.tab.export"
 msgstr "Экспорт PDF"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1093
+#: lib/asler_web/live/editor_live/index.html.heex:1112
 #, elixir-autogen, elixir-format
 msgid "share.tab.link"
 msgstr "Ссылка"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1092
+#: lib/asler_web/live/editor_live/index.html.heex:1111
 #, elixir-autogen, elixir-format
 msgid "share.tab.people"
 msgstr "Люди"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1071
+#: lib/asler_web/live/editor_live/index.html.heex:1090
 #, elixir-autogen, elixir-format
 msgid "share.title"
 msgstr "Поделиться"
 
-#: lib/typster_web/live/editor_live/index.ex:1243
+#: lib/asler_web/live/editor_live/index.ex:1275
 #, elixir-autogen, elixir-format
 msgid "share.upgrade.cta"
 msgstr "Перейти на Pro"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1398
+#: lib/asler_web/live/editor_live/index.html.heex:1417
 #, elixir-autogen, elixir-format
 msgid "share.upgrade.stats_desc"
 msgstr "Открытия, активные редакторы и геолокация — в Pro."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1397
+#: lib/asler_web/live/editor_live/index.html.heex:1416
 #, elixir-autogen, elixir-format
 msgid "share.upgrade.stats_title"
 msgstr "Кто открывает вашу ссылку"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1352
+#: lib/asler_web/live/editor_live/index.html.heex:1371
 #, elixir-autogen, elixir-format
 msgid "share.upgrade.unlock"
 msgstr "Открыть в Pro"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1286
+#: lib/asler_web/live/editor_live/index.html.heex:1305
 #, elixir-autogen, elixir-format
 msgid "share.upgrade.write_desc"
 msgstr "Бесплатные ссылки — только чтение или полный доступ. Точечная запись — в Pro."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1285
+#: lib/asler_web/live/editor_live/index.html.heex:1304
 #, elixir-autogen, elixir-format
 msgid "share.upgrade.write_title"
 msgstr "Пофайловая запись — в Pro"
 
-#: lib/typster_web/controllers/invite_controller.ex:18
+#: lib/asler_web/controllers/invite_controller.ex:18
 #, elixir-autogen, elixir-format
 msgid "share.invite.accepted"
 msgstr "Готово — добро пожаловать в проект."
 
-#: lib/typster_web/controllers/invite_controller.ex:28
+#: lib/asler_web/controllers/invite_controller.ex:28
 #, elixir-autogen, elixir-format
 msgid "share.invite.invalid"
 msgstr "Эта ссылка-приглашение недействительна или истекла."
 
-#: lib/typster_web/live/shared_project_live.ex:419
+#: lib/asler_web/live/shared_project_live.ex:419
 #, elixir-autogen, elixir-format
 msgid "share.public.powered_by"
 msgstr "Работает на"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1451
+#: lib/asler_web/live/editor_live/index.html.heex:1470
 #, elixir-autogen, elixir-format
 msgid "share.embed.cta_always"
 msgstr "Всегда"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1453
+#: lib/asler_web/live/editor_live/index.html.heex:1472
 #, elixir-autogen, elixir-format
 msgid "share.embed.cta_hidden"
 msgstr "Скрыта"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1452
+#: lib/asler_web/live/editor_live/index.html.heex:1471
 #, elixir-autogen, elixir-format
 msgid "share.embed.cta_onedit"
 msgstr "При правке"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1438
+#: lib/asler_web/live/editor_live/index.html.heex:1457
 #, elixir-autogen, elixir-format
 msgid "share.embed.hide_footer"
-msgstr "Скрыть подпись Typster"
+msgstr "Скрыть подпись Asler"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1489
-#: lib/typster_web/live/editor_live/index.html.heex:1499
+#: lib/asler_web/live/editor_live/index.html.heex:1508
+#: lib/asler_web/live/editor_live/index.html.heex:1518
 #, elixir-autogen, elixir-format
 msgid "share.embed.live_preview"
 msgstr "Живой предпросмотр"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1445
+#: lib/asler_web/live/editor_live/index.html.heex:1464
 #, elixir-autogen, elixir-format
 msgid "share.embed.save_cta"
 msgstr "Кнопка «Сохранить»"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1459
+#: lib/asler_web/live/editor_live/index.html.heex:1478
 #, elixir-autogen, elixir-format
 msgid "share.embed.theme"
 msgstr "Тема"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1465
+#: lib/asler_web/live/editor_live/index.html.heex:1484
 #, elixir-autogen, elixir-format
 msgid "share.embed.theme_auto"
 msgstr "Авто"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1467
+#: lib/asler_web/live/editor_live/index.html.heex:1486
 #, elixir-autogen, elixir-format
 msgid "share.embed.theme_dark"
 msgstr "Тёмная"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1466
+#: lib/asler_web/live/editor_live/index.html.heex:1485
 #, elixir-autogen, elixir-format
 msgid "share.embed.theme_light"
 msgstr "Светлая"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1473
+#: lib/asler_web/live/editor_live/index.html.heex:1492
 #, elixir-autogen, elixir-format
 msgid "share.embed.width"
 msgstr "Ширина"
 
-#: lib/typster_web/live/editor_live/index.ex:1190
+#: lib/asler_web/live/editor_live/index.ex:1222
 #, elixir-autogen, elixir-format
 msgid "share.embed.coming_soon"
 msgstr "// скоро™ — ещё готовим 🍳  пока бери iframe"
 
-#: lib/typster_web/live/project_live/index.html.heex:75
+#: lib/asler_web/live/project_live/index.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "projects.row.shared"
 msgstr "Общий"
 
-#: lib/typster_web/controllers/invite_controller.ex:23
+#: lib/asler_web/controllers/invite_controller.ex:23
 #, elixir-autogen, elixir-format
 msgid "share.invite.wrong_account"
 msgstr "Сюжетный поворот — приглашение оформлено на другой адрес. Войдите под приглашённым аккаунтом, чтобы забрать проект."
 
-#: lib/typster_web/live/editor_live/index.html.heex:79
+#: lib/asler_web/live/editor_live/index.html.heex:87
 #, elixir-autogen, elixir-format
 msgid "editor.share_owner_only"
 msgstr "Только владелец — делиться решает он."
 
-#: lib/typster_web/live/shared_project_live.ex:451
+#: lib/asler_web/live/shared_project_live.ex:451
 #, elixir-autogen, elixir-format
 msgid "share.embed.cta_fork"
-msgstr "Форкнуть в Typster"
+msgstr "Форкнуть в Asler"
 
-#: lib/typster_web/live/shared_project_live.ex:435
+#: lib/asler_web/live/shared_project_live.ex:435
 #, elixir-autogen, elixir-format
 msgid "share.embed.cta_signup"
 msgstr "Сделать свой"
 
-#: lib/typster_web/live/shared_project_live.ex:190
-#: lib/typster_web/live/shared_project_live.ex:197
+#: lib/asler_web/live/shared_project_live.ex:190
+#: lib/asler_web/live/shared_project_live.ex:197
 #, elixir-autogen, elixir-format
 msgid "share.scope.sandbox"
 msgstr "Песочница"
 
-#: lib/typster_web/live/editor_live/index.ex:1083
+#: lib/asler_web/live/editor_live/index.ex:1115
 #, elixir-autogen, elixir-format
 msgid "share.analytics.label"
 msgstr "Аналитика ссылки"
 
-#: lib/typster_web/live/editor_live/index.ex:1085
+#: lib/asler_web/live/editor_live/index.ex:1117
 #, elixir-autogen, elixir-format
 msgid "share.analytics.last_7d"
 msgstr "за неделю"
 
-#: lib/typster_web/live/editor_live/index.ex:1084
+#: lib/asler_web/live/editor_live/index.ex:1116
 #, elixir-autogen, elixir-format
 msgid "share.analytics.total"
 msgstr "открытий"
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:29
+#: lib/asler_web/controllers/error_html/not_found.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "error.not_found.code"
 msgstr "данная страница не определена"
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:34
+#: lib/asler_web/controllers/error_html/not_found.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "error.not_found.cta_home"
 msgstr "На базу"
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:37
+#: lib/asler_web/controllers/error_html/not_found.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "error.not_found.cta_projects"
 msgstr "Мои проекты"
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:30
+#: lib/asler_web/controllers/error_html/not_found.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "error.not_found.help"
 msgstr "проверьте адрес — или возвращайтесь на базу"
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:24
+#: lib/asler_web/controllers/error_html/not_found.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "error.not_found.kicker"
 msgstr "страница не найдена"
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:27
+#: lib/asler_web/controllers/error_html/not_found.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "error.not_found.lead"
 msgstr ""
 "Прочесали весь корпус — эта страница нигде не цитируется: ни источника, ни "
 "отсылки, ни даже сноски. Ссылка резолвится в ∅, с уважением."
 
-#: lib/typster_web/controllers/error_html/not_found.html.heex:26
+#: lib/asler_web/controllers/error_html/not_found.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "error.not_found.title"
 msgstr "Висячая ссылка."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1006
+#: lib/asler_web/live/editor_live/index.html.heex:1025
 #, elixir-autogen, elixir-format
 msgid "editor.palette.headings"
 msgstr "Заголовки"
 
-#: lib/typster_web/controllers/user_session_controller.ex:8
+#: lib/asler_web/controllers/user_session_controller.ex:8
 #, elixir-autogen, elixir-format
 msgid "auth.flash.confirmed"
 msgstr "Аккаунт подтверждён."
 
-#: lib/typster_web/controllers/user_session_controller.ex:61
+#: lib/asler_web/controllers/user_session_controller.ex:61
 #, elixir-autogen, elixir-format
 msgid "auth.flash.invalid_credentials"
 msgstr "Неверный email или пароль"
 
-#: lib/typster_web/controllers/user_session_controller.ex:27
+#: lib/asler_web/controllers/user_session_controller.ex:27
 #, elixir-autogen, elixir-format
 msgid "auth.flash.link_invalid"
 msgstr "Ссылка недействительна или устарела."
 
-#: lib/typster_web/controllers/user_session_controller.ex:82
+#: lib/asler_web/controllers/user_session_controller.ex:82
 #, elixir-autogen, elixir-format
 msgid "auth.flash.logged_out"
 msgstr "Вы вышли из аккаунта."
 
-#: lib/typster_web/user_auth.ex:261
-#: lib/typster_web/user_auth.ex:310
+#: lib/asler_web/user_auth.ex:262
+#: lib/asler_web/user_auth.ex:311
 #, elixir-autogen, elixir-format
 msgid "auth.flash.login_required"
 msgstr "Чтобы открыть эту страницу, войдите в аккаунт."
 
-#: lib/typster_web/controllers/user_session_controller.ex:45
+#: lib/asler_web/controllers/user_session_controller.ex:45
 #, elixir-autogen, elixir-format
 msgid "auth.flash.magic_link_sent"
 msgstr "Если этот адрес есть у нас в системе, письмо со ссылкой для входа уже летит к вам."
 
-#: lib/typster_web/controllers/user_session_controller.ex:77
+#: lib/asler_web/controllers/user_session_controller.ex:77
 #, elixir-autogen, elixir-format
 msgid "auth.flash.password_updated"
 msgstr "Пароль обновлён!"
 
-#: lib/typster_web/user_auth.ex:276
+#: lib/asler_web/user_auth.ex:277
 #, elixir-autogen, elixir-format
 msgid "auth.flash.reauth_required"
 msgstr "Для доступа к этой странице нужно войти заново."
 
-#: lib/typster_web/controllers/user_session_controller.ex:12
+#: lib/asler_web/controllers/user_session_controller.ex:12
 #, elixir-autogen, elixir-format
 msgid "auth.flash.welcome_back"
 msgstr "С возвращением!"
 
-#: lib/typster_web/live/editor_live/index.ex:757
+#: lib/asler_web/live/editor_live/index.ex:783
 #, elixir-autogen, elixir-format
 msgid "editor.starter.doc"
 msgstr ""
 "= Введение\n"
 "\n"
-"Добро пожаловать в Typster. Документ компилируется вживую — без `latexmk` и без ожидания.\n"
+"Добро пожаловать в Asler. Документ компилируется вживую — без `latexmk` и без ожидания.\n"
 "\n"
 "Сочетай *жирный*, _курсив_ и `моноширинный` текст или закинь немного математики: $E = m c^2$. Заголовки, списки и фигуры просто работают:\n"
 "\n"
 "- Печатай сюда\n"
 "- Удали, когда появятся настоящие мысли\n"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1322
+#: lib/asler_web/live/editor_live/index.html.heex:1341
 #, elixir-autogen, elixir-format
 msgid "share.adv.fork"
 msgstr "Копировать можно всем"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1323
+#: lib/asler_web/live/editor_live/index.html.heex:1342
 #, elixir-autogen, elixir-format
 msgid "share.adv.fork_sub"
 msgstr "У гостей появится кнопка «Сделать копию» — форк уедет к ним в аккаунт, ваш оригинал не тронут."
 
-#: lib/typster_web/live/editor_live/index.html.heex:1334
-#: lib/typster_web/live/editor_live/index.html.heex:1343
+#: lib/asler_web/live/editor_live/index.html.heex:1353
+#: lib/asler_web/live/editor_live/index.html.heex:1362
 #, elixir-autogen, elixir-format
 msgid "share.adv.open_edit"
 msgstr "Редактировать можно всем"
 
-#: lib/typster_web/live/editor_live/index.html.heex:1335
-#: lib/typster_web/live/editor_live/index.html.heex:1345
+#: lib/asler_web/live/editor_live/index.html.heex:1354
+#: lib/asler_web/live/editor_live/index.html.heex:1364
 #, elixir-autogen, elixir-format
 msgid "share.adv.open_edit_sub"
 msgstr "Гости со ссылкой автоматически становятся редакторами. Максимум доверия — включайте осознанно."
 
-#: lib/typster_web/live/shared_project_live.ex:629
-#: lib/typster_web/live/shared_project_live.ex:635
+#: lib/asler_web/live/shared_project_live.ex:629
+#: lib/asler_web/live/shared_project_live.ex:635
 #, elixir-autogen, elixir-format
 msgid "share.join.copy_of"
 msgstr "%{name} (копия)"
 
-#: lib/typster_web/live/shared_project_live.ex:163
-#: lib/typster_web/live/shared_project_live.ex:167
-#: lib/typster_web/live/shared_project_live.ex:174
-#: lib/typster_web/live/shared_project_live.ex:177
+#: lib/asler_web/live/shared_project_live.ex:163
+#: lib/asler_web/live/shared_project_live.ex:167
+#: lib/asler_web/live/shared_project_live.ex:174
+#: lib/asler_web/live/shared_project_live.ex:177
 #, elixir-autogen, elixir-format
 msgid "share.join.edit"
 msgstr "Редактировать проект"
 
-#: lib/typster_web/live/shared_project_live.ex:151
-#: lib/typster_web/live/shared_project_live.ex:155
+#: lib/asler_web/live/shared_project_live.ex:151
+#: lib/asler_web/live/shared_project_live.ex:155
 #, elixir-autogen, elixir-format
 msgid "share.join.fork"
 msgstr "Сделать копию"
 
-#: lib/typster_web/live/shared_project_live.ex:261
-#: lib/typster_web/live/shared_project_live.ex:314
+#: lib/asler_web/live/shared_project_live.ex:261
+#: lib/asler_web/live/shared_project_live.ex:314
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_cancel"
 msgstr "Отмена"
 
-#: lib/typster_web/live/shared_project_live.ex:330
+#: lib/asler_web/live/shared_project_live.ex:330
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_confirm"
 msgstr "Копировать"
 
-#: lib/typster_web/live/shared_project_live.ex:309
+#: lib/asler_web/live/shared_project_live.ex:309
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_failed"
 msgstr "Не получилось. Ничего не скопировалось — оригинал цел. Попробуйте ещё раз."
 
-#: lib/typster_web/live/shared_project_live.ex:515
-#: lib/typster_web/live/shared_project_live.ex:589
+#: lib/asler_web/live/shared_project_live.ex:515
+#: lib/asler_web/live/shared_project_live.ex:589
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_invalid_name"
 msgstr "Нужно имя — сойдёт даже «Без названия»."
 
-#: lib/typster_web/live/shared_project_live.ex:275
+#: lib/asler_web/live/shared_project_live.ex:275
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_name"
 msgstr "Назовите копию"
 
-#: lib/typster_web/live/shared_project_live.ex:254
+#: lib/asler_web/live/shared_project_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_sub"
 msgstr "Весь проект — файлы, папки, ассеты — окажется у вас, правьте на здоровье."
 
-#: lib/typster_web/live/shared_project_live.ex:252
+#: lib/asler_web/live/shared_project_live.ex:252
 #, elixir-autogen, elixir-format
 msgid "share.join.fork_title"
 msgstr "Скопировать проект"
 
-#: lib/typster_web/live/shared_project_live.ex:582
+#: lib/asler_web/live/shared_project_live.ex:582
 #, elixir-autogen, elixir-format
 msgid "share.join.forked"
 msgstr "«%{name}» теперь ваш. Лежит в ваших проектах — приятной вёрстки."
 
-#: lib/typster_web/live/shared_project_live.ex:531
+#: lib/asler_web/live/shared_project_live.ex:531
 #, elixir-autogen, elixir-format
 msgid "share.join.join_failed"
 msgstr "Не получилось добавить вас в проект — возможно, владелец сменил настройки ссылки."
 
-#: lib/typster_web/live/editor_live/index.ex:27
+#: lib/asler_web/live/editor_live/index.ex:27
 #, elixir-autogen, elixir-format
 msgid "editor.project_unavailable"
 msgstr "Такого проекта нет — или он не ваш, чтобы его редактировать."
 
-#: lib/typster_web/live/shared_project_live.ex:361
+#: lib/asler_web/live/shared_project_live.ex:361
 #, elixir-autogen, elixir-format
 msgid "share.fork.anon_alt"
 msgstr "Впервые тут? Создать аккаунт"
 
-#: lib/typster_web/live/shared_project_live.ex:342
+#: lib/asler_web/live/shared_project_live.ex:342
 #, elixir-autogen, elixir-format
 msgid "share.fork.anon_body"
 msgstr "Войдите — и мы положим копию «%{name}» в ваши проекты."
 
-#: lib/typster_web/live/shared_project_live.ex:354
+#: lib/asler_web/live/shared_project_live.ex:354
 #, elixir-autogen, elixir-format
 msgid "share.fork.anon_cta"
 msgstr "Войти и скопировать"
 
-#: lib/typster_web/live/shared_project_live.ex:364
+#: lib/asler_web/live/shared_project_live.ex:364
 #, elixir-autogen, elixir-format
 msgid "share.fork.anon_note"
 msgstr "Бесплатного плана хватит — без карты и подвохов."
 
-#: lib/typster_web/live/shared_project_live.ex:340
+#: lib/asler_web/live/shared_project_live.ex:340
 #, elixir-autogen, elixir-format
 msgid "share.fork.anon_title"
 msgstr "Почти ваш"
 
-#: lib/typster_web/live/shared_project_live.ex:324
+#: lib/asler_web/live/shared_project_live.ex:324
 #, elixir-autogen, elixir-format
 msgid "share.fork.busy"
 msgstr "Копируем…"
 
-#: lib/typster_web/live/shared_project_live.ex:384
+#: lib/asler_web/live/shared_project_live.ex:384
 #, elixir-autogen, elixir-format
 msgid "share.fork.lock_hint"
 msgstr "Только просмотр — скопируйте проект, чтобы править"
 
-#: lib/typster_web/live/shared_project_live.ex:764
+#: lib/asler_web/live/shared_project_live.ex:764
 #, elixir-autogen, elixir-format
 msgid "share.fork.meta"
 msgstr "%{what} — копирование займёт пару секунд"
 
-#: lib/typster_web/live/shared_project_live.ex:758
+#: lib/asler_web/live/shared_project_live.ex:758
 #, elixir-autogen, elixir-format
 msgid "share.fork.meta_assets.one"
 msgid_plural "share.fork.meta_assets.other"
@@ -3006,7 +3001,7 @@ msgstr[0] "%{count} ассет"
 msgstr[1] "%{count} ассета"
 msgstr[2] "%{count} ассетов"
 
-#: lib/typster_web/live/shared_project_live.ex:757
+#: lib/asler_web/live/shared_project_live.ex:757
 #, elixir-autogen, elixir-format
 msgid "share.fork.meta_files.one"
 msgid_plural "share.fork.meta_files.other"
@@ -3014,67 +3009,67 @@ msgstr[0] "%{count} файл"
 msgstr[1] "%{count} файла"
 msgstr[2] "%{count} файлов"
 
-#: lib/typster_web/live/shared_project_live.ex:328
+#: lib/asler_web/live/shared_project_live.ex:328
 #, elixir-autogen, elixir-format
 msgid "share.fork.retry"
 msgstr "Ещё раз"
 
-#: lib/typster_web/live/shared_project_live.ex:718
+#: lib/asler_web/live/shared_project_live.ex:718
 #, elixir-autogen, elixir-format
 msgid "share.fork.stage_assets_empty"
 msgstr "Ассеты"
 
-#: lib/typster_web/live/shared_project_live.ex:714
+#: lib/asler_web/live/shared_project_live.ex:714
 #, elixir-autogen, elixir-format
 msgid "share.fork.stage_files"
 msgstr "Файлы"
 
-#: lib/typster_web/live/shared_project_live.ex:715
+#: lib/asler_web/live/shared_project_live.ex:715
 #, elixir-autogen, elixir-format
 msgid "share.fork.stage_open"
 msgstr "Открываем"
 
-#: lib/typster_web/live/shared_project_live.ex:214
+#: lib/asler_web/live/shared_project_live.ex:214
 #, elixir-autogen, elixir-format
 msgid "share.public.pane_preview"
 msgstr "Превью"
 
-#: lib/typster_web/live/shared_project_live.ex:215
+#: lib/asler_web/live/shared_project_live.ex:215
 #, elixir-autogen, elixir-format
 msgid "share.public.pane_source"
 msgstr "Исходник"
 
-#: lib/typster_web/live/shared_project_live.ex:572
+#: lib/asler_web/live/shared_project_live.ex:572
 #, elixir-autogen, elixir-format
 msgid "share.fork.cancel_too_late"
 msgstr "Отменить не успели: «%{name}» уже скопирован. Он ждёт вас в проектах."
 
-#: lib/typster_web/live/shared_project_live.ex:731
+#: lib/asler_web/live/shared_project_live.ex:731
 #, elixir-autogen, elixir-format
 msgid "share.fork.stage_assets_kb"
 msgstr "Ассеты · %{done} из %{total} КБ"
 
-#: lib/typster_web/live/shared_project_live.ex:724
+#: lib/asler_web/live/shared_project_live.ex:724
 #, elixir-autogen, elixir-format
 msgid "share.fork.stage_assets_mb"
 msgstr "Ассеты · %{done} из %{total} МБ"
 
-#: lib/typster_web/file_tree.ex:82
+#: lib/asler_web/file_tree.ex:82
 #, elixir-autogen, elixir-format
 msgid "editor.assets.font_hint"
 msgstr "Подключается так: #set text(font: \"%{family}\")"
 
-#: lib/typster_web/file_tree.ex:77
+#: lib/asler_web/file_tree.ex:77
 #, elixir-autogen, elixir-format
 msgid "editor.assets.font_unsupported"
 msgstr "нужен TTF/OTF"
 
-#: lib/typster_web/file_tree.ex:87
+#: lib/asler_web/file_tree.ex:87
 #, elixir-autogen, elixir-format
 msgid "editor.assets.font_unsupported_title"
 msgstr "Typst не читает WOFF/WOFF2 — загрузите этот шрифт в TTF или OTF."
 
-#: lib/typster_web/live/editor_live/index.html.heex:867
+#: lib/asler_web/live/editor_live/index.html.heex:886
 #, elixir-autogen, elixir-format
 msgid "%{count} character, not counting spaces"
 msgid_plural "%{count} characters, not counting spaces"
@@ -3082,7 +3077,7 @@ msgstr[0] "%{count} знак без пробелов"
 msgstr[1] "%{count} знака без пробелов"
 msgstr[2] "%{count} знаков без пробелов"
 
-#: lib/typster_web/live/editor_live/index.html.heex:875
+#: lib/asler_web/live/editor_live/index.html.heex:894
 #, elixir-autogen, elixir-format
 msgid "%{count} word"
 msgid_plural "%{count} words"
@@ -3090,83 +3085,88 @@ msgstr[0] "%{count} слово"
 msgstr[1] "%{count} слова"
 msgstr[2] "%{count} слов"
 
-#: lib/typster_web/file_tree.ex:283
+#: lib/asler_web/file_tree.ex:283
 #, elixir-autogen, elixir-format
 msgid "editor.assets.drag_hint"
 msgstr "Перетащи в редактор — вставим ссылку на файл"
 
-#: lib/typster_web/live/editor_live/index.html.heex:229
+#: lib/asler_web/live/editor_live/index.html.heex:243
 #, elixir-autogen, elixir-format
 msgid "editor.find_file"
 msgstr "Найти файл"
 
-#: lib/typster_web/live/editor_live/index.html.heex:503
+#: lib/asler_web/live/editor_live/index.html.heex:233
 #, elixir-autogen, elixir-format
 msgid "editor.upload_drop"
 msgstr "Отпустите, чтобы добавить"
 
-#: lib/typster_web/live/editor_live/index.html.heex:500
+#: lib/asler_web/live/editor_live/index.html.heex:514
 #, elixir-autogen, elixir-format
 msgid "editor.upload_file"
 msgstr "Загрузить файл"
 
-#: lib/typster_web/live/editor_live/index.ex:872
+#: lib/asler_web/live/editor_live/index.ex:898
 #, elixir-autogen, elixir-format
 msgid "editor.flash.too_large"
 msgstr "%{name} больше лимита в 20 МБ"
 
-#: lib/typster_web/live/editor_live/index.ex:874
+#: lib/asler_web/live/editor_live/index.ex:900
 #, elixir-autogen, elixir-format
 msgid "editor.flash.too_many_files"
 msgstr "Слишком много файлов за раз, лимит 10"
 
-#: lib/typster_web/live/editor_live/index.html.heex:501
+#: lib/asler_web/live/editor_live/index.html.heex:515
 #, elixir-autogen, elixir-format
 msgid "editor.uploading"
 msgstr "Загрузка…"
 
-#: lib/typster_web/live/project_live/index.ex:136
+#: lib/asler_web/live/project_live/index.ex:146
 #, elixir-autogen, elixir-format
 msgid "projects.flash.template_saved"
 msgstr "Шаблон сохранён."
 
-#: lib/typster_web/live/project_live/index.ex:139
+#: lib/asler_web/live/project_live/index.ex:149
 #, elixir-autogen, elixir-format
 msgid "projects.flash.template_unsupported"
 msgstr "Шаблоном может быть только текстовый исходник (.typ, .bib, .md, …)."
 
-#: lib/typster_web/live/project_live/index.html.heex:206
+#: lib/asler_web/live/project_live/index.html.heex:206
 #, elixir-autogen, elixir-format
 msgid "projects.templates.blank"
 msgstr "Пустой проект"
 
-#: lib/typster_web/live/project_live/index.html.heex:161
-#: lib/typster_web/live/project_live/index.html.heex:162
+#: lib/asler_web/live/project_live/index.html.heex:161
+#: lib/asler_web/live/project_live/index.html.heex:162
 #, elixir-autogen, elixir-format
 msgid "projects.templates.delete"
 msgstr "Удалить шаблон"
 
-#: lib/typster_web/live/project_live/index.html.heex:160
+#: lib/asler_web/live/project_live/index.html.heex:160
 #, elixir-autogen, elixir-format
 msgid "projects.templates.delete_confirm"
 msgstr "Удалить этот шаблон?"
 
-#: lib/typster_web/live/project_live/index.html.heex:204
+#: lib/asler_web/live/project_live/index.html.heex:204
 #, elixir-autogen, elixir-format
 msgid "projects.templates.start_from"
 msgstr "Начать с"
 
-#: lib/typster_web/live/project_live/index.html.heex:147
+#: lib/asler_web/live/project_live/index.html.heex:147
 #, elixir-autogen, elixir-format
 msgid "projects.templates.sub"
 msgstr "Текстовые исходники, с которых может начаться новый проект. Загрузите .typ, .bib или .md один раз и выбирайте в диалоге нового проекта."
 
-#: lib/typster_web/live/project_live/index.html.heex:144
+#: lib/asler_web/live/project_live/index.html.heex:144
 #, elixir-autogen, elixir-format
 msgid "projects.templates.title"
 msgstr "Ваши шаблоны"
 
-#: lib/typster_web/live/project_live/index.html.heex:176
+#: lib/asler_web/live/project_live/index.html.heex:176
 #, elixir-autogen, elixir-format
 msgid "projects.templates.upload"
 msgstr "Загрузите файл для повторного использования"
+
+#: lib/asler_web/live/shared_project_live.ex:452
+#, elixir-autogen, elixir-format
+msgid "share.public.open_in_asler"
+msgstr "Открыть в Asler ↗"

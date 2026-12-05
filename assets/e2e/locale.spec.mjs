@@ -4,9 +4,17 @@ import { test, expect } from '@playwright/test'
 // moment and then revert to the original once the LiveView socket connected.
 // The :set_locale router plug only runs on the dead (HTTP) render; the
 // connected LiveView mount restored nothing, so it fell back to the default
-// locale. TypsterWeb.RestoreLocale now restores it on mount. The login page
+// locale. AslerWeb.RestoreLocale now restores it on mount. The login page
 // is a public LiveView (live_session :current_user) that carries the nav
 // language toggle, so no auth is needed.
+for (const locale of ['en', 'ru']) {
+  test(`landing uses the Asler brand in ${locale}`, async ({ page }) => {
+    await page.goto(`/locale/${locale}`)
+    await expect(page).toHaveTitle(/^Asler/)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Asler')
+  })
+}
+
 test.describe('Locale switching', () => {
   test('keeps the chosen language after the LiveView connects', async ({ page }) => {
     await page.goto('/users/log-in')

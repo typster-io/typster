@@ -2284,10 +2284,10 @@ test.describe('Clicks on drawn glyphs', () => {
 // Yjs fills it in after mount: the jump waits for that text (the editor's
 // `ready`) before it moves the caret, or the move would land on an empty
 // buffer and be lost. Collab is off in the test env, so this needs a server
-// booted with TYPSTER_COLLAB=1, like collab.spec.mjs:
-//   MIX_ENV=test TYPSTER_COLLAB=1 PORT=4099 bunx playwright test e2e/preview_sync.spec.mjs -g collaborative --project=chromium-authenticated
+// booted with ASLER_COLLAB=1, like collab.spec.mjs:
+//   MIX_ENV=test ASLER_COLLAB=1 PORT=4099 bunx playwright test e2e/preview_sync.spec.mjs -g collaborative --project=chromium-authenticated
 test.describe('Preview jumps into a collaborative buffer', () => {
-  test.skip(process.env.TYPSTER_COLLAB !== '1', 'collaboration disabled (set TYPSTER_COLLAB=1)')
+  test.skip(process.env.ASLER_COLLAB !== '1', 'collaboration disabled (set ASLER_COLLAB=1)')
 
   test('a click on included text lands on its character once the shared text arrives', async ({ page }) => {
     await createProjectAndOpenEditor(page, 'E2E Sync Collab')

@@ -12,12 +12,12 @@ import Config
 # If you use `mix release`, you need to explicitly enable the server
 # by passing the PHX_SERVER=true when you start it:
 #
-#     PHX_SERVER=true bin/typster start
+#     PHX_SERVER=true bin/asler start
 #
 # Alternatively, you can use `mix phx.gen.release` to generate a `bin/server`
 # script that automatically sets the env var above.
 if System.get_env("PHX_SERVER") do
-  config :typster, TypsterWeb.Endpoint, server: true
+  config :asler, AslerWeb.Endpoint, server: true
 end
 
 # When running the Phoenix server in test mode (e.g. for E2E tests via Playwright),
@@ -25,7 +25,7 @@ end
 # pool so that data created during the test run (users, session tokens) persists
 # across requests.
 if System.get_env("PHX_SERVER") && config_env() == :test do
-  config :typster, Typster.Repo,
+  config :asler, Asler.Repo,
     pool: DBConnection.ConnectionPool,
     pool_size: 10
 
@@ -34,7 +34,7 @@ if System.get_env("PHX_SERVER") && config_env() == :test do
   # check_origin rejects the LiveView socket handshake. Disable origin
   # checks for the loopback server — only enabled when the server is
   # actually booted under MIX_ENV=test (i.e. by the E2E web server).
-  config :typster, TypsterWeb.Endpoint, check_origin: false
+  config :asler, AslerWeb.Endpoint, check_origin: false
 end
 
 if config_env() == :prod do
@@ -47,7 +47,7 @@ if config_env() == :prod do
 
   maybe_ipv6 = if System.get_env("ECTO_IPV6") in ~w(true 1), do: [:inet6], else: []
 
-  config :typster, Typster.Repo,
+  config :asler, Asler.Repo,
     # ssl: true,
     url: database_url,
     pool_size: String.to_integer(System.get_env("POOL_SIZE") || "10"),
@@ -70,9 +70,9 @@ if config_env() == :prod do
   host = System.get_env("PHX_HOST") || "example.com"
   port = String.to_integer(System.get_env("PORT") || "4000")
 
-  config :typster, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
+  config :asler, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
-  config :typster, TypsterWeb.Endpoint,
+  config :asler, AslerWeb.Endpoint,
     url: [host: host, port: 443, scheme: "https"],
     http: [
       # Enable IPv6 and bind on all interfaces.
@@ -89,7 +89,7 @@ if config_env() == :prod do
   # To get SSL working, you will need to add the `https` key
   # to your endpoint configuration:
   #
-  #     config :typster, TypsterWeb.Endpoint,
+  #     config :asler, AslerWeb.Endpoint,
   #       https: [
   #         ...,
   #         port: 443,
@@ -111,7 +111,7 @@ if config_env() == :prod do
   # We also recommend setting `force_ssl` in your config/prod.exs,
   # ensuring no data is ever sent via http, always redirecting to https:
   #
-  #     config :typster, TypsterWeb.Endpoint,
+  #     config :asler, AslerWeb.Endpoint,
   #       force_ssl: [hsts: true]
   #
   # Check `Plug.SSL` for all available options in `force_ssl`.
@@ -121,7 +121,7 @@ if config_env() == :prod do
   # In production you need to configure the mailer to use a different adapter.
   # Here is an example configuration for Mailgun:
   #
-  #     config :typster, Typster.Mailer,
+  #     config :asler, Asler.Mailer,
   #       adapter: Swoosh.Adapters.Mailgun,
   #       api_key: System.get_env("MAILGUN_API_KEY"),
   #       domain: System.get_env("MAILGUN_DOMAIN")
@@ -144,7 +144,7 @@ if config_env() == :prod do
         raise("environment variable AWS_SECRET_ACCESS_KEY is missing"),
     region: System.get_env("AWS_REGION") || "us-east-1"
 
-  config :typster,
+  config :asler,
     s3_bucket:
       System.get_env("S3_BUCKET") ||
         raise("environment variable S3_BUCKET is missing"),
@@ -184,8 +184,8 @@ if config_env() != :prod do
 
   s3_endpoint = System.get_env("S3_ENDPOINT") || "http://localhost:9000"
 
-  config :typster,
-    s3_bucket: System.get_env("S3_BUCKET") || "typster-assets",
+  config :asler,
+    s3_bucket: System.get_env("S3_BUCKET") || "asler-assets",
     s3_endpoint: s3_endpoint
 
   parsed = URI.parse(s3_endpoint)

@@ -7,7 +7,7 @@ documents the current visual language and is the source of truth for tokens.
 
 ## Positioning anchor
 
-Typster is an **academic / research / technical-writing tool**. Peer set:
+Asler is an **academic / research / technical-writing tool**. Peer set:
 
 - **typst.app** — closest direct peer (Typst-native, calm dark hero, modular)
 - **Overleaf** — historical incumbent for the same job-to-be-done
@@ -86,7 +86,7 @@ These hold regardless of visual direction:
 ### 1. Type pair — biggest single lever
 
 Add Instrument Serif to the existing Inter import in
-`lib/typster_web/components/layouts/marketing.html.heex`:
+`lib/asler_web/components/layouts/marketing.html.heex`:
 
 ```html
 <link
@@ -96,7 +96,7 @@ Add Instrument Serif to the existing Inter import in
 ```
 
 Then style the existing `<em>` inside the hero `h1`
-(`lib/typster_web/controllers/page_html/home.html.heex`) — the markup
+(`lib/asler_web/controllers/page_html/home.html.heex`) — the markup
 already wraps `Typst` in `<em>`, so this is purely a CSS change in
 `assets/css/app.css`:
 
@@ -241,9 +241,9 @@ Reassess after step 1 — it may already be enough.
 | File                                                                | Role                                       |
 | ------------------------------------------------------------------- | ------------------------------------------ |
 | `assets/css/app.css` (lines ~132–200, then marketing block below)   | All `--mk-*` tokens, body texture, sections |
-| `lib/typster_web/components/layouts/marketing.html.heex`            | Font imports, nav, theme script             |
-| `lib/typster_web/controllers/page_html/home.html.heex`              | All landing sections                        |
-| `assets/css/_typster_ui.css` + `_accent.css`                        | Product-UI `.ts-*` system + per-user accent |
+| `lib/asler_web/components/layouts/marketing.html.heex`            | Font imports, nav, theme script             |
+| `lib/asler_web/controllers/page_html/home.html.heex`              | All landing sections                        |
+| `assets/css/_asler_ui.css` + `_accent.css`                        | Product-UI `.ts-*` system + per-user accent |
 | `assets/js/typst_highlight.js`                                      | Shiki-based Typst syntax highlighting       |
 | `docs/landing-style.md`                                             | Source of truth (incl. "Product UI (`.ts-*`)") |
 | `preview-export/index.html`                                         | Static snapshot for offline design review   |

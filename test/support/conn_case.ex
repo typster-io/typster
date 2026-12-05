@@ -1,4 +1,4 @@
-defmodule TypsterWeb.ConnCase do
+defmodule AslerWeb.ConnCase do
   @moduledoc """
   This module defines the test case to be used by
   tests that require setting up a connection.
@@ -11,7 +11,7 @@ defmodule TypsterWeb.ConnCase do
   we enable the SQL sandbox, so changes done to the database
   are reverted at the end of every test. If you are using
   PostgreSQL, you can even run database tests asynchronously
-  by setting `use TypsterWeb.ConnCase, async: true`, although
+  by setting `use AslerWeb.ConnCase, async: true`, although
   this option is not recommended for other databases.
   """
 
@@ -20,19 +20,19 @@ defmodule TypsterWeb.ConnCase do
   using do
     quote do
       # The default endpoint for testing
-      @endpoint TypsterWeb.Endpoint
+      @endpoint AslerWeb.Endpoint
 
-      use TypsterWeb, :verified_routes
+      use AslerWeb, :verified_routes
 
       # Import conveniences for testing with connections
       import Plug.Conn
       import Phoenix.ConnTest
-      import TypsterWeb.ConnCase
+      import AslerWeb.ConnCase
     end
   end
 
   setup tags do
-    Typster.DataCase.setup_sandbox(tags)
+    Asler.DataCase.setup_sandbox(tags)
     {:ok, conn: Phoenix.ConnTest.build_conn()}
   end
 
@@ -45,8 +45,8 @@ defmodule TypsterWeb.ConnCase do
   test context.
   """
   def register_and_log_in_user(%{conn: conn} = context) do
-    user = Typster.AccountsFixtures.user_fixture()
-    scope = Typster.Accounts.Scope.for_user(user)
+    user = Asler.AccountsFixtures.user_fixture()
+    scope = Asler.Accounts.Scope.for_user(user)
 
     opts =
       context
@@ -62,7 +62,7 @@ defmodule TypsterWeb.ConnCase do
   It returns an updated `conn`.
   """
   def log_in_user(conn, user, opts \\ []) do
-    token = Typster.Accounts.generate_user_session_token(user)
+    token = Asler.Accounts.generate_user_session_token(user)
 
     maybe_set_token_authenticated_at(token, opts[:token_authenticated_at])
 
@@ -74,6 +74,6 @@ defmodule TypsterWeb.ConnCase do
   defp maybe_set_token_authenticated_at(_token, nil), do: nil
 
   defp maybe_set_token_authenticated_at(token, authenticated_at) do
-    Typster.AccountsFixtures.override_token_authenticated_at(token, authenticated_at)
+    Asler.AccountsFixtures.override_token_authenticated_at(token, authenticated_at)
   end
 end

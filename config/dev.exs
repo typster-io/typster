@@ -1,11 +1,11 @@
 import Config
 
 # Configure your database
-config :typster, Typster.Repo,
+config :asler, Asler.Repo,
   username: "postgres",
   password: "postgres",
   hostname: System.get_env("DB_HOST") || "localhost",
-  database: "typster_dev",
+  database: System.get_env("DB_NAME") || "asler_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
   pool_size: 10
@@ -16,7 +16,7 @@ config :typster, Typster.Repo,
 # The watchers configuration can be used to run external
 # watchers to your application. For example, we can use it
 # to bundle .js and .css sources.
-config :typster, TypsterWeb.Endpoint,
+config :asler, AslerWeb.Endpoint,
   # Binding to loopback ipv4 address prevents access from other machines.
   # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
   http: [ip: {127, 0, 0, 1}, port: String.to_integer(System.get_env("PORT") || "4000")],
@@ -28,7 +28,7 @@ config :typster, TypsterWeb.Endpoint,
   watchers: [
     bun_js: {Bun, :install_and_run, [:js, ~w(--sourcemap=inline --watch)]},
     bun_worker: {Bun, :install_and_run, [:worker, ~w(--sourcemap=inline --watch)]},
-    tailwind: {Tailwind, :install_and_run, [:typster, ~w(--watch)]}
+    tailwind: {Tailwind, :install_and_run, [:asler, ~w(--watch)]}
   ]
 
 # ## SSL Support
@@ -55,22 +55,22 @@ config :typster, TypsterWeb.Endpoint,
 # different ports.
 
 # Watch static and templates for browser reloading.
-config :typster, TypsterWeb.Endpoint,
+config :asler, AslerWeb.Endpoint,
   live_reload: [
     web_console_logger: true,
     patterns: [
       ~r"priv/static/(?!uploads/).*(js|css|png|jpeg|jpg|gif|svg)$",
       ~r"priv/gettext/.*(po)$",
-      ~r"lib/typster_web/(?:controllers|live|components|router)/?.*\.(ex|heex)$"
+      ~r"lib/asler_web/(?:controllers|live|components|router)/?.*\.(ex|heex)$"
     ]
   ]
 
 # Enable dev routes for dashboard and mailbox
-config :typster, dev_routes: true
+config :asler, dev_routes: true
 
 # Real-time collaborative editing (Yjs over Phoenix channels). Enabled in dev so
 # live co-editing works locally; other environments opt in explicitly.
-config :typster, :collab_enabled, true
+config :asler, :collab_enabled, true
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"

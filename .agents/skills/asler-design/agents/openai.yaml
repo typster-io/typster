@@ -1,0 +1,4 @@
+interface:
+  display_name: "Asler Design"
+  short_description: "Asler frontend design system guidance"
+  default_prompt: "Use $asler-design to update this Asler UI while following the project design system."

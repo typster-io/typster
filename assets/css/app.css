@@ -16,7 +16,7 @@
 }
 
 @import "./salad_ui.css";
-@import "./_typster_ui.css";
+@import "./_asler_ui.css";
 @import "./_editor_topbar.css";
 @import "./_editor_v3.css";
 @import "./_editor_compact.css";
@@ -25,7 +25,7 @@
 @import "./_error.css";
 @source "../css";
 @source "../js";
-@source "../../lib/typster_web";
+@source "../../lib/asler_web";
 
 /* A Tailwind plugin that makes "hero-#{ICON}" classes available.
    The heroicons installation itself is managed by your mix.exs */

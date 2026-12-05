@@ -4,13 +4,13 @@ import { uniqueProjectName, projectRow } from './unique_project.mjs'
 // Live collaborative editing (Yjs over a Phoenix channel). Two editor pages in
 // one authenticated context are two distinct Yjs clients on the same server
 // document: an edit in one must appear in the other, and each must paint the
-// other's remote caret. Requires the server booted with TYPSTER_COLLAB=1.
+// other's remote caret. Requires the server booted with ASLER_COLLAB=1.
 //
 // Collab is off by default in the test env (it makes Y.Text the editor's source
 // of truth, which the other editor specs don't expect), so this spec self-skips
 // unless the server was booted with the flag. Run it with:
-//   MIX_ENV=test TYPSTER_COLLAB=1 PORT=4099 bunx playwright test e2e/collab.spec.mjs --project=chromium-authenticated
-test.skip(process.env.TYPSTER_COLLAB !== '1', 'collaboration disabled (set TYPSTER_COLLAB=1)')
+//   MIX_ENV=test ASLER_COLLAB=1 PORT=4099 bunx playwright test e2e/collab.spec.mjs --project=chromium-authenticated
+test.skip(process.env.ASLER_COLLAB !== '1', 'collaboration disabled (set ASLER_COLLAB=1)')
 
 async function createProjectAndOpenEditor(page, name) {
   name = uniqueProjectName(name)
@@ -112,8 +112,8 @@ test('live co-editing syncs both ways and renders remote cursors', async ({ cont
 test('two different users co-edit a shared file in real time', async ({ browser }) => {
   test.setTimeout(120_000)
   const stamp = `${Date.now()}-${Math.random().toString(36).slice(2)}`
-  const emailA = `collab-a-${stamp}@typster.test`
-  const emailB = `collab-b-${stamp}@typster.test`
+  const emailA = `collab-a-${stamp}@asler.test`
+  const emailB = `collab-b-${stamp}@asler.test`
 
   // Owner A creates a project + file.
   const A = await loginAs(browser, emailA)

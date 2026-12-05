@@ -1,4 +1,4 @@
-defmodule Typster.Repo.Migrations.CreateObanJobs do
+defmodule Asler.Repo.Migrations.CreateObanJobs do
   use Ecto.Migration
 
   def up do

@@ -31,10 +31,11 @@ services:
     environment:
       MIX_ENV: "dev"
       DB_HOST: "db"
+      DB_NAME: "${DB_NAME:-asler_dev}"
       AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID:-rustfsadmin}"
       AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY:-rustfsadmin}"
       AWS_REGION: "${AWS_REGION:-us-east-1}"
-      S3_BUCKET: "${S3_BUCKET:-typster-assets}"
+      S3_BUCKET: "${S3_BUCKET:-asler-assets}"
       S3_ENDPOINT: "${S3_ENDPOINT:-http://rustfs:9000}"
 
   db:
@@ -45,7 +46,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: typster_dev
+      POSTGRES_DB: "${DB_NAME:-asler_dev}"
     expose:
       - "5432"
     healthcheck:

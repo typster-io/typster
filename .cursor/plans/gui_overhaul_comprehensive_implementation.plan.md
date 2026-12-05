@@ -1,7 +1,7 @@
 # GUI Overhaul - Comprehensive Implementation
 
 ## Overview
-Transform Typster into a modern, polished Typst editor with professional SaladUI styling matching shadcn/ui's mira design system, with advanced features and desktop-first UX.
+Transform Asler into a modern, polished Typst editor with professional SaladUI styling matching shadcn/ui's mira design system, with advanced features and desktop-first UX.
 
 ---
 
@@ -39,7 +39,7 @@ Transform Typster into a modern, polished Typst editor with professional SaladUI
 **Problem**: Editor container lacks proper height/width constraints and layout structure causing misalignment.
 
 **Files**:
-- `lib/typster_web/live/editor_live/index.html.heex`
+- `lib/asler_web/live/editor_live/index.html.heex`
 - `assets/css/app.css`
 
 **Solution**:
@@ -66,22 +66,22 @@ Transform Typster into a modern, polished Typst editor with professional SaladUI
 Create reusable SaladUI components matching shadcn/ui's mira style:
 
 **Files to Create**:
-- `lib/typster_web/components/ui/button.ex`
-- `lib/typster_web/components/ui/card.ex`
-- `lib/typster_web/components/ui/input.ex`
-- `lib/typster_web/components/ui/dialog.ex`
-- `lib/typster_web/components/ui/dropdown_menu.ex`
-- `lib/typster_web/components/ui/tooltip.ex`
-- `lib/typster_web/components/ui/badge.ex`
-- `lib/typster_web/components/ui/separator.ex`
-- `lib/typster_web/components/ui/scroll_area.ex`
-- `lib/typster_web/components/ui/skeleton.ex`
-- `lib/typster_web/components/ui/toast.ex`
-- `lib/typster_web/components/ui/breadcrumb.ex`
+- `lib/asler_web/components/ui/button.ex`
+- `lib/asler_web/components/ui/card.ex`
+- `lib/asler_web/components/ui/input.ex`
+- `lib/asler_web/components/ui/dialog.ex`
+- `lib/asler_web/components/ui/dropdown_menu.ex`
+- `lib/asler_web/components/ui/tooltip.ex`
+- `lib/asler_web/components/ui/badge.ex`
+- `lib/asler_web/components/ui/separator.ex`
+- `lib/asler_web/components/ui/scroll_area.ex`
+- `lib/asler_web/components/ui/skeleton.ex`
+- `lib/asler_web/components/ui/toast.ex`
+- `lib/asler_web/components/ui/breadcrumb.ex`
 
 **Component Design Pattern**:
 ```elixir
-defmodule TypsterWeb.Components.UI.Button do
+defmodule AslerWeb.Components.UI.Button do
   use Phoenix.Component
 
   attr :variant, :string, default: "default", values: ["default", "ghost", "outline", "link", "destructive"]
@@ -127,10 +127,10 @@ end
 ### 2.2 Update Existing Pages
 
 **Files**:
-- `lib/typster_web/controllers/page_html/home.html.heex`
-- `lib/typster_web/live/project_live/index.html.heex`
-- `lib/typster_web/live/project_live/show.html.heex`
-- `lib/typster_web/live/editor_live/index.html.heex`
+- `lib/asler_web/controllers/page_html/home.html.heex`
+- `lib/asler_web/live/project_live/index.html.heex`
+- `lib/asler_web/live/project_live/show.html.heex`
+- `lib/asler_web/live/editor_live/index.html.heex`
 
 ---
 
@@ -139,15 +139,15 @@ end
 ### 3.1 Panel Resizing System
 
 **Files**:
-- `lib/typster_web/live/editor_live/index.html.heex` - Add resize handles
+- `lib/asler_web/live/editor_live/index.html.heex` - Add resize handles
 - `assets/js/panel_resizer.js` - New file
 - `assets/css/app.css` - Add resize handle styling
 
 ### 3.2 Keyboard Shortcuts
 
 **Files**:
-- `lib/typster_web/components/ui/command_palette.ex` - Command palette component
-- `lib/typster_web/live/editor_live/index.ex` - Add keyboard event handlers
+- `lib/asler_web/components/ui/command_palette.ex` - Command palette component
+- `lib/asler_web/live/editor_live/index.ex` - Add keyboard event handlers
 - `assets/js/keyboard_shortcuts.js` - New file
 
 **Shortcuts**:
@@ -164,7 +164,7 @@ end
 
 **Files**:
 - `assets/js/search.js` - Search functionality
-- `lib/typster_web/live/editor_live/index.html.heex` - Search UI
+- `lib/asler_web/live/editor_live/index.html.heex` - Search UI
 
 ---
 

@@ -1,4 +1,4 @@
-defmodule Typster.Repo.Migrations.CreateUsersAuthTables do
+defmodule Asler.Repo.Migrations.CreateUsersAuthTables do
   use Ecto.Migration
 
   def change do

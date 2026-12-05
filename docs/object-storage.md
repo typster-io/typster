@@ -1,6 +1,6 @@
 # Object storage
 
-Typster stores project assets in any S3-compatible bucket through `ex_aws_s3`.
+Asler stores project assets in any S3-compatible bucket through `ex_aws_s3`.
 Production points at AWS S3 or a compatible endpoint via `S3_ENDPOINT`,
 `S3_BUCKET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`.
 
@@ -22,5 +22,5 @@ anonymously from Docker Hub or quay.io, and the Bitnami legacy build is frozen
 
 `put_bucket`, `put_object`, `put_object_copy` (project forks),
 `delete_object`, `presigned_url` (GET). A missing bucket must answer
-`404 NoSuchBucket` so `Typster.Assets` can create it and retry. All of these
+`404 NoSuchBucket` so `Asler.Assets` can create it and retry. All of these
 were checked against RustFS 1.0.6 with the AWS CLI and the fork test suite.

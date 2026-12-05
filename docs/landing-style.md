@@ -1,9 +1,9 @@
 # Landing Page Style Guide
 
-Design language for the Typster marketing landing page (`/`). All tokens
+Design language for the Asler marketing landing page (`/`). All tokens
 live in `assets/css/app.css`; component markup is split between
-`lib/typster_web/components/layouts/marketing.html.heex` (shell + nav)
-and `lib/typster_web/controllers/page_html/home.html.heex` (sections).
+`lib/asler_web/components/layouts/marketing.html.heex` (shell + nav)
+and `lib/asler_web/controllers/page_html/home.html.heex` (sections).
 
 ## Theming
 
@@ -281,7 +281,7 @@ copyright and tagline.
 ## Product UI (`.ts-*`)
 
 The authenticated app (editor, projects, settings) uses a `.ts-*` class system
-in `_typster_ui.css`, aliasing the `--mk-*` tokens (so dark mode + accent come
+in `_asler_ui.css`, aliasing the `--mk-*` tokens (so dark mode + accent come
 for free). It reuses the landing's floating `.mk-nav` and the Instrument Serif
 italic accent. Key shared primitives added with the product-UI redesign:
 

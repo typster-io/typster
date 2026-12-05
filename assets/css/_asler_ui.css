@@ -1,0 +1,583 @@
+/* ── Asler app UI — ts-* class system ──────────────────────────────────── */
+/* Variables alias the project's mk-* tokens so dark mode works for free.   */
+
+:root {
+  --bg: var(--mk-bg);
+  --bg2: var(--mk-bg2);
+  --bg3: var(--mk-bg3);
+  --fg: var(--mk-fg);
+  --fg2: var(--mk-fg2);
+  --fg3: var(--mk-fg3);
+  --fg4: var(--mk-fg4);
+  --bd: var(--mk-bd);
+  --bd2: var(--mk-bd2);
+  --pri: var(--mk-pri);
+  --pri-h: var(--mk-pri-h);
+  --pri-50: var(--mk-pri-50);
+  --r: 0.5rem;
+  --r-sm: 0.375rem;
+  --sh-sm: var(--mk-sh-sm);
+  --sh-md: var(--mk-sh-md);
+  --sh-lg: var(--mk-sh-lg);
+  --sh-2xl: var(--mk-sh-2xl);
+  --ease: var(--mk-ease);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--mk-pri) 30%, transparent);
+}
+
+/* ── Layout shell ─────────────────────────────────────────────────────────── */
+.ts-app { position: relative; isolation: isolate; display: flex; flex-direction: column; height: 100dvh; background: var(--bg); color: var(--fg); }
+/* Transparent so the `.ts-app::before` page texture shows through on the
+   projects/settings surfaces (content cards carry their own background). */
+.ts-main { flex: 1; overflow: auto; background: transparent; }
+.ts-page { max-width: 960px; margin: 0 auto; padding: 40px 32px; }
+.ts-page--narrow { max-width: 680px; }
+.ts-spacer { flex: 1; }
+
+/* ── Typography ───────────────────────────────────────────────────────────── */
+.ts-h1 { font: 600 30px/36px 'Inter', system-ui, sans-serif; letter-spacing: -.02em; margin: 0 0 4px; color: var(--fg); }
+.ts-h3 { font: 600 16px 'Inter', system-ui, sans-serif; margin: 0 0 2px; color: var(--fg); }
+.ts-p { font: 14px/20px 'Inter', system-ui, sans-serif; color: var(--fg2); margin: 0; }
+.ts-muted { color: var(--fg3); }
+
+/* ── Connection-lost banner ───────────────────────────────────────────────── */
+.ts-conn-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 16px;
+  background: var(--mk-error-50);
+  border-bottom: 1px solid var(--mk-error-bd);
+  color: var(--mk-error-h);
+  font: 500 12px/1 'Inter', system-ui, sans-serif;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .ts-conn-banner { color: var(--mk-error); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ts-conn-banner { color: var(--mk-error); }
+}
+
+/* ── App nav: override mk-nav fixed positioning so it sits in the flex flow ── */
+.ts-app .mk-nav {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  width: calc(100% - 24px);
+  margin: 8px auto;
+  flex-shrink: 0;
+}
+
+/* ── Navbar ───────────────────────────────────────────────────────────────── */
+.ts-nav { display: flex; align-items: center; height: 56px; padding: 0 20px; border-bottom: 1px solid var(--bd); background: var(--bg); flex-shrink: 0; }
+.ts-nav__brand { display: flex; align-items: center; gap: 8px; font: 600 15px 'Inter', system-ui, sans-serif; letter-spacing: -.01em; cursor: pointer; text-decoration: none; color: var(--fg); }
+.ts-nav__brand:hover { color: var(--fg); }
+.ts-mark { width: 24px; height: 24px; background: var(--pri); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font: 700 13px 'JetBrains Mono', ui-monospace, monospace; letter-spacing: -.04em; flex-shrink: 0; }
+.ts-nav__links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.ts-navbtn { height: 32px; padding: 0 12px; border-radius: var(--r-sm); font: 500 13px 'Inter', system-ui, sans-serif; color: var(--fg2); transition: all 200ms var(--ease); background: none; border: 0; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.ts-navbtn:hover { background: var(--bd2); color: var(--fg); }
+.ts-navbtn.is-active { background: var(--bd2); color: var(--fg); }
+
+/* ── Theme toggle ─────────────────────────────────────────────────────────── */
+.ts-toggle { display: flex; border: 1px solid var(--bd); border-radius: 9999px; padding: 2px; background: var(--bg2); }
+.ts-toggle__btn { width: 28px; height: 24px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; color: var(--fg3); background: none; border: 0; cursor: pointer; transition: all 200ms var(--ease); }
+.ts-toggle__btn:hover { color: var(--fg); }
+
+/* Active state driven by data-theme attribute — no JS class toggling needed */
+:root:not([data-theme]) .ts-toggle__btn[data-phx-theme="system"],
+[data-theme="light"] .ts-toggle__btn[data-phx-theme="light"],
+[data-theme="dark"] .ts-toggle__btn[data-phx-theme="dark"] {
+  background: var(--bg);
+  box-shadow: var(--sh-sm);
+  color: var(--fg);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.ts-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--r-sm); font: 500 13px 'Inter', system-ui, sans-serif; transition: all 200ms var(--ease); border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+.ts-btn--primary { background: var(--pri); color: #fff; }
+.ts-btn--primary:hover { background: var(--pri-h); }
+.ts-btn--primary:disabled { opacity: .5; cursor: not-allowed; }
+.ts-btn--ghost { color: var(--fg2); background: none; }
+.ts-btn--ghost:hover { background: var(--bd2); color: var(--fg); }
+.ts-btn--outline { border-color: var(--bd); color: var(--fg2); background: var(--bg); }
+.ts-btn--outline:hover { background: var(--bd2); }
+.ts-btn--destructive { background: var(--mk-error); color: #fff; }
+.ts-btn--destructive:hover { background: var(--mk-error-h); }
+.ts-btn--sm { height: 30px; padding: 0 10px; font-size: 12px; }
+.ts-btn--icon { width: 32px; padding: 0; justify-content: center; }
+.ts-btn--sm.ts-btn--icon { width: 28px; height: 28px; }
+
+/* ── Fields ───────────────────────────────────────────────────────────────── */
+.ts-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.ts-field__label { font: 500 13px 'Inter', system-ui, sans-serif; color: var(--fg2); }
+.ts-input { height: 36px; padding: 0 12px; border: 1px solid var(--bd); border-radius: var(--r-sm); background: var(--bg); color: var(--fg); outline: none; width: 100%; transition: box-shadow 200ms var(--ease); font: 14px 'Inter', system-ui, sans-serif; }
+.ts-input::placeholder { color: var(--fg4); }
+.ts-input:focus { box-shadow: var(--ring); }
+
+/* ── Page head + toolbar ──────────────────────────────────────────────────── */
+.ts-pagehead { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.ts-toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.ts-search { display: flex; align-items: center; gap: 8px; flex: 1; max-width: 360px; height: 36px; padding: 0 12px; border: 1px solid var(--bd); border-radius: var(--r-sm); background: var(--bg); color: var(--fg3); transition: box-shadow 200ms var(--ease); }
+.ts-search:focus-within { box-shadow: var(--ring); }
+.ts-search input { border: 0; outline: none; flex: 1; background: transparent; font: 14px 'Inter', system-ui, sans-serif; color: var(--fg); }
+.ts-search input::placeholder { color: var(--fg4); }
+
+/* ── List ─────────────────────────────────────────────────────────────────── */
+.ts-list { display: flex; flex-direction: column; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.ts-list__row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--bd); border-radius: var(--r); background: var(--bg); cursor: pointer; transition: all 200ms var(--ease); }
+.ts-list__row:hover { box-shadow: var(--sh-md); transform: translateY(-1px); border-color: var(--fg4); }
+.ts-list__icon { color: var(--fg3); flex-shrink: 0; }
+.ts-list__main { flex: 1; min-width: 0; }
+.ts-list__title { font: 500 14px 'Inter', system-ui, sans-serif; color: var(--fg); }
+.ts-shared-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  vertical-align: middle;
+  font: 600 11.5px 'Inter', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 16%, transparent);
+}
+.ts-shared-badge svg { width: 14px; height: 14px; }
+.ts-list__sub { font: 400 12px 'Inter', system-ui, sans-serif; color: var(--fg3); margin-top: 2px; }
+.ts-list__actions { display: flex; gap: 4px; flex-shrink: 0; opacity: 0; transition: opacity 120ms var(--ease); }
+.ts-list__row:hover .ts-list__actions, .ts-list__row:focus-within .ts-list__actions { opacity: 1; }
+.ts-empty { padding: 32px; text-align: center; color: var(--fg3); border: 1px dashed var(--bd); border-radius: var(--r); font: 14px 'Inter', system-ui, sans-serif; }
+
+/* ── Action cards (templates / import) ─────────────────────────────────────── */
+.ts-cards { display: flex; gap: 12px; margin-top: 22px; }
+.ts-card--action { flex: 1; display: flex; align-items: center; gap: 12px; margin-bottom: 0; padding: 16px; text-align: left; cursor: pointer; background: var(--bg); border: 1px solid var(--bd); border-radius: var(--r); box-shadow: var(--sh-sm); color: var(--fg); font: inherit; transition: all 200ms var(--ease); }
+.ts-card--action:hover { box-shadow: var(--sh-md); transform: translateY(-1px); }
+.ts-card--action.is-disabled { opacity: .6; cursor: not-allowed; }
+.ts-card--action.is-disabled:hover { box-shadow: var(--sh-sm); transform: none; }
+.ts-card__action-icon { width: 38px; height: 38px; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--pri-50); color: var(--pri); flex-shrink: 0; }
+.ts-card__action-icon--success { background: var(--mk-success-50); color: var(--mk-success); }
+.ts-card__action-body { flex: 1; min-width: 0; }
+.ts-card__action-title { font: 600 13.5px 'Inter', system-ui, sans-serif; color: var(--fg); }
+.ts-card__action-sub { font: 12px 'Inter', system-ui, sans-serif; color: var(--fg3); margin-top: 2px; }
+
+/* ── Cards ────────────────────────────────────────────────────────────────── */
+.ts-card { border: 1px solid var(--bd); border-radius: var(--r); background: var(--bg); box-shadow: var(--sh-sm); margin-bottom: 16px; overflow: hidden; }
+.ts-card__h { padding: 18px 20px 14px; border-bottom: 1px solid var(--bd2); }
+.ts-card__c { padding: 18px 20px; }
+.ts-card__f { padding: 14px 20px; border-top: 1px solid var(--bd2); display: flex; justify-content: flex-end; gap: 8px; }
+.ts-card--danger { border-color: var(--mk-error-bd); }
+.ts-card--danger .ts-card__h { border-bottom-color: var(--mk-error-bd); }
+.ts-card--danger .ts-card__f { border-top-color: var(--mk-error-bd); background: var(--mk-error-50); }
+
+/* ── Dialog ───────────────────────────────────────────────────────────────── */
+.ts-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; z-index: 50; animation: ts-fade 200ms var(--ease); }
+.ts-dialog { background: var(--bg); border-radius: var(--r); box-shadow: var(--sh-2xl); width: 440px; max-width: calc(100vw - 32px); overflow: hidden; animation: ts-zoom 200ms var(--ease); }
+.ts-dialog__header { padding: 20px; border-bottom: 1px solid var(--bd); }
+.ts-dialog__title { font: 600 16px 'Inter', system-ui, sans-serif; margin: 0 0 2px; color: var(--fg); }
+.ts-dialog__desc { font: 13px/18px 'Inter', system-ui, sans-serif; color: var(--fg3); margin: 0; }
+.ts-dialog__body { padding: 20px; }
+.ts-dialog__footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+@keyframes ts-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ts-zoom { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+
+/* ── Editor shell ─────────────────────────────────────────────────────────── */
+.ts-editor { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.ts-editor__bar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-bottom: 1px solid var(--bd); background: var(--bg); flex-shrink: 0; }
+.ts-crumb-sep { color: var(--fg4); }
+.ts-crumb-current { font: 500 13px 'Inter', system-ui, sans-serif; color: var(--fg); margin-right: 10px; }
+.ts-crumb { display: flex; align-items: center; gap: 2px; min-width: 0; overflow: hidden; }
+.ts-crumb > span { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
+.ts-crumb__seg { font: 500 13px 'Inter', system-ui, sans-serif; color: var(--fg3); padding: 2px 5px; border-radius: var(--r-sm); white-space: nowrap; }
+.ts-crumb__seg.is-active { color: var(--fg); font: 600 12.5px 'JetBrains Mono', ui-monospace, monospace; }
+.ts-crumb__sep { color: var(--fg4); padding: 0 1px; }
+.ts-savestat { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 9999px; background: var(--bd2); font: 500 11px 'Inter', system-ui, sans-serif; color: var(--fg2); }
+.ts-savestat__dot { width: 6px; height: 6px; border-radius: 9999px; flex-shrink: 0; }
+.ts-savestat--saved .ts-savestat__dot { background: var(--mk-success); }
+.ts-savestat--saving .ts-savestat__dot { background: var(--mk-warning); }
+.ts-savestat--error .ts-savestat__dot { background: var(--mk-error); }
+
+.ts-editor__body { flex: 1; min-height: 0; padding: 12px 16px 16px; display: flex; }
+.ts-editor__panes { flex: 1; display: grid; grid-template-columns: 230px 1fr 1fr; grid-template-rows: 1fr auto; min-height: 0; }
+
+/* ── Sidebar ──────────────────────────────────────────────────────────────── */
+.ts-side { border-right: 1px solid var(--bd); background: var(--bg2); overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+/* "Find file ⌘P" row: a flat trigger for the palette, divided from the lists below. */
+.ts-side__find { display: flex; align-items: center; gap: var(--mk-sp-2); width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-bottom: 1px solid var(--bd); background: none; color: var(--fg3); font: 13px 'Inter', system-ui, sans-serif; text-align: left; cursor: pointer; flex-shrink: 0; transition: color 150ms var(--ease), background 150ms var(--ease); }
+.ts-side__find:hover { color: var(--fg); background: var(--bd2); }
+.ts-side__find .ts-kbd { margin-left: auto; }
+/* Files, assets and templates scroll together; the outline stays pinned below. */
+.ts-side__scroll { flex: 1; min-height: 0; overflow: auto; padding: var(--mk-sp-2) 0 var(--mk-sp-3); }
+.ts-side__outline { flex-shrink: 0; max-height: 42%; overflow: auto; border-top: 1px solid var(--bd); padding: var(--mk-sp-1) 0 var(--mk-sp-2); }
+.ts-side__head { display: flex; align-items: center; justify-content: space-between; gap: var(--mk-sp-2); padding: 8px 14px 6px; font: 600 11px 'Inter', system-ui, sans-serif; color: var(--fg3); text-transform: uppercase; letter-spacing: .06em; flex-shrink: 0; }
+.ts-side__head > .truncate { min-width: 0; }
+.ts-side__head-file { color: var(--fg4); font-weight: 500; }
+.ts-side__actions { display: flex; align-items: center; gap: 2px; }
+.ts-side__actions .ts-btn--outline { height: 24px; padding: 0 8px; gap: 4px; font-size: 11.5px; }
+.ts-side__actions .ts-btn--sm.ts-btn--icon { width: 24px; height: 24px; }
+.ts-side__empty { margin: var(--mk-sp-2) 14px; padding: var(--mk-sp-5) var(--mk-sp-3); font-size: 13px; }
+.ts-tree { display: flex; flex-direction: column; padding: 0 6px 6px; list-style: none; margin: 0; }
+.ts-tree--nested { padding: 0; }
+.ts-tree__item { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: var(--r-sm); font: 13px 'Inter', system-ui, sans-serif; color: var(--fg2); cursor: pointer; }
+.ts-tree__item:hover { background: rgba(0,0,0,.04); color: var(--fg); }
+[data-theme="dark"] .ts-tree__item:hover { background: rgba(255,255,255,.05); }
+.ts-tree__item.is-active { background: var(--pri-50); color: var(--pri-h); }
+.ts-tree__item.is-disabled { opacity: .5; cursor: not-allowed; }
+.ts-tree__item.is-disabled:hover { background: none; }
+/* Assets are real project members, just not openable in the editor: keep
+   them readable instead of dimmed like an unsupported file. */
+.ts-tree__item.is-asset { cursor: default; }
+.ts-tree__item.is-asset:hover { background: none; }
+.ts-tree__item.is-asset[data-insert] { cursor: grab; }
+.ts-tree__pill { margin-left: auto; font: 500 10px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg4); }
+.ts-tree__dir { color: var(--fg); font-weight: 500; user-select: none; }
+.ts-tree__dir > .size-3 { color: var(--fg4); flex-shrink: 0; }
+.ts-tree__dir .ts-filechip--folder { border: 1px solid var(--bd2); background: color-mix(in oklab, var(--fg) 5%, transparent); }
+/* The virtual assets folder: its row is a toggle button beside an upload label. */
+.ts-tree__dir--assets { padding: 0 2px 0 0; gap: 0; }
+.ts-tree__dirbtn { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; padding: 5px 8px 5px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ts-tree__badge { flex-shrink: 0; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9999px; display: inline-grid; place-items: center; background: var(--mk-error); color: #fff; font: 600 10px 'JetBrains Mono', ui-monospace, monospace; }
+.ts-tree__smart { margin-left: 4px; color: var(--fg4); font: 11px 'JetBrains Mono', ui-monospace, monospace; flex-shrink: 0; }
+
+/* ── Drag & drop: move a file onto a folder (or empty tree = root) ─────────── */
+/* Rows are selectable-looking but must not text-select while dragging. */
+.ts-tree__item { user-select: none; }
+.ts-tree__item[draggable="true"] { cursor: grab; }
+.ts-tree__item[draggable="true"]:active { cursor: grabbing; }
+.ts-tree__item.is-dnd-dragging { opacity: .45; }
+.ts-tree__dir.is-dnd-over {
+  background: var(--pri-50);
+  box-shadow: inset 0 0 0 1.5px var(--pri);
+  border-radius: var(--r-sm);
+  color: var(--pri-h);
+}
+
+/* ── Pin indicator + hover row actions (pin / delete) ─────────────────────── */
+.ts-side__head--sub { padding-top: 4px; }
+.ts-tree__pin-ind { display: inline-flex; align-items: center; flex-shrink: 0; color: var(--fg4); margin-left: 4px; }
+.ts-tree__item.is-active .ts-tree__pin-ind { color: var(--pri); }
+.ts-tree__item:hover .ts-tree__pin-ind { display: none; }
+.ts-tree__actions { display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; margin-left: 4px; opacity: 0; transition: opacity 150ms var(--ease); }
+.ts-tree__item:hover .ts-tree__actions { opacity: 1; }
+.ts-tree__act { display: inline-grid; place-items: center; width: 20px; height: 20px; border: 0; background: none; border-radius: 5px; color: var(--fg3); cursor: pointer; }
+.ts-tree__act:hover { background: var(--bd2); color: var(--fg); }
+.ts-tree__act.is-on { color: var(--pri); }
+.ts-tree__act--danger:hover { background: var(--mk-error-50); color: var(--mk-error); }
+.ts-tree__ficon { display: inline-flex; align-items: center; flex-shrink: 0; color: var(--fg2); }
+.ts-tree__ficon svg { width: 14px; height: 14px; }
+.ts-tree__pin-ind svg { width: 13px; height: 13px; }
+.ts-tree__act svg { width: 14px; height: 14px; }
+.ts-tab__pin svg { width: 13px; height: 13px; }
+
+/* Drag image for a file/asset row: chip, name and the snippet a drop inserts.
+   Rendered off-screen only long enough for the browser to snapshot it. */
+.ts-dragghost {
+  position: fixed; top: -1000px; left: -1000px;
+  display: inline-flex; align-items: center; gap: var(--mk-sp-2);
+  max-width: 340px; padding: var(--mk-sp-1) var(--mk-sp-2);
+  border: 1px solid var(--bd); border-radius: var(--r);
+  background: var(--bg); color: var(--fg); box-shadow: var(--sh-md);
+  font: 500 13px 'Inter', system-ui, sans-serif;
+  pointer-events: none;
+}
+.ts-dragghost__name { white-space: nowrap; }
+.ts-dragghost__snippet {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 1px var(--mk-sp-1); border-radius: var(--r-sm);
+  background: var(--pri-50); color: var(--pri-h);
+  font: 500 11px 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ── Typed file-type chip (square glyph, colored by extension) ────────────── */
+.ts-filechip {
+  width: 18px; height: 18px; flex-shrink: 0;
+  display: inline-grid; place-items: center;
+  border-radius: 5px;
+  font: 600 10px 'JetBrains Mono', ui-monospace, monospace;
+  background: var(--bd2); color: var(--fg3);
+}
+.ts-filechip--typ { background: var(--pri-50); color: var(--pri-h); }
+.ts-filechip--bib { background: color-mix(in oklab, var(--mk-warning) 16%, transparent); color: var(--mk-warning-h); }
+.ts-filechip--tex,
+.ts-filechip--latex,
+.ts-filechip--sty,
+.ts-filechip--cls { background: color-mix(in oklab, var(--mk-info) 16%, transparent); color: var(--mk-info-h); }
+.ts-filechip--md { background: color-mix(in oklab, var(--fg) 8%, transparent); color: var(--fg3); }
+.ts-filechip--csv { background: color-mix(in oklab, var(--mk-info) 16%, transparent); color: var(--mk-info-h); }
+.ts-filechip--font { background: color-mix(in oklab, var(--mk-success) 16%, transparent); color: var(--mk-success-h); font-style: italic; }
+.ts-tree__pill--font { color: var(--mk-success-h); max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-filechip--img { background: color-mix(in oklab, var(--mk-success) 16%, transparent); color: var(--mk-success-h); }
+.ts-filechip--data { background: color-mix(in oklab, var(--mk-warning) 12%, transparent); color: var(--mk-warning-h); }
+.ts-filechip--file { background: var(--bd2); color: var(--fg3); }
+.ts-filechip--folder { background: color-mix(in oklab, var(--fg) 8%, transparent); color: var(--fg3); }
+
+/* ── Inline new-file draft row + smart extension hints ────────────────────── */
+.ts-tree__draft { list-style: none; padding: 2px 0; }
+.ts-tree__draft .ts-draft__row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; margin: 2px 0;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  border: 1px solid var(--pri);
+  box-shadow: 0 0 0 3px var(--pri-50);
+}
+.ts-draft__input {
+  flex: 1; min-width: 0;
+  border: 0; outline: 0; background: transparent;
+  color: var(--fg);
+  font: 500 13px 'JetBrains Mono', ui-monospace, monospace;
+}
+.ts-draft__input::placeholder { color: var(--fg4); }
+.ts-draft__dir { flex-shrink: 0; color: var(--fg3); user-select: none; font: 500 13px 'JetBrains Mono', ui-monospace, monospace; }
+.ts-exthint {
+  flex-shrink: 0; user-select: none; cursor: pointer;
+  padding: 2px 7px; border-radius: 6px;
+  background: var(--bg2); border: 1px dashed var(--bd2);
+  color: var(--fg3);
+  font: 500 11px 'JetBrains Mono', ui-monospace, monospace;
+  transition: border-color 200ms var(--ease), color 200ms var(--ease), background 200ms var(--ease);
+}
+.ts-exthint:hover { border-color: var(--pri); border-style: solid; color: var(--fg); background: var(--bd2); }
+.ts-suggest { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 2px 2px; }
+.ts-suggest__chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 9px 4px 6px; border-radius: 9999px;
+  background: var(--bg2); border: 1px solid var(--bd);
+  color: var(--fg2); cursor: pointer;
+  font: 500 12px 'JetBrains Mono', ui-monospace, monospace;
+  transition: background 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease);
+}
+.ts-suggest__chip:hover { background: var(--bd2); border-color: var(--pri); color: var(--fg); }
+
+/* ── File-tree view-mode switcher ─────────────────────────────────────────── */
+/* The sidebar is a narrow `overflow:auto` scroller, so the menu renders in-flow
+   (full width, pushing the tree down) rather than as an absolute overlay that
+   the scroll container would clip. */
+.ts-viewmenu__btn { gap: 5px; text-transform: none; letter-spacing: 0; font-weight: 500; }
+.ts-viewmenu__pop {
+  margin: 0 8px 8px; padding: 6px;
+  background: var(--bg); border: 1px solid var(--bd); border-radius: var(--r); box-shadow: var(--sh-md);
+}
+.ts-viewmenu__opt { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 8px; border: 0; background: none; cursor: pointer; border-radius: var(--r-sm); text-align: left; color: var(--fg2); transition: background 200ms var(--ease); }
+.ts-viewmenu__opt:hover { background: var(--bd2); }
+.ts-viewmenu__opt.is-on { color: var(--fg); }
+.ts-viewmenu__opt strong { display: block; font: 500 13px 'Inter', system-ui, sans-serif; }
+.ts-viewmenu__opt em { display: block; font: 400 12px 'Inter', system-ui, sans-serif; font-style: normal; color: var(--fg3); margin-top: 1px; }
+.ts-viewmenu__check { margin-top: 3px; color: var(--pri); flex-shrink: 0; }
+.ts-viewmenu__dot { width: 12px; height: 12px; margin-top: 3px; border-radius: 50%; border: 1.5px solid var(--fg4); flex-shrink: 0; box-sizing: border-box; }
+
+/* ── Source pane ──────────────────────────────────────────────────────────── */
+.ts-source { display: flex; flex-direction: column; border-right: 1px solid var(--bd); min-height: 0; overflow: hidden; background: var(--bg); }
+.ts-source__tabs { display: flex; border-bottom: 1px solid var(--bd); background: var(--bg2); padding: 0 8px; flex-shrink: 0; overflow-x: auto; scrollbar-width: none; }
+.ts-source__tabs::-webkit-scrollbar { display: none; }
+.ts-tab { display: flex; align-items: center; gap: 6px; padding: 8px 10px; font: 13px 'Inter', system-ui, sans-serif; color: var(--fg2); border-radius: var(--r-sm) var(--r-sm) 0 0; border-bottom: 2px solid transparent; cursor: pointer; flex-shrink: 0; max-width: 220px; }
+.ts-tab:hover { background: var(--bd2); color: var(--fg); }
+.ts-tab.is-active { background: var(--bg); color: var(--fg); border-bottom-color: var(--pri); }
+.ts-tab--empty { color: var(--fg4); cursor: default; }
+.ts-tab--empty:hover { background: none; color: var(--fg4); }
+.ts-tab__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ts-tab__folder { color: var(--fg4); }
+.ts-tab.is-active .ts-tab__label { font-weight: 600; }
+.ts-tab__pin { display: inline-flex; align-items: center; color: var(--pri); flex-shrink: 0; }
+.ts-tab__close { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; color: var(--fg4); flex-shrink: 0; opacity: 0; transition: opacity 120ms var(--ease); }
+.ts-tab:hover .ts-tab__close, .ts-tab.is-active .ts-tab__close { opacity: 1; }
+.ts-tab__close:hover { background: var(--bd2); color: var(--fg); }
+.ts-source__editor { flex: 1; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+.ts-source__editor .cm-editor { height: 100%; width: 100%; display: flex; flex-direction: column; }
+.ts-source__editor .cm-scroller { overflow: auto; flex: 1; }
+.ts-source__status { display: flex; align-items: center; gap: 14px; height: 24px; padding: 0 12px; border-top: 1px solid var(--bd); font: 11px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg3); background: var(--bg2); flex-shrink: 0; }
+.ts-formatbar svg { width: 15px; height: 15px; }
+
+/* ── Status bar (spans all editor panes) ───────────────────────────────────── */
+.ts-statusbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; height: 28px; padding: 0 14px; border-top: 1px solid var(--bd); background: var(--bg2); font: 500 11px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg3); }
+.ts-statusbar__btn { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; color: var(--fg3); font: inherit; cursor: pointer; padding: 0 4px; }
+.ts-statusbar__btn:hover { color: var(--fg); }
+.ts-statusbar__btn.is-error { color: var(--mk-error); }
+
+/* ── Compile log + problems drawer ────────────────────────────────────────── */
+.ts-drawer { grid-column: 1 / -1; display: flex; flex-direction: column; min-height: 150px; max-height: 260px; border-top: 1px solid var(--bd); background: var(--bg); }
+.ts-drawer__tabs { display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-bottom: 1px solid var(--bd); flex-shrink: 0; }
+.ts-drawer__tab { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 0; background: none; border-radius: var(--r-sm); color: var(--fg3); font: 500 12px 'Inter', system-ui, sans-serif; cursor: pointer; }
+.ts-drawer__tab:hover { color: var(--fg); background: var(--bd2); }
+.ts-drawer__tab.is-active { color: var(--fg); background: var(--bd2); }
+.ts-drawer__count { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--mk-error); color: #fff; font: 600 10px 'JetBrains Mono', ui-monospace, monospace; display: inline-grid; place-items: center; }
+.ts-drawer__body { flex: 1; overflow: auto; padding: 8px 0; }
+.ts-drawer__empty { padding: 12px 16px; color: var(--fg4); font: 12px 'Inter', system-ui, sans-serif; }
+.ts-log__row { display: flex; gap: 10px; padding: 2px 16px; font: 12px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg2); }
+.ts-log__time { color: var(--fg4); flex-shrink: 0; }
+.ts-log__row--ok .ts-log__text { color: var(--mk-success-h); }
+.ts-log__row--error .ts-log__text { color: var(--mk-error-h); }
+.ts-problem { display: flex; gap: 10px; align-items: flex-start; width: 100%; padding: 8px 16px; border: 0; border-bottom: 1px solid var(--bd); background: none; text-align: left; cursor: pointer; }
+.ts-problem:hover { background: var(--bd2); }
+.ts-problem__dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.ts-problem__dot--error { background: var(--mk-error); }
+.ts-problem__dot--warning { background: var(--mk-warning); }
+.ts-problem__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ts-problem__loc { font: 500 11.5px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg4); }
+.ts-problem__msg { font: 13px 'Inter', system-ui, sans-serif; color: var(--fg); }
+.ts-drawer__delay { display: inline-flex; align-items: center; gap: 6px; font: 500 11px 'Inter', system-ui, sans-serif; color: var(--fg3); }
+.ts-drawer__delay select { font: 500 11px 'Inter', system-ui, sans-serif; color: var(--fg); background: var(--bg2); border: 1px solid var(--bd); border-radius: var(--r-sm); padding: 2px 6px; cursor: pointer; }
+.ts-statusbar__item { display: inline-flex; align-items: center; gap: 6px; }
+.ts-statusbar__sep { width: 1px; height: 12px; background: var(--bd); flex-shrink: 0; }
+.ts-statusbar__dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--mk-success); flex-shrink: 0; }
+
+/* ── Preview pane ─────────────────────────────────────────────────────────── */
+.ts-preview { display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--bg2); }
+.ts-preview__bar { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-bottom: 1px solid var(--bd); background: var(--bg); font: 500 12px 'Inter', system-ui, sans-serif; color: var(--fg2); flex-shrink: 0; }
+.ts-preview__scroll { position: relative; flex: 1; overflow: auto; padding: 24px; display: flex; flex-direction: column; align-items: safe center; gap: 12px; }
+/* Preview ↔ source sync (#149): the accent-tinted band that flashes over the
+   rendered run holding the editor's caret. Placed by JS through custom
+   properties (its box comes from the SVG's layout), it fades out on its own.
+   It sits above the page, so its fill is a translucent tint in both themes
+   (the light theme's --mk-pri-100 is opaque and would hide the run). */
+.ts-preview__flash { position: absolute; left: var(--flash-left); top: var(--flash-top); width: var(--flash-width); height: var(--flash-height); margin: -2px -4px; padding: 2px 4px; box-sizing: content-box; border-radius: 3px; background: color-mix(in srgb, var(--mk-pri) 18%, transparent); outline: 1px solid var(--mk-pri); pointer-events: none; z-index: 2; animation: ts-preview-flash 1.1s var(--ease) forwards; }
+@keyframes ts-preview-flash { 0% { opacity: 0; } 12% { opacity: 1; } 55% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ts-preview__flash { animation: ts-preview-flash 1.1s steps(1, end) forwards; }
+}
+.ts-preview__placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 12px; color: var(--fg3); font: 13px 'Inter', system-ui, sans-serif; }
+.ts-preview__ms { font: 11px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg4); }
+
+/* ── Serif empty state (no file open) ──────────────────────────────────────── */
+.ts-emptystate { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 10px; padding: 24px; text-align: center; }
+.ts-emptystate__tile { width: 72px; height: 72px; border-radius: var(--r); background: var(--pri-50); color: var(--pri); display: grid; place-items: center; font-size: 36px; border: 1px solid var(--mk-pri-100); margin-bottom: 6px; }
+.ts-emptystate__title { font: 700 20px 'Inter', system-ui, sans-serif; letter-spacing: -0.02em; margin: 0; color: var(--fg); }
+.ts-emptystate__sub { font: 13.5px/1.5 'Inter', system-ui, sans-serif; color: var(--fg3); margin: 0; max-width: 300px; }
+.ts-emptystate__actions { display: flex; gap: 8px; margin-top: 8px; }
+.ts-pdf { width: 100%; max-width: 520px; background: #fff; box-shadow: var(--sh-md); padding: 48px 56px; font: 11pt/1.5 'New Computer Modern', Cambria, Georgia, serif; color: #111; border-radius: 2px; min-height: 680px; }
+
+/* Rendered Typst output is transparent with black glyphs — render it on white
+   "paper" so it stays readable regardless of the (light/dark) UI theme. */
+#typst-svg-output { width: 100%; max-width: 600px; background: #fff; border-radius: 2px; box-shadow: var(--sh-md); }
+#typst-svg-output svg { display: block; width: 100%; height: auto; border-radius: 2px; }
+
+/* ── Command palette ──────────────────────────────────────────────────────── */
+.ts-palette { width: 520px; max-width: calc(100vw - 32px); background: var(--bg); border: 1px solid var(--bd); border-radius: var(--r); box-shadow: var(--sh-2xl); overflow: hidden; margin-top: -15vh; animation: ts-zoom 200ms var(--ease); }
+.ts-palette__input { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--bd); color: var(--fg3); }
+.ts-palette__input input { flex: 1; border: 0; outline: none; font: 14px 'Inter', system-ui, sans-serif; color: var(--fg); background: transparent; }
+.ts-palette__list { padding: 6px; max-height: 340px; overflow: auto; list-style: none; margin: 0; }
+.ts-palette__item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-sm); font: 500 13px 'Inter', system-ui, sans-serif; color: var(--fg2); cursor: pointer; }
+.ts-palette__item.is-active, .ts-palette__item:hover { background: var(--pri-50); color: var(--pri-h); }
+.ts-palette__item .ts-kbd { margin-left: auto; }
+.ts-palette__list button.ts-palette__item { width: 100%; background: transparent; border: 0; text-align: left; font-family: inherit; }
+.ts-palette__item .size-4 { flex-shrink: 0; }
+.ts-palette__dim { color: var(--fg4); font: 500 12px var(--mono, ui-monospace, monospace); }
+.ts-outline__empty { padding: 4px 14px 8px; color: var(--fg4); font: 12.5px 'Inter', system-ui, sans-serif; }
+
+/* ── Keyboard hints ───────────────────────────────────────────────────────── */
+.ts-kbd { display: inline-flex; align-items: center; height: 18px; padding: 0 5px; border-radius: 4px; background: var(--bd2); border: 1px solid var(--bd); border-bottom-width: 2px; color: var(--fg2); font: 500 10px 'JetBrains Mono', ui-monospace, monospace; }
+
+/* ── OS-aware shortcut hints ──────────────────────────────────────────────── */
+/* `<html>` gets `.is-mac` from app.js. Show ⌘/command on Apple, Ctrl/terminal
+   elsewhere. Default (pre-JS / SSR) assumes Apple, then JS corrects. */
+.ts-mac, .ts-other { display: inline-flex; align-items: center; }
+.ts-other { display: none; }
+html:not(.is-mac) .ts-mac { display: none; }
+html:not(.is-mac) .ts-other { display: inline-flex; }
+.ts-cmdk { gap: 6px; }
+.ts-cmdk__icon svg { width: 14px; height: 14px; }
+.ts-kbd svg { width: 11px; height: 11px; }
+.ts-kbd--combo { gap: 3px; }
+
+/* ── Template library (projects page) ─────────────────────────────────────── */
+.ts-tpl-panel { margin-top: var(--mk-sp-7); max-width: 560px; }
+.ts-tpl-panel__head { display: flex; align-items: baseline; gap: var(--mk-sp-2); }
+.ts-tpl-panel__sub { font: 13px/1.5 'Inter', system-ui, sans-serif; color: var(--fg3); margin: 2px 0 var(--mk-sp-3); }
+.ts-tpl { padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ts-tpl__row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--r-sm); background: var(--bg2); border: 1px solid var(--bd); }
+.ts-tpl__name { flex: 1; min-width: 0; font: 500 12.5px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg); }
+.ts-tpl__drop { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border: 1.5px dashed var(--bd2); border-radius: var(--r-sm); color: var(--fg3); font: 12px 'Inter', system-ui, sans-serif; cursor: pointer; transition: border-color 150ms var(--ease), color 150ms var(--ease); }
+.ts-tpl__drop:hover { border-color: var(--pri); color: var(--fg); }
+
+/* ── Compile diagnostics panel (preview errors/warnings) ──────────────────── */
+.ts-diag { width: 100%; max-width: 560px; border: 1px solid var(--mk-error-bd); border-radius: var(--r); background: var(--bg); overflow: hidden; box-shadow: var(--sh-sm); }
+.ts-diag__head { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--bd); font: 600 13px 'Inter', system-ui, sans-serif; color: var(--mk-error); }
+.ts-diag__list { display: flex; flex-direction: column; }
+.ts-diag__item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 16px; border-bottom: 1px solid var(--bd); }
+.ts-diag__item:last-child { border-bottom: 0; }
+.ts-diag__dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+.ts-diag__dot--error { background: var(--mk-error); }
+.ts-diag__dot--warn { background: var(--mk-warning); }
+.ts-diag__body { flex: 1; min-width: 0; }
+.ts-diag__loc { font: 500 11.5px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg4); margin-bottom: 2px; }
+.ts-diag__msg { font: 13px/1.5 'Inter', system-ui, sans-serif; color: var(--fg); overflow-wrap: anywhere; white-space: pre-wrap; }
+.ts-diag__hint { font: 12px 'Inter', system-ui, sans-serif; color: var(--fg3); margin-top: 3px; }
+
+/* ── Sidebar foot: pinned "Upload file" row under the outline ─────────────────
+   Opens the asset picker. Picks and drops upload on their own; the row reads
+   "Uploading" meanwhile. */
+.ts-side__foot { flex-shrink: 0; border-top: 1px solid var(--bd); }
+.ts-side__upload-row { display: flex; align-items: center; gap: var(--mk-sp-2); min-height: 30px; padding: 0 14px; color: var(--fg3); font: 600 11px 'Inter', system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; cursor: pointer; transition: color 150ms var(--ease), background 150ms var(--ease); }
+.ts-side__upload-row:hover { color: var(--fg); background: var(--bd2); }
+.ts-side__upload-row.is-busy { color: var(--pri-h); pointer-events: none; }
+
+/* ── Sidebar drop overlay ─────────────────────────────────────────────────────
+   The editor shell is the drop target for files dragged in from the desktop.
+   LiveView marks it `.phx-drop-target-active` while a file hovers anywhere
+   over the window. Then: the editor goes under a scrim, and the sidebar is
+   hatched with translucent accent stripes and a dashed frame, with the file
+   list still showing through, so the invited target reads as the whole left
+   half. Both layers take no pointer events, so drag events keep landing on
+   the elements underneath. */
+/* Row heights the frame keeps clear of (find row above, upload row below);
+   the compact breakpoints override them. */
+.ts-side { position: relative; --ts-find-h: 45px; --ts-foot-h: 31px; }
+.ts-side__dropzone { position: absolute; inset: 0; z-index: 5; display: none; flex-direction: column; align-items: center; justify-content: center; gap: var(--mk-sp-2); padding: var(--mk-sp-4); pointer-events: none; background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--pri) 14%, transparent) 0 1px, color-mix(in oklab, var(--pri) 6%, transparent) 1px 10px); color: var(--pri-h); font: 600 12px 'Inter', system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; text-align: center; }
+.ts-side__dropzone::before { content: ""; position: absolute; inset: calc(var(--ts-find-h) + var(--mk-sp-1)) var(--mk-sp-1) calc(var(--ts-foot-h) + var(--mk-sp-1)); border: 2px dashed var(--pri); border-radius: var(--r-sm); }
+.ts-side__dropzone-label { position: relative; display: inline-flex; align-items: center; gap: var(--mk-sp-2); padding: var(--mk-sp-2) var(--mk-sp-4); border-radius: 9999px; background: color-mix(in oklab, var(--bg) 72%, transparent); }
+.ts-editor.phx-drop-target-active .ts-side__dropzone { display: flex; animation: ts-fade 120ms var(--ease); }
+/* Scrim over everything but the sidebar; the panel is lifted above it. */
+.ts-editor.phx-drop-target-active .ts-side { z-index: 8; }
+.ts-editor.phx-drop-target-active::after { content: ""; position: fixed; inset: 0; z-index: 7; background: var(--mk-scrim); pointer-events: none; animation: ts-fade 120ms var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .ts-editor.phx-drop-target-active .ts-side__dropzone,
+  .ts-editor.phx-drop-target-active::after { animation: none; }
+}
+
+/* ── Serif accent (mirrors landing <em>, Instrument Serif italic) ──────────── */
+.ts-serif { font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-weight: 400; color: var(--pri); letter-spacing: -0.01em; }
+
+/* ── Segmented control ─────────────────────────────────────────────────────── */
+.ts-seg { display: inline-flex; background: var(--bg2); border: 1px solid var(--bd); border-radius: var(--r-sm); padding: 3px; gap: 2px; }
+.ts-seg button { font: 500 12px 'Inter', system-ui, sans-serif; padding: 5px 10px; border-radius: 6px; background: transparent; border: 0; color: var(--fg2); cursor: pointer; transition: all 200ms var(--ease); }
+.ts-seg button:hover { color: var(--fg); }
+.ts-seg button.is-active { background: var(--bg); color: var(--fg); box-shadow: var(--sh-sm); }
+
+/* ── Status pills ──────────────────────────────────────────────────────────── */
+.ts-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; font: 500 12px 'Inter', system-ui, sans-serif; border: 1px solid var(--bd); background: var(--bg); color: var(--fg3); }
+.ts-pill__dot { width: 6px; height: 6px; border-radius: 9999px; background: currentColor; flex-shrink: 0; }
+.ts-pill--accent { background: var(--pri-50); color: var(--pri-h); border-color: var(--mk-pri-100); }
+.ts-pill--success { background: var(--mk-success-50); color: var(--mk-success-h); border-color: var(--mk-success-bd); }
+.ts-pill--error { background: var(--mk-error-50); color: var(--mk-error-h); border-color: var(--mk-error-bd); }
+
+/* ── Window chrome (rounded panel wrapping editor panes) ───────────────────── */
+.ts-window { border: 1px solid var(--bd); border-radius: var(--r); background: var(--bg); box-shadow: var(--sh-lg); overflow: hidden; }
+
+/* ── Formatting toolbar (WYSIWYG row, separate from tabs) ──────────────────── */
+.ts-formatbar { display: flex; align-items: center; gap: 2px; padding: 5px 8px; background: var(--bg); border-bottom: 1px solid var(--bd); flex-shrink: 0; }
+.ts-formatbar__sep { width: 1px; height: 16px; background: var(--bd); margin: 0 4px; flex-shrink: 0; }
+.ts-formatbar__hint { margin-left: auto; font: 11px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg4); padding-right: 6px; white-space: nowrap; }
+
+/* ── Outline ───────────────────────────────────────────────────────────────── */
+.ts-outline { display: flex; flex-direction: column; padding: 0 0 4px; list-style: none; margin: 0; }
+.ts-outline__item { display: flex; align-items: center; gap: 6px; padding: 5px 14px; font: 13px 'Inter', system-ui, sans-serif; color: var(--fg2); cursor: pointer; border-left: 2px solid transparent; }
+.ts-outline__item:hover { color: var(--fg); background: var(--bd2); }
+.ts-outline__item.is-active { color: var(--pri-h); border-left-color: var(--pri); background: var(--pri-50); }
+.ts-outline__item.level-2 { padding-left: 28px; font-size: 12.5px; }
+.ts-outline__item.level-3 { padding-left: 44px; font-size: 12.5px; color: var(--fg3); }
+.ts-outline__num { flex-shrink: 0; min-width: 20px; color: var(--fg4); font: 500 10px 'JetBrains Mono', ui-monospace, monospace; }
+.ts-outline__item.is-active .ts-outline__num { color: var(--pri); }
+.ts-side__count { font: 500 10px 'JetBrains Mono', ui-monospace, monospace; color: var(--fg4); text-transform: none; letter-spacing: 0; white-space: nowrap; flex-shrink: 0; }
+
+/* ── Project initial tile (serif, accent-tinted; --ts-icon overrides hue) ──── */
+.ts-project-icon { width: 40px; height: 40px; border-radius: var(--r-sm); display: grid; place-items: center; flex-shrink: 0; font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: 19px; background: color-mix(in srgb, var(--ts-icon, var(--pri)) 14%, transparent); color: var(--ts-icon, var(--pri)); }
+
+/* ── Settings preference rows + accent swatches ────────────────────────────── */
+.ts-prefrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--bd2); }
+.ts-prefrow:first-child { border-top: 0; padding-top: 0; }
+.ts-prefrow__label { font: 500 13.5px 'Inter', system-ui, sans-serif; color: var(--fg); }
+.ts-prefrow__hint { font: 12px 'Inter', system-ui, sans-serif; color: var(--fg3); margin-top: 2px; }
+.ts-swatches { display: flex; gap: 8px; align-items: center; }
+.ts-swatch { width: 26px; height: 26px; border-radius: var(--r-sm); background: var(--sw); border: 2px solid transparent; box-shadow: var(--sh-sm); cursor: pointer; padding: 0; transition: transform 120ms var(--ease); }
+.ts-swatch:hover { transform: translateY(-1px); }
+.ts-swatch.is-active { border-color: var(--fg); box-shadow: 0 0 0 2px var(--bg); }

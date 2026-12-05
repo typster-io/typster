@@ -77,7 +77,7 @@ The CodeMirror editor has multiple critical issues:
 - Functions: #a6e22e (green)
 - Numbers: #ae81ff (purple)
 
-5. **[lib/typster_web/live/editor_live/index.html.heex](lib/typster_web/live/editor_live/index.html.heex)**
+5. **[lib/asler_web/live/editor_live/index.html.heex](lib/asler_web/live/editor_live/index.html.heex)**
 
 - Add proper height/width classes to editor container
 - Ensure container has proper overflow handling
