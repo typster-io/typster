@@ -24,7 +24,7 @@ import "phoenix_html"
 // Establish Phoenix Socket and LiveView configuration.
 import {Socket} from "phoenix"
 import {LiveSocket} from "phoenix_live_view"
-import {hooks as colocatedHooks} from "phoenix-colocated/typster"
+import {hooks as colocatedHooks} from "phoenix-colocated/asler"
 import topbar from "../vendor/topbar"
 import * as Hooks from "./hooks"
 import { bootEmbed } from "./embed_boot"

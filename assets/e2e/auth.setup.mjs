@@ -7,7 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 export const authFile = path.join(__dirname, '.auth/session.json')
 
 setup('authenticate', async ({ page }) => {
-  const email = `e2e-${Date.now()}-${Math.random().toString(36).slice(2)}@typster.test`
+  const email = `e2e-${Date.now()}-${Math.random().toString(36).slice(2)}@asler.test`
 
   // The dev server has no /dev/test-login route (it is compiled in only for
   // MIX_ENV=test), so there the account signs in through its magic link from

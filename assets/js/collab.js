@@ -5,7 +5,7 @@
 // binding + remote cursors and y-phoenix-channel as the network provider.
 //
 // The shared text is the Y.Text named "content" — it must match the name the
-// server seeds in Typster.Collab.FilePersistence.
+// server seeds in Asler.Collab.FilePersistence.
 
 import * as Y from "yjs"
 import { yCollab } from "y-codemirror.next"

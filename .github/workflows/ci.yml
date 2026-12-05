@@ -122,15 +122,18 @@ jobs:
       - uses: actions/checkout@v7
         if: steps.edition.outputs.run == 'true'
 
-      # Mount the closed-source Pro modules so `Typster.Pro.*` compiles in and the
-      # `:pro`-tagged suite exercises the paid paths. `PRO_REF` (a repo variable)
-      # can target a matching Pro feature branch; it defaults to `main`.
+      # Test the Pro revision pinned in the gitlink, unless PRO_REF overrides it.
+      - name: Resolve Pro revision
+        if: steps.edition.outputs.run == 'true' && matrix.edition == 'pro'
+        id: pro-revision
+        run: printf 'sha=%s\n' "$(git rev-parse HEAD:vendor/pro)" >> "$GITHUB_OUTPUT"
+
       - name: Mount Pro modules
         if: matrix.edition == 'pro' && steps.edition.outputs.run == 'true'
         uses: actions/checkout@v7
         with:
           repository: typster-io/typster-pro
-          ref: ${{ vars.PRO_REF || 'main' }}
+          ref: ${{ vars.PRO_REF || steps.pro-revision.outputs.sha }}
           token: ${{ secrets.PRO_REPO_TOKEN }}
           path: vendor/pro
 

@@ -9,32 +9,32 @@ import Config
 
 config :ex_aws, http_client: ExAws.Request.Req
 
-config :typster, :scopes,
+config :asler, :scopes,
   user: [
     default: true,
-    module: Typster.Accounts.Scope,
+    module: Asler.Accounts.Scope,
     assign_key: :current_scope,
     access_path: [:user, :id],
     schema_key: :user_id,
     schema_type: :binary_id,
     schema_table: :users,
-    test_data_fixture: Typster.AccountsFixtures,
+    test_data_fixture: Asler.AccountsFixtures,
     test_setup_helper: :register_and_log_in_user
   ]
 
-config :typster,
-  ecto_repos: [Typster.Repo],
+config :asler,
+  ecto_repos: [Asler.Repo],
   generators: [timestamp_type: :utc_datetime, binary_id: true]
 
 # Configures the endpoint
-config :typster, TypsterWeb.Endpoint,
+config :asler, AslerWeb.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
   render_errors: [
-    formats: [html: TypsterWeb.ErrorHTML, json: TypsterWeb.ErrorJSON],
+    formats: [html: AslerWeb.ErrorHTML, json: AslerWeb.ErrorJSON],
     layout: false
   ],
-  pubsub_server: Typster.PubSub,
+  pubsub_server: Asler.PubSub,
   live_view: [signing_salt: "UENy6UNS"]
 
 # Configures the mailer
@@ -44,7 +44,7 @@ config :typster, TypsterWeb.Endpoint,
 #
 # For production it's recommended to configure a different adapter
 # at the `config/runtime.exs`.
-config :typster, Typster.Mailer, adapter: Swoosh.Adapters.Local
+config :asler, Asler.Mailer, adapter: Swoosh.Adapters.Local
 
 # Configure bun
 config :bun,
@@ -67,7 +67,7 @@ config :phoenix_live_view, :colocated_js,
 # Configure tailwind (the version is required)
 config :tailwind,
   version: "4.1.7",
-  typster: [
+  asler: [
     args: ~w(
       --input=assets/css/app.css
       --output=priv/static/assets/css/app.css
@@ -84,19 +84,19 @@ config :logger, :default_formatter,
 config :phoenix, :json_library, Jason
 
 # Configure Oban
-config :typster, Oban,
+config :asler, Oban,
   engine: Oban.Engines.Basic,
   queues: [default: 10],
-  repo: Typster.Repo,
+  repo: Asler.Repo,
   plugins: [
     # Schedule the previously-orphaned background jobs. `config/test.exs` sets
     # `plugins: false`, so Cron never fires during tests.
     {Oban.Plugins.Cron,
      crontab: [
        # Checkpoint each file's content into a revision every 5 minutes.
-       {"*/5 * * * *", Typster.Jobs.PeriodicSnapshot},
+       {"*/5 * * * *", Asler.Jobs.PeriodicSnapshot},
        # Sweep assets whose project was deleted, daily at 03:00.
-       {"0 3 * * *", Typster.Jobs.AssetCleanup}
+       {"0 3 * * *", Asler.Jobs.AssetCleanup}
      ]}
   ]
 

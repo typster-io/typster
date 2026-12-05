@@ -1,4 +1,4 @@
-# Contributing to Typster
+# Contributing to Asler
 
 Thank you for contributing. This guide covers everything you need to get productive: the dev workflow, tooling, commit conventions, and design system.
 
@@ -6,7 +6,7 @@ Thank you for contributing. This guide covers everything you need to get product
 
 ## Table of contents
 
-- [Contributing to Typster](#contributing-to-typster)
+- [Contributing to Asler](#contributing-to-asler)
   - [Table of contents](#table-of-contents)
   - [Dev environment](#dev-environment)
     - [Without Pixi (manual)](#without-pixi-manual)
@@ -38,6 +38,12 @@ Thank you for contributing. This guide covers everything you need to get product
 ---
 
 ## Dev environment
+
+For an existing Typster checkout, use `DB_NAME=typster_dev` and
+`S3_BUCKET=typster-assets` to keep using its database and uploads, or use your
+existing custom values. With Docker Compose, also keep the original
+`COMPOSE_PROJECT_NAME` so Compose uses the existing volumes. Run `mix ecto.migrate`
+against that database before starting Asler to update queued Oban jobs.
 
 Install [Pixi](https://pixi.sh) — it manages the complete toolchain (Elixir, Erlang, Bun, prek) from the `pixi.lock` file:
 
@@ -96,8 +102,8 @@ The container comes with ElixirLS, Phoenix Framework, Tailwind CSS IntelliSense,
 ## Project structure
 
 ```
-lib/typster/          # Business logic contexts (Accounts, Projects, Files, …)
-lib/typster_web/      # Phoenix controllers, LiveViews, components
+lib/asler/          # Business logic contexts (Accounts, Projects, Files, …)
+lib/asler_web/      # Phoenix controllers, LiveViews, components
 assets/               # Frontend: CSS, JS, Playwright E2E tests
   css/                # app.css — design tokens, component styles
   js/                 # JS entry points
@@ -222,7 +228,7 @@ TODO
 
 ## Translations
 
-Typster uses Phoenix/Gettext through `TypsterWeb.Gettext`.
+Asler uses Phoenix/Gettext through `AslerWeb.Gettext`.
 
 - Supported locales are `en` and `ru`
 - Catalogs live in `priv/gettext/<locale>/LC_MESSAGES/`
@@ -251,7 +257,7 @@ When adding or changing user-facing text in Elixir, HEEx, LiveView, or component
 8. Do not edit generated `msgid` values directly in `.po` files; change the source `gettext` call, then re-run extraction
 9. Run `mix format` if Elixir or HEEx files changed, then run the relevant tests
 
-When adding a new locale, add a new `priv/gettext/<locale>/LC_MESSAGES/` catalog set, update the supported locale list in `lib/typster_web/controllers/locale_controller.ex`, and verify the locale toggle or navigation path still works.
+When adding a new locale, add a new `priv/gettext/<locale>/LC_MESSAGES/` catalog set, update the supported locale list in `lib/asler_web/controllers/locale_controller.ex`, and verify the locale toggle or navigation path still works.
 
 ---
 
@@ -349,7 +355,7 @@ The visual language is documented in `docs/landing-style.md`. All design tokens 
 
 ### Themes
 
-Typster ships a light theme and a dark theme. The theme transition uses a CSS animation called "the pour" — a circular clip-path reveal. Do not add inline `color` or `background` values; use tokens so both themes work automatically.
+Asler ships a light theme and a dark theme. The theme transition uses a CSS animation called "the pour" — a circular clip-path reveal. Do not add inline `color` or `background` values; use tokens so both themes work automatically.
 
 ### Typography
 

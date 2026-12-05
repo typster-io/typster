@@ -1,6 +1,6 @@
 # OS-aware keyboard shortcut hints
 
-How Typster shows keyboard-shortcut hints that match the user's operating
+How Asler shows keyboard-shortcut hints that match the user's operating
 system — ⌘ on Apple platforms, **Ctrl** everywhere else.
 
 ## Convention
@@ -31,7 +31,7 @@ and listens for `event.metaKey || event.ctrlKey`.
 ## Rendering
 
 Hints render both variants and let CSS pick one based on `html.is-mac`
-(see `assets/css/_typster_ui.css`):
+(see `assets/css/_asler_ui.css`):
 
 - `.ts-mac` — shown on Apple platforms (default before JS runs).
 - `.ts-other` — shown everywhere else.

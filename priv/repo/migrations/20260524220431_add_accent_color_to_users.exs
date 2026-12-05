@@ -1,4 +1,4 @@
-defmodule Typster.Repo.Migrations.AddAccentColorToUsers do
+defmodule Asler.Repo.Migrations.AddAccentColorToUsers do
   use Ecto.Migration
 
   def change do

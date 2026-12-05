@@ -1,7 +1,7 @@
 [workspace]
 authors = ["benzlokzik <121052717+benzlokzik@users.noreply.github.com>"]
 channels = ["conda-forge", "https://prefix.dev/benzlokzik-public"]
-name = "typster"
+name = "asler"
 platforms = ["linux-aarch64", "linux-64", "osx-arm64", "osx-64"]
 version = "0.1.0"
 

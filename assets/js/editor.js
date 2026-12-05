@@ -15,6 +15,7 @@ import {
   WidgetType
 } from "@codemirror/view"
 import { EditorState, Compartment } from "@codemirror/state"
+import { readEditorPreference } from "./editor_storage"
 import {
   StreamLanguage,
   foldGutter,
@@ -155,7 +156,7 @@ export const DEFAULT_COMPILE_DELAY = 700
 
 export function compileDelay() {
   try {
-    const raw = localStorage.getItem("typster:compile_delay")
+    const raw = readEditorPreference("asler:compile_delay")
     if (raw === null) return DEFAULT_COMPILE_DELAY
     const v = parseInt(raw, 10)
     return Number.isFinite(v) ? v : DEFAULT_COMPILE_DELAY

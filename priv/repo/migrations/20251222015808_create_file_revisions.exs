@@ -1,4 +1,4 @@
-defmodule Typster.Repo.Migrations.CreateFileRevisions do
+defmodule Asler.Repo.Migrations.CreateFileRevisions do
   use Ecto.Migration
 
   def change do

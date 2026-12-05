@@ -1,13 +1,13 @@
-defmodule Typster.AccountsFixtures do
+defmodule Asler.AccountsFixtures do
   @moduledoc """
   This module defines test helpers for creating
-  entities via the `Typster.Accounts` context.
+  entities via the `Asler.Accounts` context.
   """
 
   import Ecto.Query
 
-  alias Typster.Accounts
-  alias Typster.Accounts.Scope
+  alias Asler.Accounts
+  alias Asler.Accounts.Scope
 
   def unique_user_email, do: "user#{System.unique_integer()}@example.com"
   def valid_user_password, do: "hello world!"
@@ -49,8 +49,8 @@ defmodule Typster.AccountsFixtures do
   @doc "Persists a billing plan change (`:free` | `:pro`) on `user`."
   def set_plan(user, plan) do
     user
-    |> Typster.Accounts.User.plan_changeset(plan)
-    |> Typster.Repo.update!()
+    |> Asler.Accounts.User.plan_changeset(plan)
+    |> Asler.Repo.update!()
   end
 
   def user_scope_fixture do
@@ -76,7 +76,7 @@ defmodule Typster.AccountsFixtures do
   end
 
   def override_token_authenticated_at(token, authenticated_at) when is_binary(token) do
-    Typster.Repo.update_all(
+    Asler.Repo.update_all(
       from(t in Accounts.UserToken,
         where: t.token == ^token
       ),
@@ -86,14 +86,14 @@ defmodule Typster.AccountsFixtures do
 
   def generate_user_magic_link_token(user) do
     {encoded_token, user_token} = Accounts.UserToken.build_email_token(user, "login")
-    Typster.Repo.insert!(user_token)
+    Asler.Repo.insert!(user_token)
     {encoded_token, user_token.token}
   end
 
   def offset_user_token(token, amount_to_add, unit) do
     dt = DateTime.add(DateTime.utc_now(:second), amount_to_add, unit)
 
-    Typster.Repo.update_all(
+    Asler.Repo.update_all(
       from(ut in Accounts.UserToken, where: ut.token == ^token),
       set: [inserted_at: dt, authenticated_at: dt]
     )

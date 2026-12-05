@@ -3,4 +3,4 @@
 # open-core suite (and any clone without `vendor/pro`) stays green; the Pro CI
 # leg opts back in with `mix test --include pro`.
 ExUnit.start(exclude: [:pro])
-Ecto.Adapters.SQL.Sandbox.mode(Typster.Repo, :manual)
+Ecto.Adapters.SQL.Sandbox.mode(Asler.Repo, :manual)

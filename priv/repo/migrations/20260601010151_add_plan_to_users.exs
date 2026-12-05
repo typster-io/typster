@@ -1,4 +1,4 @@
-defmodule Typster.Repo.Migrations.AddPlanToUsers do
+defmodule Asler.Repo.Migrations.AddPlanToUsers do
   use Ecto.Migration
 
   def change do

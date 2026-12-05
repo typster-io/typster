@@ -1,10 +1,10 @@
-defmodule Typster.ProjectsFixtures do
+defmodule Asler.ProjectsFixtures do
   @moduledoc false
 
-  alias Typster.Accounts.Scope
-  alias Typster.Assets
-  alias Typster.Files
-  alias Typster.Projects
+  alias Asler.Accounts.Scope
+  alias Asler.Assets
+  alias Asler.Files
+  alias Asler.Projects
 
   def project_fixture(scope_or_user \\ nil, attrs \\ %{}) do
     scope = ensure_scope(scope_or_user)
@@ -47,6 +47,6 @@ defmodule Typster.ProjectsFixtures do
   end
 
   defp ensure_scope(%Scope{} = scope), do: scope
-  defp ensure_scope(%Typster.Accounts.User{} = user), do: Scope.for_user(user)
-  defp ensure_scope(nil), do: Scope.for_user(Typster.AccountsFixtures.user_fixture())
+  defp ensure_scope(%Asler.Accounts.User{} = user), do: Scope.for_user(user)
+  defp ensure_scope(nil), do: Scope.for_user(Asler.AccountsFixtures.user_fixture())
 end

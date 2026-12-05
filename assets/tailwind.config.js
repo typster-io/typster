@@ -2,7 +2,7 @@
 module.exports = {
   content: [
 "../deps/salad_ui/lib/**/*.ex",
-    "../lib/typster_web/**/*.{heex,ex}",
+    "../lib/asler_web/**/*.{heex,ex}",
     "../priv/repo/migrations/**/*.exs"
   ],
   theme: {

@@ -1,9 +1,9 @@
-defmodule Typster.MixProject do
+defmodule Asler.MixProject do
   use Mix.Project
 
   def project do
     [
-      app: :typster,
+      app: :asler,
       version: "0.1.0",
       elixir: "~> 1.19",
       elixirc_paths: elixirc_paths(Mix.env()),
@@ -26,7 +26,7 @@ defmodule Typster.MixProject do
   # Type `mix help compile.app` for more information.
   def application do
     [
-      mod: {Typster.Application, []},
+      mod: {Asler.Application, []},
       extra_applications: [:logger, :runtime_tools, :os_mon, :crypto]
     ]
   end
@@ -95,13 +95,13 @@ defmodule Typster.MixProject do
   # `vendor/pro/` empty, so the dependency is never declared and the open-core
   # build compiles cleanly under `--warning-as-errors`. Path deps never enter
   # `mix.lock`, so `deps.unlock --unused` in `precommit` has nothing to strip.
-  # The host dispatches to `Typster.Pro.*` at runtime via `Code.ensure_loaded?/1`
-  # (see `Typster.Features`), never at compile time.
+  # The host dispatches to `Asler.Pro.*` at runtime via `Code.ensure_loaded?/1`
+  # (see `Asler.Features`), never at compile time.
   defp pro_deps do
-    if File.exists?("vendor/pro/mix.exs") do
-      [{:typster_pro, path: "vendor/pro"}]
-    else
-      []
+    cond do
+      File.exists?("vendor/pro/lib/asler_pro.ex") -> [{:asler_pro, path: "vendor/pro"}]
+      File.exists?("vendor/pro/mix.exs") -> [{:typster_pro, path: "vendor/pro"}]
+      true -> []
     end
   end
 
@@ -122,9 +122,9 @@ defmodule Typster.MixProject do
         "bun assets install",
         "tailwind.install --if-missing"
       ],
-      "assets.build": ["compile", "tailwind typster", "bun js", "bun worker", "copy_wasm"],
+      "assets.build": ["compile", "tailwind asler", "bun js", "bun worker", "copy_wasm"],
       "assets.deploy": [
-        "tailwind typster --minify",
+        "tailwind asler --minify",
         "bun js --minify",
         "bun worker --minify",
         "copy_wasm",

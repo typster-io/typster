@@ -17,11 +17,11 @@ graph TB
     Client[Browser Client] -->|HTTP/WS| Phoenix[Phoenix Backend]
     Client -->|Local| Worker[Web Worker<br/>Typst WASM]
     Worker -->|SVG/PDF| Preview[Preview UI]
-    
+
     Phoenix -->|Queries| Postgres[(PostgreSQL)]
     Phoenix -->|Assets| MinIO[(MinIO/S3)]
     Phoenix -->|Jobs| Oban[Oban Workers]
-    
+
     Postgres -->|Metadata| Projects[Projects/Files/Revisions]
     MinIO -->|Binary| Assets[Images/Fonts]
     Oban -->|Background| Snapshots[Snapshot Generation]
@@ -42,10 +42,10 @@ graph TB
 
 **Schema modules:**
 
-- `lib/typster/projects/project.ex` - Project schema
-- `lib/typster/projects/file.ex` - File tree schema
-- `lib/typster/projects/file_revision.ex` - Version history
-- `lib/typster/assets/asset.ex` - Asset metadata
+- `lib/asler/projects/project.ex` - Project schema
+- `lib/asler/projects/file.ex` - File tree schema
+- `lib/asler/projects/file_revision.ex` - Version history
+- `lib/asler/assets/asset.ex` - Asset metadata
 
 **Key tables:**
 
@@ -78,10 +78,10 @@ This will fetch the latest compatible versions. Dependencies to add:
 
 **Create context modules:**
 
-- `lib/typster/projects.ex` - Project CRUD operations
-- `lib/typster/files.ex` - File tree operations (create, update, delete, list)
-- `lib/typster/revisions.ex` - Revision history management
-- `lib/typster/assets.ex` - Asset upload/download operations
+- `lib/asler/projects.ex` - Project CRUD operations
+- `lib/asler/files.ex` - File tree operations (create, update, delete, list)
+- `lib/asler/revisions.ex` - Revision history management
+- `lib/asler/assets.ex` - Asset upload/download operations
 
 **Key functions:**
 
@@ -92,7 +92,7 @@ This will fetch the latest compatible versions. Dependencies to add:
 
 ### 1.4 Phoenix Routes & LiveViews
 
-**Router updates (`lib/typster_web/router.ex`):**
+**Router updates (`lib/asler_web/router.ex`):**
 
 - Add project routes: `live "/projects", ProjectLive.Index`
 - Add editor route: `live "/projects/:id/edit", EditorLive`
@@ -100,9 +100,9 @@ This will fetch the latest compatible versions. Dependencies to add:
 
 **LiveView modules:**
 
-- `lib/typster_web/live/project_live/index.ex` - Project list/dashboard
-- `lib/typster_web/live/project_live/show.ex` - Project detail with file tree
-- `lib/typster_web/live/editor_live/index.ex` - Main editor interface
+- `lib/asler_web/live/project_live/index.ex` - Project list/dashboard
+- `lib/asler_web/live/project_live/show.ex` - Project detail with file tree
+- `lib/asler_web/live/editor_live/index.ex` - Main editor interface
 
 **Editor LiveView structure:**
 
@@ -172,8 +172,8 @@ This will create/update `assets/package.json` automatically with latest versions
 
 **Oban jobs:**
 
-- `lib/typster/jobs/periodic_snapshot.ex` - Create checkpoint revisions
-- `lib/typster/jobs/asset_cleanup.ex` - Clean orphaned assets
+- `lib/asler/jobs/periodic_snapshot.ex` - Create checkpoint revisions
+- `lib/asler/jobs/asset_cleanup.ex` - Clean orphaned assets
 
 ### 1.8 Asset Management
 
@@ -263,7 +263,7 @@ cd ..
 
 **Channel setup:**
 
-- `lib/typster_web/channels/document_channel.ex` - Yjs sync channel
+- `lib/asler_web/channels/document_channel.ex` - Yjs sync channel
 - Use `y-phoenix` provider on client
 - Broadcast updates to all connected clients
 
@@ -293,14 +293,14 @@ cd ..
 
 **Backend:**
 
-- `lib/typster/projects/` - Schema modules
-- `lib/typster/projects.ex` - Context
-- `lib/typster/files.ex` - Context
-- `lib/typster/revisions.ex` - Context
-- `lib/typster/assets.ex` - Context
-- `lib/typster/jobs/` - Oban workers
-- `lib/typster_web/live/editor_live/` - Editor LiveView
-- `lib/typster_web/live/project_live/` - Project management LiveViews
+- `lib/asler/projects/` - Schema modules
+- `lib/asler/projects.ex` - Context
+- `lib/asler/files.ex` - Context
+- `lib/asler/revisions.ex` - Context
+- `lib/asler/assets.ex` - Context
+- `lib/asler/jobs/` - Oban workers
+- `lib/asler_web/live/editor_live/` - Editor LiveView
+- `lib/asler_web/live/project_live/` - Project management LiveViews
 - Migrations in `priv/repo/migrations/`
 
 **Frontend:**

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <.live_title default="Asler" suffix=" · Phoenix Framework">
+      {assigns[:page_title]}
+    </.live_title>
+    <script>
+      (() => {
+        const key = "phx:theme";
+        const root = document.documentElement;
+
+        const getStoredTheme = () => {
+          try {
+            return localStorage.getItem(key);
+          } catch {
+            return null;
+          }
+        };
+
+        const storeTheme = (theme) => {
+          try {
+            if (theme === "system") {
+              localStorage.removeItem(key);
+            } else {
+              localStorage.setItem(key, theme);
+            }
+          } catch {}
+        };
+
+        const setTheme = (theme) => {
+          const next = theme === "light" || theme === "dark" ? theme : "system";
+
+          if (next === "system") {
+            root.removeAttribute("data-theme");
+          } else {
+            root.setAttribute("data-theme", next);
+          }
+
+          storeTheme(next);
+        };
+
+        setTheme(getStoredTheme());
+        window.addEventListener("storage", (e) => e.key === key && setTheme(e.newValue));
+        window.addEventListener("phx:set-theme", (e) => {
+          const source = e.target instanceof Element ? e.target.closest("[data-phx-theme]") : null;
+          setTheme(source && source.dataset.phxTheme);
+        });
+      })();
+    </script>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <script defer phx-track-static type="module" src={~p"/assets/js/app.js"}>
+    </script>
+  </head>
+  <body>
+    {@inner_content}
+  </body>
+</html>

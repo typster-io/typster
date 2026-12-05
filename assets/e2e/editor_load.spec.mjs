@@ -23,7 +23,7 @@ async function createProjectAndOpenEditor(page, name) {
   await expect(page).toHaveURL(/\/projects\/.+\/edit/)
 }
 
-test.describe('Typster Editor Workflow', () => {
+test.describe('Asler Editor Workflow', () => {
   test('should create a project and load the editor with a file', async ({ page }) => {
     await createProjectAndOpenEditor(page, 'E2E Smoke Test')
 

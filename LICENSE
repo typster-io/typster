@@ -1,14 +1,14 @@
-# Typster Noncommercial Share-Alike License 1.0.0
+# Asler Noncommercial Share-Alike License 1.0.0
 
-Licensor: Henri (Anrie) Abrahamyan, the owner of Typster, and successors and assigns
+Licensor: Henri (Anrie) Abrahamyan, the owner of Asler, and successors and assigns
 
 Required Notice: Copyright © 2025–2026 Henri (Anrie) Abrahamyan (<https://github.com/typster-io/typster>)
 
 > **Work in progress.** This license is a draft and will be revised, for example to add contact details for commercial licensing. These terms already apply to the software they come with. A later version applies only to the software it is published with, and you keep the version you received.
 
-Versions of Typster published up to and including commit `138b9e2` were released under the GNU Affero General Public License, version 3, and remain available under it. Everything after that commit is licensed only under these terms, subject to [Exclusions](#18-exclusions).
+Versions of Asler published up to and including commit `138b9e2` were released under the GNU Affero General Public License, version 3, and remain available under it. Everything after that commit is licensed only under these terms, subject to [Exclusions](#18-exclusions).
 
-This license is not the PolyForm Noncommercial License, the GNU Affero General Public License, or any license approved by the Open Source Initiative. Typster is source-available software, not open source software.
+This license is not the PolyForm Noncommercial License, the GNU Affero General Public License, or any license approved by the Open Source Initiative. Asler is source-available software, not open source software.
 
 ## In Plain Words
 
@@ -16,20 +16,20 @@ This summary helps you read the terms below. It is not part of them, and where t
 
 What you can do:
 
-1. Use Typster for free for your own personal purposes: study, hobby, a thesis, your own documents. That stays free even if you later sell or publish what you wrote.
-2. Use Typster for free inside a registered nonprofit or charity, for its nonprofit mission.
-3. Use the official Typster website. Its own terms of service govern that, not this license.
+1. Use Asler for free for your own personal purposes: study, hobby, a thesis, your own documents. That stays free even if you later sell or publish what you wrote.
+2. Use Asler for free inside a registered nonprofit or charity, for its nonprofit mission.
+3. Use the official Asler website. Its own terms of service govern that, not this license.
 4. Read, change and share the code under these terms.
 5. Keep everything you make. Your documents, templates and PDFs are yours.
 6. Count on no rug pull. Copies already released keep these terms, and if the project is abandoned for 24 months the latest version also becomes available under the AGPL-3.0.
 
 What you can't do:
 
-1. Use Typster in any business, or in any school, university, government body or other organization that isn't a registered nonprofit or charity, without a paid commercial license from the licensor. That includes internal use inside a company.
-2. Use Typster's code, documentation or design to build a competing product or service, even a free or noncommercial one.
+1. Use Asler in any business, or in any school, university, government body or other organization that isn't a registered nonprofit or charity, without a paid commercial license from the licensor. That includes internal use inside a company.
+2. Use Asler's code, documentation or design to build a competing product or service, even a free or noncommercial one.
 3. Keep your changes private once you share them or let others use them over a network. You must publish them under these same terms.
-4. Remove the credit to Typster and its author.
-5. Use the Typster name or logo to promote your own product without permission.
+4. Remove the credit to Asler and its author.
+5. Use the Asler name or logo to promote your own product without permission.
 
 ## Terms
 
@@ -51,7 +51,7 @@ The licensor grants you an additional copyright license to distribute copies of 
 
 (b) Every file you change must carry a prominent notice saying that you changed it and the date of the change.
 
-(c) Every running copy of the software that anyone other than you can use, changed or not, must show all of its users, from its main interface and reachable from the editor itself, the line "Based on Typster by Henri (Anrie) Abrahamyan", a link to these terms, and a link to the Corresponding Source of the version that is running. A footer or an "About" page reachable from the editor is enough. A notice only on a landing page, or one removed from a compiled or minified bundle, is not.
+(c) Every running copy of the software that anyone other than you can use, changed or not, must show all of its users, from its main interface and reachable from the editor itself, the line "Based on Asler by Henri (Anrie) Abrahamyan", a link to these terms, and a link to the Corresponding Source of the version that is running. A footer or an "About" page reachable from the editor is enough. A notice only on a landing page, or one removed from a compiled or minified bundle, is not.
 
 (d) You may not remove, hide or change any copyright notice, `Required Notice:` line, or attribution the licensor provided with the software.
 
@@ -122,9 +122,9 @@ Running, building and testing the software only to prepare a contribution submit
 
 Documents, Typst source files, templates, packages, fonts, images, PDFs and any other content that you or your users write, import or produce with the software, other than the software or any part of it, are not the software and are not works based on it. These terms place no conditions on them. Snippets and boilerplate that the software itself inserts into your files are licensed to you without conditions.
 
-### 12. Official Typster Service
+### 12. Official Asler Service
 
-These terms cover copies of the software. Using the official Typster website and services operated by the licensor is governed by their own terms of service, not by these terms, and is available to everyone on those terms.
+These terms cover copies of the software. Using the official Asler website and services operated by the licensor is governed by their own terms of service, not by these terms, and is available to everyone on those terms.
 
 ### 13. No Further Restrictions
 
@@ -140,7 +140,7 @@ You may have "fair use" rights for the software under the law. These terms do no
 
 ### 16. No Other Rights
 
-These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else. These terms do not imply any other licenses. They grant no rights in the name Typster or its logos, except to state the origin of the software as required by [Notices and Attribution](#4-notices-and-attribution). You may not use them to promote your product or service without the licensor's written permission.
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else. These terms do not imply any other licenses. They grant no rights in the name Asler or its logos, except to state the origin of the software as required by [Notices and Attribution](#4-notices-and-attribution). You may not use them to promote your product or service without the licensor's written permission.
 
 ### 17. Patent Defense
 
@@ -174,7 +174,7 @@ If a court finds any part of these terms unenforceable, the rest stays in effect
 
 (b) The licensor grants you now, taking effect only on the Abandonment Date, an additional license to use the latest version of the software published by the licensor on that date under the GNU Affero General Public License, version 3, only. Sections 8, 9 and 10 do not limit that additional license. [Exclusions](#18-exclusions) still applies to it.
 
-(c) The **Abandonment Date** is the first day on which, for the previous 24 months in a row, the licensor has done none of the following: published a new commit or release of the software in its official repository or an announced successor repository, operated the official Typster website or services, or offered commercial licenses for the software.
+(c) The **Abandonment Date** is the first day on which, for the previous 24 months in a row, the licensor has done none of the following: published a new commit or release of the software in its official repository or an announced successor repository, operated the official Asler website or services, or offered commercial licenses for the software.
 
 ### 23. Definitions
 

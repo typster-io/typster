@@ -45,7 +45,7 @@ scope "/", AppWeb do
   pipe_through [:browser, :require_authenticated_user]
 
   live_session :require_authenticated_user,
-    on_mount: [{TypsterWeb.UserAuth, :require_authenticated}] do
+    on_mount: [{AslerWeb.UserAuth, :require_authenticated}] do
     # phx.gen.auth generated routes
     live "/users/settings", UserLive.Settings, :edit
     live "/users/settings/confirm-email/:token", UserLive.Settings, :confirm_email
@@ -74,7 +74,7 @@ scope "/", MyAppWeb do
   pipe_through [:browser]
 
   live_session :current_user,
-    on_mount: [{TypsterWeb.UserAuth, :mount_current_scope}] do
+    on_mount: [{AslerWeb.UserAuth, :mount_current_scope}] do
     # our own routes that work with or without authentication
     live "/", PublicLive
   end
@@ -389,16 +389,16 @@ And **never** do this:
 
 <!-- development-guidelines-end -->
 
-<!-- typster-project-guidelines-start -->
-## Typster project context
+<!-- asler-project-guidelines-start -->
+## Asler project context
 
-- Typster is a Phoenix 1.8 + LiveView 1.1 app on Elixir 1.19 and Erlang/OTP 28
+- Asler is a Phoenix 1.8 + LiveView 1.1 app on Elixir 1.19 and Erlang/OTP 28
 - Core stack: PostgreSQL 19 through Ecto, RustFS (S3-compatible) object storage, Oban background jobs, Bun-managed frontend assets, Tailwind CSS, salad_ui, CodeMirror, Playwright E2E tests, Pixi, prek, and Docker Compose
 - Project overview lives in [README.md](README.md). Contributor workflow lives in [CONTRIBUTING.md](CONTRIBUTING.md). Design guidance lives in [docs/landing-style.md](docs/landing-style.md) and [docs/landing-redesign-guide.md](docs/landing-redesign-guide.md)
 - Main code layout:
-  - `lib/typster/` contains business logic contexts such as Accounts, Projects, Files, Assets, and Revisions
-  - `lib/typster_web/` contains Phoenix controllers, LiveViews, router, layouts, and components
-  - `assets/css/` contains Tailwind entrypoint and Typster design-system partials
+  - `lib/asler/` contains business logic contexts such as Accounts, Projects, Files, Assets, and Revisions
+  - `lib/asler_web/` contains Phoenix controllers, LiveViews, router, layouts, and components
+  - `assets/css/` contains Tailwind entrypoint and Asler design-system partials
   - `assets/js/` contains app JS, LiveView hooks, CodeMirror integration, file tree behavior, and Typst preview worker code
   - `assets/e2e/` contains Playwright specs
   - `priv/repo/` contains Ecto migrations and seeds
@@ -427,17 +427,17 @@ And **never** do this:
 ## Backend, database, and storage guidelines
 
 - Backend data access uses Ecto with PostgreSQL. Migrations and seeds live in `priv/repo/`
-- Development defaults to the `typster_dev` database. Tests use `typster_test`
+- Development defaults to the `asler_dev` database. Tests use `asler_test`
 - Local object storage is RustFS with S3-compatible APIs. Keep credentials, private endpoints, and bucket-specific secrets in environment variables
 - Oban is used for background jobs. Test config disables queues/plugins and uses manual testing mode
 - Backend changes must update or add Elixir tests for the changed behavior. Prefer focused test files first, then broader `mix test` or `mix precommit` when ready
 
 ## Translation guidelines
 
-- Typster uses Phoenix/Gettext through `TypsterWeb.Gettext`
+- Asler uses Phoenix/Gettext through `AslerWeb.Gettext`
 - Supported locales are `en` and `ru`
 - Translation catalogs live in `priv/gettext/<locale>/LC_MESSAGES/`; templates live in `priv/gettext/*.pot`
-- Locale switching is session-based through `/locale/:locale`, with supported locales defined in `lib/typster_web/controllers/locale_controller.ex`
+- Locale switching is session-based through `/locale/:locale`, with supported locales defined in `lib/asler_web/controllers/locale_controller.ex`
 - Wrap user-facing Elixir, HEEx, LiveView, and component copy in `gettext/1`, `gettext/2`, or `ngettext/3`
 - Prefer stable dotted keys such as `editor.compile`, `projects.index.title`, and `common.created_date`
 - Use interpolation placeholders instead of string concatenation, and keep placeholder names identical across locales
@@ -460,9 +460,9 @@ And **never** do this:
 ## Skills for agents
 
 - Use the `elixir-phoenix` skill for Phoenix, LiveView, Ecto, router, auth, tests, and Mix workflows
-- Use the `typster-design` skill for frontend, HEEx, CSS, marketing pages, tokens, dark mode, animation, copy, and component work
+- Use the `asler-design` skill for frontend, HEEx, CSS, marketing pages, tokens, dark mode, animation, copy, and component work
 - Use the `write-documentation` skill for README, CONTRIBUTING, AGENTS, docs, runbooks, and planning notes
 - Use the `playwright` skill or Browser plugin for rendered UI verification and Playwright-driven debugging
 - Use GitHub skills only for PR, issue, CI, review-comment, or publishing workflows
-- Any design-system decision that changes tokens, components, copy rules, or visual direction must update the relevant design docs named by the `typster-design` skill
-<!-- typster-project-guidelines-end -->
+- Any design-system decision that changes tokens, components, copy rules, or visual direction must update the relevant design docs named by the `asler-design` skill
+<!-- asler-project-guidelines-end -->

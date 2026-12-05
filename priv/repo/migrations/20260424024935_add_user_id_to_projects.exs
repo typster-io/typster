@@ -1,4 +1,4 @@
-defmodule Typster.Repo.Migrations.AddUserIdToProjects do
+defmodule Asler.Repo.Migrations.AddUserIdToProjects do
   use Ecto.Migration
 
   @legacy_email "legacy-project-owner@typster.local"

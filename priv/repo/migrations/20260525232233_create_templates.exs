@@ -1,4 +1,4 @@
-defmodule Typster.Repo.Migrations.CreateTemplates do
+defmodule Asler.Repo.Migrations.CreateTemplates do
   use Ecto.Migration
 
   def change do
