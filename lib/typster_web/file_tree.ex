@@ -232,6 +232,36 @@ defmodule TypsterWeb.FileTree do
   def chip_glyph("data"), do: "{}"
   def chip_glyph(_), do: "·"
 
+  defp tree_leaf_contents(assigns) do
+    ~H"""
+    <% kind = if @node.asset?, do: Map.get(@node, :kind, "img"), else: file_chip_kind(@node.name) %>
+    <span class={["ts-filechip", "ts-filechip--#{kind}"]}>{chip_glyph(kind)}</span>
+    <span class="truncate flex-1" title={@node.path}>{@node.name}</span>
+    <span :if={Map.get(@node, :smart)} class="ts-tree__smart">↳</span>
+    <span
+      :if={Map.get(@node, :meta, "") != ""}
+      class={["ts-tree__pill", kind == "font" && "ts-tree__pill--font"]}
+      title={Map.get(@node, :meta_title)}
+    >
+      {@node.meta}
+    </span>
+    <span
+      :if={not @node.asset? and Map.get(@badges, @node.path, 0) > 0}
+      class="ts-tree__badge"
+      title={ngettext("%{count} error", "%{count} errors", @badges[@node.path])}
+    >
+      {@badges[@node.path]}
+    </span>
+    <span
+      :if={Map.get(@node, :pinned, false)}
+      class="ts-tree__pin-ind"
+      title={gettext("editor.tree.pinned")}
+    >
+      <i data-lucide="pin" aria-hidden="true"></i>
+    </span>
+    """
+  end
+
   attr :nodes, :list, required: true
   attr :depth, :integer, default: 0
   attr :collapsed, :any, required: true
@@ -247,19 +277,31 @@ defmodule TypsterWeb.FileTree do
       <%= if node.type == :dir do %>
         <li
           class="ts-tree__item ts-tree__dir"
-          style={"padding-left: #{6 + @depth * 14}px"}
-          phx-click="toggle_dir"
-          phx-value-path={node.path}
+          style={"padding-left: #{6 + @depth * 14}px; --depth: #{@depth}"}
           data-dnd-dir={if @dnd, do: node.path}
         >
-          <.icon
-            name={
-              if expanded?(@collapsed, node.path), do: "hero-chevron-down", else: "hero-chevron-right"
-            }
-            class="size-3"
-          />
-          <span class="ts-filechip ts-filechip--folder" aria-hidden="true"></span>
-          <span class="truncate flex-1">{node.name}</span>
+          <button
+            type="button"
+            class="ts-tree__dirbtn"
+            phx-click="toggle_dir"
+            phx-value-path={node.path}
+            aria-expanded={to_string(expanded?(@collapsed, node.path))}
+            title={node.path}
+          >
+            <.icon
+              name={
+                if expanded?(@collapsed, node.path),
+                  do: "hero-chevron-down",
+                  else: "hero-chevron-right"
+              }
+              class="size-3"
+            />
+            <span class="ts-tree__ficon" aria-hidden="true">
+              <i data-lucide={if expanded?(@collapsed, node.path), do: "folder-open", else: "folder"}>
+              </i>
+            </span>
+            <span class="truncate flex-1">{node.name}</span>
+          </button>
         </li>
         <.tree_rows
           :if={expanded?(@collapsed, node.path)}
@@ -273,10 +315,9 @@ defmodule TypsterWeb.FileTree do
         />
       <% else %>
         <% can_drag = @dnd and not node.asset? and node.editable %>
+        <% selectable = not node.asset? and node.editable %>
         <li
           id={leaf_dom_id(node, @id_prefix)}
-          phx-click={if not node.asset? and node.editable, do: "select_file"}
-          phx-value-file-id={node.id}
           draggable={(can_drag or Map.get(node, :insert) != nil) && "true"}
           data-dnd-file={if can_drag, do: node.id}
           data-insert={Map.get(node, :insert)}
@@ -287,33 +328,22 @@ defmodule TypsterWeb.FileTree do
             (not node.asset? and not node.editable) && "is-disabled",
             (not node.asset? and @current_id == node.id) && "is-active"
           ]}
-          style={"padding-left: #{6 + @depth * 14 + 14}px"}
+          style={"padding-left: #{6 + @depth * 14 + 14}px; --depth: #{@depth}"}
         >
-          <% kind = if node.asset?, do: Map.get(node, :kind, "img"), else: file_chip_kind(node.name) %>
-          <span class={["ts-filechip", "ts-filechip--#{kind}"]}>{chip_glyph(kind)}</span>
-          <span class="truncate flex-1">{node.name}</span>
-          <span :if={Map.get(node, :smart)} class="ts-tree__smart">↳</span>
-          <span
-            :if={Map.get(node, :meta, "") != ""}
-            class={["ts-tree__pill", kind == "font" && "ts-tree__pill--font"]}
-            title={Map.get(node, :meta_title)}
+          <button
+            :if={selectable}
+            type="button"
+            class="ts-tree__open"
+            phx-click="select_file"
+            phx-value-file-id={node.id}
+            aria-current={if @current_id == node.id, do: "page"}
+            title={node.path}
           >
-            {node.meta}
-          </span>
-          <span
-            :if={not node.asset? and Map.get(@badges, node.path, 0) > 0}
-            class="ts-tree__badge"
-            title={ngettext("%{count} error", "%{count} errors", @badges[node.path])}
-          >
-            {@badges[node.path]}
-          </span>
-          <span
-            :if={Map.get(node, :pinned, false)}
-            class="ts-tree__pin-ind"
-            title={gettext("editor.tree.pinned")}
-          >
-            <i data-lucide="pin" aria-hidden="true"></i>
-          </span>
+            <.tree_leaf_contents node={node} badges={@badges} />
+          </button>
+          <div :if={not selectable} class="ts-tree__open" title={node.path}>
+            <.tree_leaf_contents node={node} badges={@badges} />
+          </div>
           <span class="ts-tree__actions">
             <button
               :if={not node.asset?}
@@ -321,6 +351,12 @@ defmodule TypsterWeb.FileTree do
               class={["ts-tree__act", Map.get(node, :pinned, false) && "is-on"]}
               phx-click="toggle_pin"
               phx-value-id={node.id}
+              title={
+                if(Map.get(node, :pinned, false),
+                  do: gettext("editor.tree.unpin"),
+                  else: gettext("editor.tree.pin")
+                )
+              }
               aria-label={
                 if(Map.get(node, :pinned, false),
                   do: gettext("editor.tree.unpin"),
@@ -339,7 +375,8 @@ defmodule TypsterWeb.FileTree do
               class="ts-tree__act ts-tree__act--danger"
               phx-click={if node.asset?, do: "delete_asset", else: "delete_file"}
               phx-value-id={node.id}
-              phx-confirm={gettext("editor.tree.delete_confirm")}
+              title={gettext("editor.tree.delete")}
+              data-confirm={gettext("editor.tree.delete_confirm")}
               aria-label={gettext("editor.tree.delete")}
             >
               <.icon name="hero-trash" class="size-3" />

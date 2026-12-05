@@ -12,11 +12,12 @@ defmodule TypsterWeb.UserLive.RegistrationTest do
       assert html =~ "Log in"
     end
 
-    test "renders inactive OAuth buttons", %{conn: conn} do
+    test "offers email registration", %{conn: conn} do
       {:ok, lv, _html} = live(conn, ~p"/users/register")
 
-      assert has_element?(lv, ".auth-oauth button[disabled]", "Continue with Google")
-      assert has_element?(lv, ".auth-oauth button[disabled]", "Continue with GitHub")
+      assert has_element?(lv, "#registration_form input[type=email]")
+      assert has_element?(lv, "#registration_submit")
+      refute has_element?(lv, "main button[disabled]")
     end
 
     test "redirects if already logged in", %{conn: conn} do

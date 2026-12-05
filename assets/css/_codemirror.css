@@ -6,7 +6,7 @@
    (it ships a light .cm-panels background that otherwise wins the cascade,
    since our editor theme isn't flagged dark). */
 .cm-editor .cm-panels {
-  background: var(--bg2);
+  background: var(--bg);
   color: var(--fg);
   border: 0;
 }
@@ -25,12 +25,11 @@
 .ts-cm-search__row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .ts-cm-search__row--replace {
   padding-top: 6px;
-  border-top: 1px solid var(--bd);
 }
 
 .ts-cm-search__group {
@@ -40,16 +39,16 @@
 }
 
 .ts-cm-search__input {
-  height: 30px;
-  width: 200px;
+  height: 28px;
+  width: 184px;
   padding: 0 10px;
   border: 1px solid var(--bd);
   border-radius: var(--r-sm);
-  background: var(--bg);
+  background: transparent;
   color: var(--fg);
   outline: none;
   font: 13px 'Inter', system-ui, sans-serif;
-  transition: box-shadow 200ms var(--ease);
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
 }
 .ts-cm-search__input::placeholder {
   color: var(--fg4);
@@ -59,7 +58,7 @@
 }
 
 .ts-cm-search__count {
-  min-width: 72px;
+  min-width: 68px;
   font-size: 12px;
   color: var(--fg3);
   white-space: nowrap;
@@ -75,13 +74,22 @@
   font: 600 12px 'JetBrains Mono', ui-monospace, monospace;
 }
 .ts-cm-search__toggle.is-active {
-  background: var(--pri-50);
+  background: transparent;
   color: var(--pri);
   border-color: var(--pri);
 }
 
 .ts-cm-search__close {
   margin-left: auto;
+}
+
+@media (max-width: 560px) {
+  .ts-cm-search { padding: 6px 8px; }
+  .ts-cm-search__row { flex-wrap: wrap; }
+  .ts-cm-search__input { flex: 1 1 9rem; width: auto; }
+  .ts-cm-search__count { order: 2; }
+  .ts-cm-search__row--replace .ts-cm-search__input { flex-basis: 100%; }
+  .ts-cm-search__close { margin-left: 0; }
 }
 
 /* Invalid regular expression: flag both the input and the count text. */
@@ -130,6 +138,7 @@
 
 /* Flex-center the marker in the gutter row so the dot sits on the line's
    vertical center (a fixed margin drifts below center on tall line-heights). */
+.cm-editor .cm-gutters .cm-gutter-lint { width: 16px; }
 .cm-gutter-lint .cm-gutterElement { padding: 0; display: flex; align-items: center; justify-content: center; }
 .cm-lint-marker {
   content: none;
@@ -210,5 +219,5 @@
 }
 
 /* Bottom lint panel (opened via the lint keymap) reuses .cm-diagnostic* rows. */
-.cm-panel.cm-panel-lint { background: var(--mk-bg2); border-top: 1px solid var(--mk-bd); }
+.cm-panel.cm-panel-lint { background: var(--mk-bg); border-top: 1px solid var(--mk-bd); }
 .cm-panel.cm-panel-lint ul [aria-selected] { background: var(--mk-bd2); }

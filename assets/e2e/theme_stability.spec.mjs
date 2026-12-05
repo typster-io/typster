@@ -62,3 +62,43 @@ test.describe("theme stability", () => {
     await expectStoredThemeToStayStable(page, "light")
   })
 })
+
+test("landing surfaces follow the system until a visitor picks a theme", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" })
+  await page.goto("/")
+  const nav = page.locator(".mk-nav")
+  const navFill = () => nav.evaluate(el => getComputedStyle(el).backgroundColor)
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark")
+  const systemDarkFill = await navFill()
+  expect(await page.evaluate(() => localStorage.getItem("phx:theme"))).toBeNull()
+
+  await page.emulateMedia({ colorScheme: "light" })
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light")
+  await expect.poll(navFill).not.toBe(systemDarkFill)
+
+  await page.locator(".mk-theme-toggle").click()
+  await expect.poll(navFill).toBe(systemDarkFill)
+  await page.emulateMedia({ colorScheme: "dark" })
+  await page.emulateMedia({ colorScheme: "light" })
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark")
+})
+
+test("switching theme updates a second open tab", async ({ page, context }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" })
+  await page.goto("/")
+  const other = await context.newPage()
+  await other.emulateMedia({ colorScheme: "light" })
+  await other.goto("/users/log-in")
+  await page.locator(".mk-theme-toggle").click()
+  await expect(other.locator("html")).toHaveAttribute("data-theme", "dark")
+  await expect(other.locator("html")).toHaveAttribute("data-theme-preference", "dark")
+})
+
+test("the landing page loads its three brand typefaces from the app", async ({ page }) => {
+  await page.goto("/")
+  const faces = await page.evaluate(async () => {
+    await document.fonts.ready
+    return [...new Set([...document.fonts].filter(face => face.status === "loaded").map(face => face.family))]
+  })
+  expect(faces).toEqual(expect.arrayContaining(["Inter", "Instrument Serif", "JetBrains Mono"]))
+})

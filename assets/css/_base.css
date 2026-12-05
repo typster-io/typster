@@ -1,55 +1,12 @@
-@layer tokens, base, effects;
-
-/* ── Tokens ────────────────────────────────────────────────────────────── */
-
-@layer tokens {
-  :root {
-    color-scheme: light;
-
-    --mk-bg: #eef0f4;
-    --mk-fg: #171725;
-
-    --mk-font-sans:
-      "Inter",
-      system-ui,
-      -apple-system,
-      blinkmacsystemfont,
-      "Segoe UI",
-      sans-serif;
-
-    --mk-noise-image: url("/images/noise-light.svg");
-    --mk-pattern-rgb: 120 128 148;
-    --mk-pattern-alpha-1: 0.022;
-    --mk-pattern-alpha-2: 0.014;
-    --mk-surface-overlay-opacity: 0.9;
-    --mk-surface-overlay-blend: multiply;
-
-    --mk-page-texture-height: 800px;
-    --mk-page-texture-solid-stop: 500px;
-  }
-
-  html[data-theme="dark"] {
-    color-scheme: dark;
-
-    --mk-bg: #0c0a14;
-    --mk-fg: #f4f1ff;
-
-    --mk-noise-image: url("/images/noise-dark.svg");
-    --mk-pattern-rgb: 180 185 210;
-    --mk-pattern-alpha-1: 0.018;
-    --mk-pattern-alpha-2: 0.012;
-    --mk-surface-overlay-opacity: 0.35;
-    --mk-surface-overlay-blend: screen;
-  }
-}
-
-/* ── Base / Body ───────────────────────────────────────────────────────── */
-
 @layer base {
+  :root {
+    --mk-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+
   html {
     min-block-size: 100%;
     overscroll-behavior: none;
-    background-color: var(--mk-bg);
   }
 
   body {
@@ -88,73 +45,30 @@
   }
 }
 
-/* ── Page Texture ──────────────────────────────────────────────────────── */
+html:root { background-color: var(--mk-bg); }
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
 
-@layer effects {
-  /* Same page texture on the landing body and the authenticated app shell
-     (`.ts-app`), so every page shares the grain/diagonal gradient. */
-  .mk-body::before,
-  .ts-app::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset-block-start: 0;
-    inset-inline: 0;
-    block-size: var(--mk-page-texture-height);
-    pointer-events: none;
-    opacity: var(--mk-surface-overlay-opacity);
-    mix-blend-mode: var(--mk-surface-overlay-blend);
+/* A shared keyboard indicator for interactive chrome, including icon-only actions. */
+:where(.mk-body, .ts-app, .share-public, .ts-404) :where(a, button, summary, select, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--mk-pri);
+  outline-offset: 2px;
+}
 
-    background-image:
-      var(--mk-noise-image),
-      repeating-linear-gradient(
-        115deg,
-        rgb(var(--mk-pattern-rgb) / 0) 0,
-        rgb(var(--mk-pattern-rgb) / 0) 3px,
-        rgb(var(--mk-pattern-rgb) / var(--mk-pattern-alpha-1)) 3px,
-        rgb(var(--mk-pattern-rgb) / var(--mk-pattern-alpha-1)) 6px
-      ),
-      repeating-linear-gradient(
-        118deg,
-        rgb(var(--mk-pattern-rgb) / 0) 0,
-        rgb(var(--mk-pattern-rgb) / 0) 8px,
-        rgb(var(--mk-pattern-rgb) / var(--mk-pattern-alpha-2)) 8px,
-        rgb(var(--mk-pattern-rgb) / var(--mk-pattern-alpha-2)) 14px
-      );
+:where(input, textarea) { caret-color: var(--mk-pri); }
 
-    background-size: 240px 240px, auto, auto;
-
-    mask-image: linear-gradient(
-      to bottom,
-      #000 0,
-      #000 var(--mk-page-texture-solid-stop),
-      transparent var(--mk-page-texture-height)
-    );
-
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      #000 0,
-      #000 var(--mk-page-texture-solid-stop),
-      transparent var(--mk-page-texture-height)
-    );
-  }
-
-  /* Theme pour: only the new layer is animated (clip-path keyframes from
-     `assets/js/app.js`). The old layer is left untouched — any transform
-     on it would expose the new layer at the viewport edges and paint an
-     opposite-color border during the transition. */
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-  }
-  ::view-transition-new(root) { z-index: 1; }
-  ::view-transition-old(root) { z-index: 0; }
-
-  @media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation-duration: 0.001ms;
-    }
-  }
+.ts-field-error {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mk-sp-1);
+  margin-top: var(--mk-sp-1);
+  color: var(--mk-error-h);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ts-field-error > span { align-self: flex-start; margin-top: 2px; }
+:is(.ts-input, .auth-input)[aria-invalid="true"] { border-color: var(--mk-error); }
+:is(.ts-input, .auth-input)[aria-invalid="true"]:focus {
+  border-color: var(--mk-error);
+  box-shadow: 0 0 0 3px var(--mk-error-50);
 }

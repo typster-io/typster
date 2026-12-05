@@ -27,19 +27,19 @@
   margin: 2px 0 4px 46px;
   padding: 6px 10px;
   border: 1px solid var(--mk-bd);
-  border-radius: 6px;
-  background: var(--mk-bg);
+  border-radius: 4px;
+  background: var(--mk-bg2);
   color: var(--mk-fg);
   font: 12px/1.45 "Inter", system-ui, sans-serif;
 }
 
 .cm-diag-lens.is-error {
-  background: var(--mk-error-50);
+  background: color-mix(in oklab, var(--mk-error-50) 60%, var(--mk-bg));
   border-color: var(--mk-error-bd);
   color: var(--mk-error-h);
 }
 .cm-diag-lens.is-warning {
-  background: var(--mk-warning-50);
+  background: color-mix(in oklab, var(--mk-warning-50) 60%, var(--mk-bg));
   border-color: var(--mk-warning-bd);
   color: var(--mk-warning-h);
 }
@@ -88,9 +88,9 @@
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--mk-bd);
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--mk-bg);
-  box-shadow: var(--mk-sh-lg);
+  box-shadow: var(--mk-sh-md);
 }
 
 .cm-qa__btn {
@@ -110,8 +110,8 @@
   transition: background 0.15s var(--mk-ease), color 0.15s var(--mk-ease);
 }
 .cm-qa__btn:hover { background: var(--mk-bg2); color: var(--mk-fg); }
-.cm-qa__btn.is-primary { background: var(--mk-pri-50); color: var(--mk-pri); }
-.cm-qa__btn.is-primary:hover { background: var(--mk-pri-100); color: var(--mk-pri); }
+.cm-qa__btn.is-primary { color: var(--mk-pri); }
+.cm-qa__btn.is-primary:hover { background: var(--mk-pri-50); color: var(--mk-pri); }
 
 .cm-qa__sep {
   width: 1px;
@@ -152,9 +152,9 @@
 .cm-tooltip.cm-tooltip-autocomplete,
 .cm-tooltip.cm-tooltip-autocomplete.cm-tooltip-autocomplete {
   border: 1px solid var(--mk-bd);
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--mk-bg);
-  box-shadow: var(--mk-sh-lg);
+  box-shadow: var(--mk-sh-md);
   overflow: hidden;
   font-family: inherit;
 }
@@ -193,27 +193,9 @@
   color: color-mix(in oklab, var(--mk-pri) 70%, var(--mk-fg4));
 }
 
-/* Completion type icons — CM emits .cm-completionIcon plus a kind modifier
-   (.cm-completionIcon-function etc). Keep them quiet and mono-aligned; map the
-   common Typst-relevant kinds to readable glyphs. */
-.cm-completionIcon {
-  width: 1em;
-  margin-right: 0;
-  opacity: 0.7;
-  font-size: 90%;
-}
-.cm-completionIcon-function::after,
-.cm-completionIcon-method::after { content: "ƒ"; }
-.cm-completionIcon-keyword::after { content: "◆"; }
-.cm-completionIcon-variable::after { content: "𝑥"; }
-.cm-completionIcon-property::after,
-.cm-completionIcon-field::after { content: "≡"; }
-.cm-completionIcon-type::after,
-.cm-completionIcon-class::after { content: "❖"; }
-.cm-completionIcon-constant::after,
-.cm-completionIcon-enum::after { content: "π"; }
-.cm-completionIcon-text::after,
-.cm-completionIcon-snippet::after { content: "✎"; }
+/* Completion labels and their detail carry enough meaning; decoration glyphs
+   made this task list noisier without improving selection. */
+.cm-completionIcon { display: none; }
 
 /* Side info panel for the focused completion. */
 .cm-tooltip.cm-completionInfo {
@@ -234,14 +216,14 @@
   display: inline-flex;
   align-items: flex-end;
   gap: 1px;
-  height: 12px;
+  height: 9px;
 }
 .ts-spark__bar {
-  width: 2px;
+  width: 1px;
   min-height: 1px;
   border-radius: 1px;
-  background: var(--mk-pri);
-  opacity: 0.85;
+  background: var(--mk-fg3);
+  opacity: 0.72;
 }
 .ts-spark__bar.is-warn { background: var(--mk-warning); }
 .ts-spark__bar.is-err { background: var(--mk-error); }

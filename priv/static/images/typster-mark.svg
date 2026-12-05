@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 2 236 236" role="img" aria-label="Typster">
+  <title>Typster</title>
+  <g transform="rotate(-13 128 128)">
+    <path fill="#363088" d="M16 80 76 111 120 80 148 45 153 83 211 103 238 130 187 158 136 169 101 193 99 166 72 147 22 173 40 127Z"/>
+    <path fill="#8880ed" d="M16 80 76 111 71 131Z"/>
+    <path fill="#c7c2ff" d="M22 173 71 131 76 111 72 147Z"/>
+    <path fill="#5147c6" d="M71 131 120 80 211 103 147 139Z"/>
+    <path fill="#8880ed" d="M71 131 147 139 99 166 72 147Z"/>
+    <path fill="#c7c2ff" d="M120 80 148 45 153 83 211 103Z"/>
+    <path fill="#5147c6" d="M147 139 211 103 238 130 187 158Z"/>
+    <path fill="#8880ed" d="M147 139 136 169 101 193 99 166Z"/>
+    <circle cx="210" cy="123" r="4.8" fill="#363088"/>
+  </g>
+</svg>

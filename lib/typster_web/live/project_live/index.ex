@@ -6,14 +6,6 @@ defmodule TypsterWeb.ProjectLive.Index do
   alias Typster.Sharing
   alias Typster.Templates
 
-  @accent_hexes %{
-    "indigo" => "#4f46e5",
-    "violet" => "#7c3aed",
-    "sky" => "#0ea5e9",
-    "emerald" => "#10b981",
-    "rose" => "#e11d48"
-  }
-
   @impl true
   def mount(_params, _session, socket) do
     # Claim any invites addressed to this user's email (and heal mis-linked
@@ -27,6 +19,7 @@ defmodule TypsterWeb.ProjectLive.Index do
      |> assign(:search, "")
      |> assign(:filter, "all")
      |> assign(:show_new_dialog, false)
+     |> assign(:project_form, project_form())
      |> assign(:file_counts, Projects.file_counts(socket.assigns.current_scope))
      |> assign(:templates, Templates.list_templates(socket.assigns.current_scope))
      |> allow_upload(:template,
@@ -64,15 +57,30 @@ defmodule TypsterWeb.ProjectLive.Index do
 
   @impl true
   def handle_event("new_project", _params, socket) do
-    {:noreply, assign(socket, :show_new_dialog, true)}
+    {:noreply,
+     socket
+     |> assign(:show_new_dialog, true)
+     |> assign(:project_form, project_form())}
   end
 
   @impl true
   def handle_event("close_dialog", _params, socket) do
-    {:noreply, assign(socket, :show_new_dialog, false)}
+    {:noreply,
+     socket
+     |> assign(:show_new_dialog, false)
+     |> assign(:project_form, project_form())}
   end
 
   @impl true
+  def handle_event("validate_project", params, socket) do
+    {:noreply,
+     assign(
+       socket,
+       :project_form,
+       project_form(Map.take(params, ["name", "template"]), :validate)
+     )}
+  end
+
   def handle_event("create_project", %{"name" => name} = params, socket) do
     scope = socket.assigns.current_scope
     name = String.trim(name)
@@ -87,8 +95,8 @@ defmodule TypsterWeb.ProjectLive.Index do
          |> assign(:file_counts, Projects.file_counts(scope))
          |> load_projects()}
 
-      {:error, _changeset} ->
-        {:noreply, socket}
+      {:error, changeset} ->
+        {:noreply, assign(socket, :project_form, to_form(changeset, as: nil))}
     end
   end
 
@@ -171,30 +179,86 @@ defmodule TypsterWeb.ProjectLive.Index do
     |> stream(:projects, filtered, reset: true)
   end
 
-  # "all" keeps newest-first; "recent" sorts by last update. Starred/Archive
-  # have no backing columns yet, so they intentionally resolve to an empty set.
+  # "all" keeps newest-first; "recent" sorts by last update.
   defp listed_projects(scope, "recent") do
     scope |> Projects.list_projects() |> Enum.sort_by(& &1.updated_at, {:desc, DateTime})
   end
 
-  defp listed_projects(_scope, filter) when filter in ["starred", "archive"], do: []
   defp listed_projects(scope, _all), do: Projects.list_projects(scope)
 
   defp file_count(counts, project_id), do: Map.get(counts, project_id, 0)
+
+  defp project_form(params \\ %{}, action \\ nil) do
+    changeset = Projects.change_project(%Typster.Projects.Project{}, params)
+    changeset = if action, do: %{changeset | action: action}, else: changeset
+    to_form(changeset, as: nil)
+  end
 
   # The current user owns this project (vs. reaching it as a collaborator).
   # Drives the "Shared" badge and gates owner-only actions like delete.
   defp owned?(scope, project), do: project.user_id == scope.user.id
 
-  # Deterministic accent hue per project name, so initials stay stable.
-  defp project_hue(name) do
-    keys = Map.keys(@accent_hexes) |> Enum.sort()
-    index = :erlang.phash2(name, length(keys))
-    Map.fetch!(@accent_hexes, Enum.at(keys, index))
+  # Project tile colors: {hue, chroma, tier}. Eight deep tiles carry a white
+  # letter, eight pale ones a dark letter, so neighbouring hues still differ in
+  # lightness. Yellows and limes are pale only (deep, they turn olive). Chroma
+  # is capped to stay inside sRGB in both themes.
+  @tile_palette [
+    {20, 0.15, :deep},
+    {145, 0.12, :deep},
+    {185, 0.086, :deep},
+    {235, 0.103, :deep},
+    {265, 0.15, :deep},
+    {290, 0.15, :deep},
+    {320, 0.15, :deep},
+    {350, 0.15, :deep},
+    {5, 0.065, :pale},
+    {45, 0.066, :pale},
+    {75, 0.098, :pale},
+    {100, 0.1, :pale},
+    {125, 0.1, :pale},
+    {165, 0.1, :pale},
+    {210, 0.1, :pale},
+    {300, 0.067, :pale}
+  ]
+
+  # Keyed on the id, so a rename keeps the color.
+  defp project_tile(project) do
+    Enum.at(@tile_palette, :erlang.phash2(project.id, length(@tile_palette)))
   end
 
+  defp tile_style(project) do
+    {hue, chroma, _tier} = project_tile(project)
+    "--ts-h: #{hue}; --ts-c: #{chroma}"
+  end
+
+  defp deep_tile?(project), do: elem(project_tile(project), 2) == :deep
+
+  # A name that opens with an emoji shows that emoji. Otherwise the first
+  # letter, else the first digit, else a dot.
   defp project_initial(name) do
-    name |> String.trim() |> String.first() |> Kernel.||("·") |> String.upcase()
+    name = to_string(name)
+
+    cond do
+      emoji = leading_emoji(name) ->
+        emoji
+
+      match = Regex.run(~r/\p{L}/u, name) || Regex.run(~r/\p{N}/u, name) ->
+        match |> hd() |> String.upcase()
+
+      true ->
+        "·"
+    end
+  end
+
+  defp emoji_initial?(name), do: leading_emoji(to_string(name)) != nil
+
+  # © and ® are pictographic in Unicode but render as text, so they don't count.
+  defp leading_emoji(name) do
+    grapheme = name |> String.trim() |> String.first()
+
+    if grapheme && grapheme not in ["©", "®"] &&
+         Regex.match?(~r/^(\p{Extended_Pictographic}|\p{Regional_Indicator})/u, grapheme),
+       do: grapheme
   end
 
   defp relative_time(%DateTime{} = dt) do

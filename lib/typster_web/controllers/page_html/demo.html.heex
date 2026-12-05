@@ -1,26 +1,25 @@
 <section class="mk-section mk-section-tinted mk-demo-section">
   <div class="mk-container">
-    <p class="mk-eyebrow mk-reveal">{gettext("landing.demo.eyebrow")}</p>
-    <h2 class="mk-section-h mk-reveal">
+    <h2 id="demo-heading" class="mk-section-h">
       {gettext("landing.demo.h")}
     </h2>
-    <div class="mk-demo-tabs mk-reveal">
-      <button class="mk-demo-tab is-active" data-tab="report" onclick="mkSwitchTab(this)">
+    <div class="mk-demo-tabs" role="group" aria-labelledby="demo-heading">
+      <button type="button" class="mk-demo-tab" aria-controls="demo-report" aria-pressed="true">
         {gettext("landing.demo.tab.report")}
       </button>
-      <button class="mk-demo-tab" data-tab="cv" onclick="mkSwitchTab(this)">
+      <button type="button" class="mk-demo-tab" aria-controls="demo-cv" aria-pressed="false">
         {gettext("landing.demo.tab.cv")}
       </button>
-      <button class="mk-demo-tab" data-tab="paper" onclick="mkSwitchTab(this)">
+      <button type="button" class="mk-demo-tab" aria-controls="demo-paper" aria-pressed="false">
         {gettext("landing.demo.tab.paper")}
       </button>
-      <button class="mk-demo-tab" data-tab="invoice" onclick="mkSwitchTab(this)">
+      <button type="button" class="mk-demo-tab" aria-controls="demo-invoice" aria-pressed="false">
         {gettext("landing.demo.tab.invoice")}
       </button>
     </div>
-    <div class="mk-demo-art mk-reveal">
+    <div class="mk-demo-art">
       <%!-- Report --%>
-      <div class="mk-demo-panel is-active" data-panel="report">
+      <div id="demo-report" class="mk-demo-panel">
         <div class="mk-demo-split">
           <div class="mk-demo-src">
             <div class="mk-mock-ln">
@@ -91,7 +90,7 @@
         </div>
       </div>
       <%!-- CV --%>
-      <div class="mk-demo-panel" data-panel="cv">
+      <div id="demo-cv" class="mk-demo-panel" hidden>
         <div class="mk-demo-split">
           <div class="mk-demo-src">
             <div class="mk-mock-ln">
@@ -145,7 +144,7 @@
         </div>
       </div>
       <%!-- Paper --%>
-      <div class="mk-demo-panel" data-panel="paper">
+      <div id="demo-paper" class="mk-demo-panel" hidden>
         <div class="mk-demo-split">
           <div class="mk-demo-src">
             <div class="mk-mock-ln">
@@ -202,7 +201,7 @@
         </div>
       </div>
       <%!-- Invoice --%>
-      <div class="mk-demo-panel" data-panel="invoice">
+      <div id="demo-invoice" class="mk-demo-panel" hidden>
         <div class="mk-demo-split">
           <div class="mk-demo-src">
             <div class="mk-mock-ln">

@@ -14,33 +14,22 @@
   height: 56px;
   padding: 0 12px 0 18px;
   border-radius: 18px;
-  background: rgba(255,255,255,.65);
-  border: 1px solid rgba(255,255,255,.5);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: color-mix(in oklab, var(--mk-bg) 94%, transparent);
+  border: 1px solid var(--mk-bd);
   box-shadow:
-    0 1px 0 rgba(255,255,255,.6) inset,
-    0 8px 24px -8px rgba(15,12,40,.18),
-    0 2px 6px -2px rgba(15,12,40,.08);
+    0 6px 18px -14px color-mix(in oklab, var(--mk-fg) 45%, transparent);
   transition: background 250ms var(--mk-ease-out), box-shadow 250ms var(--mk-ease-out);
 }
 .mk-nav.is-scrolled {
-  background: rgba(255,255,255,.82);
+  background: var(--mk-bg);
   box-shadow:
-    0 1px 0 rgba(255,255,255,.7) inset,
-    0 12px 32px -10px rgba(15,12,40,.22),
-    0 3px 8px -3px rgba(15,12,40,.10);
+    0 10px 24px -16px color-mix(in oklab, var(--mk-fg) 55%, transparent);
 }
 [data-theme="dark"] .mk-nav {
-  background: rgba(10,10,11,.88);
-  border-color: rgba(255,255,255,.08);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.06) inset,
-    0 8px 24px -8px rgba(0,0,0,.5),
-    0 2px 6px -2px rgba(0,0,0,.3);
+  background: color-mix(in oklab, var(--mk-bg) 94%, transparent);
 }
 [data-theme="dark"] .mk-nav.is-scrolled {
-  background: rgba(20,18,32,.78);
+  background: var(--mk-bg);
 }
 .mk-nav-links {
   display: flex;
@@ -74,16 +63,7 @@
 .mk-brand-mark {
   width: 28px;
   height: 28px;
-  /* Brand gradient — accent-aware (works for every --mk-pri), the darker
-     stop carries a clear diagonal sheen on the small tile. */
-  background: linear-gradient(135deg, var(--mk-pri) 0%, color-mix(in srgb, var(--mk-pri-h) 72%, #000) 100%);
-  border-radius: 7px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font: 700 15px 'JetBrains Mono', monospace;
-  letter-spacing: -.04em;
+  display: block;
   flex-shrink: 0;
 }
 
@@ -113,7 +93,7 @@
 }
 .mk-btn-lg { height: 48px; padding: 0 24px; font-size: 14px; font-weight: 600; border-radius: var(--mk-r); }
 .mk-btn-sm { height: 34px; padding: 0 14px; font-size: 12.5px; }
-.mk-btn-primary { background: var(--mk-pri); color: #fff; }
+.mk-btn-primary { background: var(--mk-pri); color: var(--mk-on-pri); }
 .mk-btn-light { background: #fff; color: #09090b; }
 .mk-btn-outline { border-color: var(--mk-bd); color: var(--mk-fg2); background: var(--mk-bg); }
 .mk-btn-ghost { color: var(--mk-fg2); }
@@ -133,24 +113,7 @@
   width: 34px;
   padding: 0;
 }
-.mk-theme-toggle svg { width: 16px; height: 16px; transition: transform 200ms var(--mk-ease-out); }
-/* While the pour is in flight, the toggle tilts like a vessel being emptied
-   and the icon swings back upright. Origin is the button's spout side. */
-.mk-theme-toggle.is-pouring {
-  animation: mk-pour-tilt 760ms cubic-bezier(.4, 0, .2, 1) both;
-  transform-origin: var(--mk-pour-x, 50%) 100%;
-}
-.mk-theme-toggle.is-pouring svg { transform: rotate(8deg); }
-@keyframes mk-pour-tilt {
-  0%   { transform: rotate(0) translateY(0); }
-  18%  { transform: rotate(-14deg) translateY(-1px); }
-  55%  { transform: rotate(-10deg) translateY(0); }
-  100% { transform: rotate(0) translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mk-theme-toggle.is-pouring,
-  .mk-theme-toggle.is-pouring svg { animation: none; transform: none; }
-}
+.mk-theme-toggle svg { width: 16px; height: 16px; }
 .mk-icon-12 { width: 12px; height: 12px; }
 .mk-icon-14 { width: 14px; height: 14px; }
 .mk-icon-16 { width: 16px; height: 16px; }
@@ -160,11 +123,63 @@
 [data-theme="dark"] .mk-icon-sun  { display: block; }
 [data-theme="dark"] .mk-icon-moon { display: none; }
 
+/* The compact header keeps the same destinations in a native popover. */
+.mk-nav-menu, #mk-mobile-links { display: none; }
+.mk-nav-links a[aria-current="page"],
+#mk-mobile-links a[aria-current="page"] {
+  background: var(--mk-bg2);
+  color: var(--mk-fg);
+  font-weight: 600;
+}
+
 /* responsive */
 @media (max-width: 900px) {
   .mk-nav-links { display: none; }
+  .mk-nav-menu {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-inline-start: var(--mk-sp-1);
+    color: var(--mk-fg2);
+    border-radius: var(--mk-r-sm);
+    cursor: pointer;
+    flex: none;
+  }
+  .mk-nav-menu:hover { background: var(--mk-bg2); }
+  #mk-mobile-links:popover-open {
+    display: grid;
+    position: fixed;
+    inset: 76px auto auto var(--mk-sp-3);
+    margin: 0;
+    min-width: 12rem;
+    max-width: calc(100vw - var(--mk-sp-6));
+    padding: var(--mk-sp-1);
+    border: 1px solid var(--mk-bd);
+    border-radius: var(--mk-r);
+    background: var(--mk-bg);
+    box-shadow: var(--mk-sh-lg);
+  }
+  #mk-mobile-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--mk-sp-3);
+    border-radius: var(--mk-r-sm);
+    color: var(--mk-fg2);
+    font-size: 14px;
+  }
+  #mk-mobile-links .mk-nav-menu-account { display: none; }
+  #mk-mobile-links a:hover { background: var(--mk-bg2); }
 }
 @media (max-width: 480px) {
   .mk-nav { top: 8px; width: calc(100% - 16px); height: 52px; padding: 0 10px 0 14px; border-radius: 14px; }
-  .mk-brand span { display: none; }
+  #mk-mobile-links:popover-open { top: 66px; }
+  #mk-mobile-links .mk-nav-menu-account { display: flex; border-top: 1px solid var(--mk-bd); }
+  .mk-nav:has(.mk-nav-menu) .mk-nav-account { display: none; }
+  .mk-nav .mk-brand span { display: none; }
+}
+@media (max-width: 360px) {
+  .mk-nav-cta { gap: var(--mk-sp-1); }
+  .mk-nav-cta .mk-btn:not(.mk-theme-toggle) { padding-inline: var(--mk-sp-2); }
 }

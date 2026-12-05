@@ -30,6 +30,83 @@ async function addMainFile(page) {
 }
 
 test.describe('Product UI redesign', () => {
+  test('projects dialog validates its name and keeps mobile controls reachable', async ({ page }) => {
+    test.setTimeout(45_000)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/projects')
+    await page.waitForFunction(() => window.liveSocket?.isConnected?.(), null, { timeout: 10_000 })
+
+    await page.locator('#new-project-button').click()
+    const dialog = page.locator('#new-project-dialog')
+    await expect(dialog).toBeVisible()
+    await expect(dialog).toHaveAttribute('role', 'dialog')
+    await expect(dialog.locator('input[name="name"]')).toBeFocused()
+
+    const nameInput = dialog.locator('input[name="name"]')
+    await nameInput.fill(' ')
+    await dialog.locator('button[type="submit"]').click()
+    await expect(dialog).toBeVisible()
+    await expect(nameInput).toHaveAttribute('aria-invalid', 'true')
+    await expect(nameInput).toHaveAttribute('aria-describedby', 'project_name-errors')
+    await expect(dialog.locator('#project_name-errors')).toBeVisible()
+
+    await page.locator('.ts-dialog__header .ts-btn--icon').click()
+    await expect(dialog).not.toBeVisible()
+    await expect(page.locator('#new-project-button')).toBeFocused()
+    await page.locator('#project-templates').scrollIntoViewIfNeeded()
+    await expect(page.locator('#project-templates')).toBeInViewport()
+    const templates = page.locator('#project-templates summary')
+    await expect(page.locator('.ts-tpl__drop')).toBeHidden()
+    await templates.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.ts-tpl__drop')).toBeVisible()
+    const fileInput = page.locator('#template-upload-form input[type="file"]')
+    await fileInput.focus()
+    await expect(fileInput).toBeFocused()
+    const fileChooser = page.waitForEvent('filechooser')
+    await page.keyboard.press('Space')
+    await fileChooser
+
+    const name = `Keep after cancel ${Date.now()}`
+    await page.locator('#new-project-button').click()
+    await dialog.locator('input[name="name"]').fill(name)
+    await dialog.locator('button[type="submit"]').click()
+    const row = page.locator('.ts-list__row').filter({ hasText: name })
+    await expect(row).toBeVisible()
+    await expect(page.locator('#project-filter button')).toHaveCount(2)
+
+    await Promise.all([
+      page.waitForEvent('dialog').then(dialog => dialog.dismiss()),
+      row.locator('[id^="delete-project-"]').click()
+    ])
+    await expect(row).toBeVisible()
+
+    await page.goto('/projects#templates-panel')
+    await expect(page.locator('.ts-tpl__drop')).toBeVisible()
+  })
+
+  test('account settings expose appearance and account changes on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/users/settings')
+    await page.locator('#accent-violet').click()
+    await expect(page.locator('.ts-app')).toHaveAttribute('data-accent', 'violet')
+    await page.locator('[data-phx-theme="dark"]').click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+    const email = page.locator('#email_form input[type=email]')
+    await expect(email).toBeHidden()
+    await page.locator('#settings-email summary').click()
+    await expect(email).toBeVisible()
+    await email.fill('invalid')
+    await expect(email).toHaveAttribute('aria-invalid', 'true')
+    await expect(email).toBeVisible()
+    const password = page.locator('#settings-password summary')
+    await password.focus()
+    await page.keyboard.press('Space')
+    await expect(page.locator('#password_form input[type=password]').first()).toBeVisible()
+    await expect(page.locator('#password_form input[type=password]')).toHaveCount(2)
+    expect(await page.locator('.ts-page').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+  })
+
   test('share modal: real link, invite, and a public read-only view', async ({ page }) => {
     test.setTimeout(120_000)
     await createProjectAndOpenEditor(page, 'quarterly-report')
@@ -45,7 +122,8 @@ test.describe('Product UI redesign', () => {
 
     // Pro features are gated.
     await expect(modal.locator('.perm-card.tone-write.gated .pro-badge')).toBeVisible()
-    await expect(modal.locator('.locked-section .lock-shield')).toBeVisible()
+    await modal.locator('#share-plan-details summary').click()
+    await expect(modal.locator('#share-plan-details a[href="/#pricing"]')).toBeVisible()
 
     // Invite a collaborator → they appear in the access list.
     await modal.locator('.share-tabs .tab').filter({ hasText: 'People' }).click()
@@ -79,6 +157,11 @@ test.describe('Product UI redesign', () => {
     // Pull the link token and open the cross-origin-framable embed view.
     const path = (await modal.locator('.link-box .path').textContent()).trim()
     const token = path.match(/key=([\w-]+)/)[1]
+    await modal.locator('.share-tabs [phx-value-tab="embed"]').click()
+    const frame = modal.locator('.embed-width-frame')
+    await modal.getByRole('button', { name: '640', exact: true }).click()
+    await expect(frame).toHaveCSS('max-width', '640px')
+    await expect(frame).toHaveCSS('transition-duration', '0s')
     await page.goto(`/embed/${token}`)
 
     // Redesigned embed chrome: identity bar, read-only pill, real read-only
@@ -218,18 +301,21 @@ test.describe('Product UI redesign', () => {
     await expect(page.locator('#command-palette')).toBeVisible()
     await expect(page.locator('#palette-input')).toBeFocused()
 
+    await page.locator('#palette-input').fill('unmatched-command-000')
+    await expect(page.locator('#command-palette [role="status"]')).toBeVisible()
     await page.locator('#palette-input').fill('settings')
     await expect(page.locator('.ts-palette__item').filter({ hasText: 'Settings' })).toBeVisible()
 
     await page.keyboard.press('Escape')
     await expect(page.locator('#command-palette')).not.toBeVisible()
+    await expect(page.locator('.ts-tb__omni')).toBeFocused()
   })
 
-  test('sidebar: Find file opens the palette, ⌘P too, and the outline tracks the cursor', async ({ page }) => {
+  test('command palette replaces the duplicate file finder, and the outline tracks the cursor', async ({ page }) => {
     await createProjectAndOpenEditor(page, 'Sidebar E2E')
     await addMainFile(page)
 
-    await page.locator('#sidebar-find-file').click()
+    await page.getByRole('button', { name: 'Open command palette' }).click()
     await expect(page.locator('#command-palette')).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(page.locator('#command-palette')).not.toBeVisible()
@@ -424,6 +510,13 @@ test.describe('Product UI redesign', () => {
     await page.getByRole('button', { name: 'Bold' }).click()
 
     await expect(cm).toContainText('*')
+
+    // Less frequent inserts moved out of the persistent toolbar, but remain
+    // reachable through the same command palette workflow.
+    await page.getByRole('button', { name: 'Open command palette' }).click()
+    await page.locator('#palette-input').fill('Table')
+    await page.locator('.ts-palette__item').filter({ hasText: 'Table' }).click()
+    await expect(cm).toContainText('#table(')
   })
 
   test('autocomplete completes a function to #name() with the caret inside', async ({ page }) => {
@@ -440,8 +533,10 @@ test.describe('Product UI redesign', () => {
     await expect(pop).toBeVisible({ timeout: 5_000 })
     await expect(pop.locator('.cm-completionLabel').first()).toContainText('figure')
 
-    // Accepting inserts "#figure()" with the caret between the parens.
-    await pop.locator('li').filter({ hasText: 'figure' }).first().click()
+    // The word may start behind the sticky line-number gutter.
+    const figure = pop.locator('li').filter({ hasText: 'figure' }).first()
+    await expect(figure).toBeInViewport()
+    await figure.click()
     await page.keyboard.type('image')
     await expect(cm).toContainText('#figure(image)')
   })
@@ -489,4 +584,23 @@ test.describe('Product UI redesign', () => {
     const download = await downloadPromise
     expect(download.suggestedFilename()).toBe('main.pdf')
   })
+})
+
+test('the compact account menu follows the system theme and closes with Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await createProjectAndOpenEditor(page, 'Account menu')
+  const account = page.locator('[popovertarget="tb-account-menu"]')
+  const menu = page.locator('#tb-account-menu')
+  await account.focus()
+  await page.keyboard.press('Enter')
+  await expect(menu).toBeInViewport({ ratio: 1 })
+  await menu.locator('[data-phx-theme="light"]').click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await menu.locator('[data-phx-theme="system"]').click()
+  await expect(menu.locator('[data-phx-theme="system"]')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeHidden()
+  await expect(account).toBeFocused()
 })

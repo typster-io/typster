@@ -1,6 +1,6 @@
 defmodule TypsterWeb.Components.UI.Button do
   @moduledoc """
-  Button component following the mira design system.
+  Button component aligned with Typster theme tokens.
   """
   use Phoenix.Component
 
@@ -62,14 +62,16 @@ defmodule TypsterWeb.Components.UI.Button do
 
   defp button_classes(variant, size) do
     base_classes =
-      "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none"
+      "inline-flex items-center justify-center rounded-md border border-transparent text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mk-pri)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mk-bg)] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none"
 
     variant_classes = %{
-      "default" => "bg-indigo-600 text-white hover:bg-indigo-700",
-      "ghost" => "hover:bg-gray-100 hover:text-gray-900 text-gray-700",
-      "outline" => "border border-gray-200 bg-transparent hover:bg-gray-100 text-gray-700",
-      "link" => "text-indigo-600 underline-offset-4 hover:underline",
-      "destructive" => "bg-red-600 text-white hover:bg-red-700"
+      "default" => "bg-[var(--mk-pri)] text-[var(--mk-on-pri)] hover:bg-[var(--mk-pri-h)]",
+      "ghost" => "text-[var(--mk-fg2)] hover:bg-[var(--mk-bg2)] hover:text-[var(--mk-fg)]",
+      "outline" =>
+        "border-[var(--mk-bd)] bg-transparent text-[var(--mk-fg2)] hover:bg-[var(--mk-bg2)] hover:text-[var(--mk-fg)]",
+      "link" =>
+        "text-[var(--mk-pri)] underline-offset-4 hover:text-[var(--mk-pri-h)] hover:underline",
+      "destructive" => "bg-[var(--mk-error)] text-[var(--mk-bg)] hover:bg-[var(--mk-error-h)]"
     }
 
     size_classes = %{

@@ -25,7 +25,7 @@
   top: -0.2em;
   left: -0.2em;
   background-color: inherit;
-  transition: transform 0.15s ease-in-out;
+  box-shadow: 0 0 0 2px var(--mk-bg);
 }
 
 .cm-ySelectionInfo {
@@ -34,18 +34,17 @@
   left: -1px;
   font: 600 11px/1 var(--font-sans, "Inter", system-ui, sans-serif);
   padding: 2px 5px;
-  border-radius: 4px 4px 4px 0;
-  color: #fff;
+  border-radius: 3px;
+  color: var(--mk-presence-ink);
   white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.2s ease-in-out;
+  opacity: 0.92;
   pointer-events: none;
   user-select: none;
   z-index: 5;
 }
 
-/* Reveal the name tag while the remote caret is fresh / on hover of its line. */
+/* Keep collaborator identity legible without a separate attention animation. */
 .cm-ySelectionCaret:hover > .cm-ySelectionInfo,
 .cm-ySelectionInfo {
-  opacity: 1;
+  opacity: 0.92;
 }

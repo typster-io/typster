@@ -1,54 +1,47 @@
 <section class="mk-hero">
-  <div class="mk-pill">
-    <span class="mk-pill-dot"></span> {gettext("landing.hero.badge")}
-  </div>
   <h1>{raw(gettext("landing.hero.title"))}</h1>
   <p class="mk-hero-sub">
     {gettext("landing.hero.sub")}
   </p>
   <div class="mk-hero-ctas">
     <.link navigate={~p"/users/register"} class="mk-btn mk-btn-primary mk-btn-lg">
-      {gettext("landing.hero.cta_primary")} <i data-lucide="arrow-right" class="mk-icon-14"></i>
+      {gettext("landing.hero.cta_primary")} <.icon name="hero-arrow-right" class="mk-icon-14" />
     </.link>
-    <a href="https://github.com/typster-io/typster" class="mk-btn mk-btn-outline mk-btn-lg">
-      <i data-lucide="github" class="mk-icon-16"></i> {gettext("landing.hero.cta_github")}
-    </a>
   </div>
-  <p class="mk-hero-fine">{gettext("landing.hero.fine")}</p>
+  <p class="mk-hero-fine">
+    <span class="mk-hero-status">{gettext("landing.hero.badge")}</span>
+    <span>{gettext("landing.hero.fine")}</span>
+  </p>
 
   <div class="mk-art">
     <div class="mk-mock">
       <div class="mk-mock-bar">
-        <span class="mk-mock-dot" style="background:#fb7185"></span>
-        <span class="mk-mock-dot" style="background:#fbbf24"></span>
-        <span class="mk-mock-dot" style="background:#34d399"></span>
-        <span style="margin-left:10px;font-size:12px">quarterly-report / main.typ</span>
-        <span style="margin-left:auto;display:flex;gap:6px">
-          <span style="padding:2px 8px;border-radius:4px;background:#eef2ff;color:#4f46e5;font-size:11px;font-weight:500">
-            {gettext("landing.mock.autosaved")}
-          </span>
-          <span style="padding:2px 8px;border-radius:4px;background:#f0fdf4;color:#16a34a;font-size:11px;font-weight:500">
-            ● {gettext("landing.mock.compiled")}
+        <span class="mk-mock-filename" dir="ltr">quarterly-report / main.typ</span>
+        <span class="mk-mock-status">
+          <span class="mk-badge mk-badge-primary">{gettext("landing.mock.autosaved")}</span>
+          <span class="mk-badge mk-badge-success">
+            <span class="mk-badge-dot" aria-hidden="true"></span>
+            {gettext("landing.mock.compiled")}
           </span>
         </span>
       </div>
       <aside class="mk-mock-side">
         <div class="mk-mock-side-h">{gettext("landing.mock.files")}</div>
         <div class="mk-mock-row active">
-          <i data-lucide="file" class="mk-icon-12"></i> main.typ
+          <.icon name="hero-document" class="mk-icon-12" /> main.typ
         </div>
         <div class="mk-mock-row">
-          <i data-lucide="file" class="mk-icon-12"></i> sections/intro.typ
+          <.icon name="hero-document" class="mk-icon-12" /> sections/intro.typ
         </div>
         <div class="mk-mock-row">
-          <i data-lucide="file" class="mk-icon-12"></i> sections/data.typ
+          <.icon name="hero-document" class="mk-icon-12" /> sections/data.typ
         </div>
         <div class="mk-mock-row">
-          <i data-lucide="file" class="mk-icon-12"></i> refs.bib
+          <.icon name="hero-document" class="mk-icon-12" /> refs.bib
         </div>
         <div class="mk-mock-side-h" style="margin-top:12px">{gettext("landing.mock.assets")}</div>
         <div class="mk-mock-row">
-          <i data-lucide="image" class="mk-icon-12"></i> cover.png
+          <.icon name="hero-photo" class="mk-icon-12" /> cover.png
         </div>
       </aside>
       <div class="mk-mock-src">

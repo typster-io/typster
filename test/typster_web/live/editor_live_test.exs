@@ -272,7 +272,7 @@ defmodule TypsterWeb.EditorLiveTest do
 
       # Selecting from the tree re-reads them too.
       {:ok, _} = Typster.Files.update_file_content(scope, ch1, "Beavers.")
-      view |> element("#select-file-#{ch1.id}") |> render_click()
+      view |> element("#select-file-#{ch1.id} .ts-tree__open") |> render_click()
 
       assert project_sources(view)["ch1.typ"] == "Beavers."
     end
@@ -460,8 +460,14 @@ defmodule TypsterWeb.EditorLiveTest do
 
     assert has_element?(view, "#assets-folder[aria-expanded=true]", "assets")
     assert has_element?(view, "#asset-tree [id$=\"asset-entry-#{image.id}\"]")
-    assert has_element?(view, "#sidebar-find-file", "Find file")
+    refute has_element?(view, ".ts-side__outline")
+
+    render_hook(view, "outline_parsed", %{
+      "items" => [%{"level" => 1, "text" => "Hello", "line" => 1}]
+    })
+
     assert has_element?(view, ".ts-side__outline .ts-side__head", "main.typ")
+    assert has_element?(view, "#outline .ts-outline__item", "Hello")
     assert has_element?(view, "#editor-shell[phx-drop-target]")
     refute has_element?(view, "#editor-sidebar[phx-drop-target]")
 
@@ -554,8 +560,7 @@ defmodule TypsterWeb.EditorLiveTest do
     file_fixture(project, user, %{path: "sections/intro.typ"})
     view = open_editor(conn, project)
 
-    # v3.1 merged top bar: project + folder segments, the last folder is active,
-    # and the filename is no longer in the crumb — it lives on the tab.
+    # The switcher names the project, the breadcrumb its folders, and the tab its file.
     assert has_element?(view, ".ts-tb__crumb .ts-tb__seg", "sections")
     assert has_element?(view, ".ts-tb__crumb .ts-tb__seg.is-active", "sections")
     refute has_element?(view, ".ts-tb__crumb .ts-tb__seg", "intro.typ")
@@ -574,6 +579,47 @@ defmodule TypsterWeb.EditorLiveTest do
     assert has_element?(view, "#tb-account-menu .ts-tb__menu-item.is-danger")
   end
 
+  test "the format bar offers marks, an insert menu, soft wrap and find",
+       %{conn: conn, user: user, project: project} do
+    file_fixture(project, user, %{path: "main.typ"})
+    view = open_editor(conn, project)
+
+    for cmd <- ~w(bold italic code math heading list enum link comment) do
+      assert has_element?(view, "#editor-formatbar #format-#{cmd}")
+    end
+
+    for cmd <- ~w(table figure equation footnote citation codeblock pagebreak) do
+      assert has_element?(view, "#format-insert-menu[popover] #insert-#{cmd}[role='menuitem']")
+    end
+
+    assert has_element?(view, "#format-insert[popovertarget='format-insert-menu']")
+
+    assert has_element?(
+             view,
+             "#wrap-toggle[phx-update='ignore'] button[aria-keyshortcuts='Alt+Z']"
+           )
+
+    assert has_element?(view, "#preview-nav[phx-hook='PreviewNav'] [data-zoom='fit']")
+    assert has_element?(view, "#preview-container[tabindex='0']")
+  end
+
+  test "the top bar labels the save state in text",
+       %{conn: conn, user: user, project: project} do
+    file_fixture(project, user, %{path: "main.typ"})
+    view = open_editor(conn, project)
+
+    assert has_element?(view, "#save-status[role='status'] .ts-savestat__label", "Saved")
+  end
+
+  test "the palette toggles soft wrap for an open file",
+       %{conn: conn, user: user, project: project} do
+    file_fixture(project, user, %{path: "main.typ"})
+    view = open_editor(conn, project)
+
+    render_click(view, "open_palette")
+    assert has_element?(view, "#palette-wrap")
+  end
+
   test "the top bar compile button reflects the latest successful compile",
        %{conn: conn, user: user, project: project} do
     file_fixture(project, user, %{path: "main.typ"})
@@ -581,7 +627,8 @@ defmodule TypsterWeb.EditorLiveTest do
 
     render_hook(view, "update_preview", %{"ms" => 47, "pages" => 1})
 
-    assert has_element?(view, ".ts-tb__compile.is-success", "47")
+    assert has_element?(view, ".ts-tb__compile.is-success", "Compiled")
+    assert has_element?(view, ".ts-statusbar__item", "47ms")
     refute has_element?(view, ".ts-tb__compile.is-error")
   end
 

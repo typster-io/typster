@@ -8,41 +8,28 @@
     phx-hook="CommandPalette"
     phx-drop-target={@uploads.dropped.ref}
   >
-    <%!-- Top bar v3.1 — merged chrome: project · breadcrumb · omnibox · compile · account --%>
+    <%!-- Keep navigation and command access in one calm, task-first row. --%>
     <div class="ts-tb" id="editor-topbar" phx-hook="LucideIcons">
       <.link
         navigate={~p"/projects"}
         class="ts-tb__proj"
         title={gettext("editor.topbar.switch_project")}
       >
-        <span class="ts-tb__proj-glyph">T</span>
+        <img
+          class="ts-tb__proj-glyph"
+          src={~p"/images/typster-mark.svg"}
+          alt=""
+          aria-hidden="true"
+        />
         <span class="truncate">{@project.name}</span>
         <i data-lucide="chevron-down" aria-hidden="true"></i>
       </.link>
 
-      <span class="ts-tb__div"></span>
-
-      <button
-        type="button"
-        class="ts-tb__navbtn"
-        onclick="history.back()"
-        aria-label={gettext("editor.topbar.back")}
-      >
-        <i data-lucide="chevron-left" aria-hidden="true"></i>
-      </button>
-      <button
-        type="button"
-        class="ts-tb__navbtn"
-        onclick="history.forward()"
-        aria-label={gettext("editor.topbar.forward")}
-      >
-        <i data-lucide="chevron-right" aria-hidden="true"></i>
-      </button>
-
       <nav class="ts-tb__crumb" aria-label={gettext("editor.breadcrumb")}>
-        <span :for={seg <- topbar_segments(@project, @current_file)}>
-          <span class={["ts-tb__seg", seg.last && "is-active"]}>{seg.name}</span>
-          <span :if={!seg.last} class="ts-tb__sep">/</span>
+        <% folders = topbar_segments(@current_file) %>
+        <span :for={{folder, i} <- Enum.with_index(folders)}>
+          <span :if={i > 0} class="ts-tb__sep">/</span>
+          <span class={["ts-tb__seg", i == length(folders) - 1 && "is-active"]}>{folder}</span>
         </span>
         <%!-- Current symbol (nearest heading above the cursor) — populated
               client-side by the CodeMirror hook, so it tracks every cursor
@@ -54,14 +41,12 @@
           phx-hook="SaveStatus"
           class={"ts-savestat ts-savestat--#{@save_status}"}
           title={save_status_label(@save_status)}
+          role="status"
         >
-          <span class="ts-savestat__dot"></span>
+          <span class="ts-savestat__dot" aria-hidden="true"></span>
+          <span class="ts-savestat__label">{save_status_label(@save_status)}</span>
         </div>
       </nav>
-
-      <span class="ts-tb__branch" title={gettext("editor.topbar.branch")}>
-        <i class="ts-tb__branch-glyph" data-lucide="git-branch" aria-hidden="true"></i> main
-      </span>
 
       <button
         type="button"
@@ -80,6 +65,7 @@
             collaborators: only the owner can manage sharing (enforced server-side). --%>
       <button
         type="button"
+        id="editor-share-button"
         class={["ts-btn ts-btn--ghost ts-btn--sm ts-tb__share", !@owner? && "is-inactive"]}
         phx-click={@owner? && "open_share"}
         disabled={!@owner?}
@@ -114,7 +100,6 @@
           >
             <i data-lucide="check" aria-hidden="true"></i>
             {gettext("editor.compiled")}
-            <span :if={@preview_stats.ms} class="ts-tb__compile-ms">{@preview_stats.ms}ms</span>
           </button>
         <% true -> %>
           <button
@@ -129,6 +114,15 @@
             </span>
           </button>
       <% end %>
+
+      <div
+        id="editor-save-status-mobile"
+        class={"ts-savestat ts-savestat--#{@save_status} ts-tb__mobile-save"}
+        role="status"
+        aria-label={save_status_label(@save_status)}
+      >
+        <span class="ts-savestat__dot"></span>
+      </div>
 
       <span :if={@collaborators != []} class="ts-tb__div"></span>
       <div
@@ -151,7 +145,7 @@
           <button
             type="button"
             class="mk-theme-toggle"
-            onclick="toggleMkTheme(this)"
+            onclick="toggleMkTheme()"
             aria-label={gettext("layout.theme.toggle")}
           >
             <i data-lucide="moon" class="mk-icon-moon" aria-hidden="true"></i>
@@ -172,7 +166,7 @@
           <button
             type="button"
             class="ts-tb__avatar"
-            phx-click={JS.toggle(to: "#tb-account-menu")}
+            popovertarget="tb-account-menu"
             aria-label={gettext("editor.topbar.account")}
           >
             <span>{user_initials(@current_scope)}</span>
@@ -180,8 +174,9 @@
           </button>
           <div
             id="tb-account-menu"
-            class="ts-tb__menu hidden"
-            phx-click-away={JS.hide(to: "#tb-account-menu")}
+            class="ts-tb__menu"
+            popover="auto"
+            aria-label={gettext("editor.topbar.account")}
           >
             <div class="ts-tb__menu-who">
               <div class="ts-tb__menu-name">{user_display_name(@current_scope)}</div>
@@ -191,13 +186,28 @@
             </div>
             <div class="ts-tb__menu-label">{gettext("editor.topbar.appearance")}</div>
             <div class="ts-tb__menu-segs">
-              <button type="button" class="ts-tb__menu-seg" onclick="setMkTheme('light')">
+              <button
+                type="button"
+                class="ts-tb__menu-seg"
+                phx-click={JS.dispatch("phx:set-theme")}
+                data-phx-theme="light"
+              >
                 <i data-lucide="sun" aria-hidden="true"></i> {gettext("layout.theme.light")}
               </button>
-              <button type="button" class="ts-tb__menu-seg" onclick="setMkTheme('dark')">
+              <button
+                type="button"
+                class="ts-tb__menu-seg"
+                phx-click={JS.dispatch("phx:set-theme")}
+                data-phx-theme="dark"
+              >
                 <i data-lucide="moon" aria-hidden="true"></i> {gettext("layout.theme.dark")}
               </button>
-              <button type="button" class="ts-tb__menu-seg" onclick="setMkTheme('system')">
+              <button
+                type="button"
+                class="ts-tb__menu-seg"
+                phx-click={JS.dispatch("phx:set-theme")}
+                data-phx-theme="system"
+              >
                 {gettext("layout.theme.system")}
               </button>
             </div>
@@ -217,6 +227,50 @@
       </div>
     </div>
 
+    <%!-- On narrow screens the editor becomes a single, deliberate workspace.
+          The hook keeps these tabs keyboard-operable and asks CodeMirror to
+          measure itself after Source becomes visible. --%>
+    <nav
+      id="editor-panel-switcher"
+      class="ts-editor__switcher"
+      role="tablist"
+      aria-label={gettext("editor.mobile_panels")}
+      phx-hook="EditorPanelSwitcher"
+      phx-update="ignore"
+    >
+      <button
+        type="button"
+        id="editor-panel-files"
+        data-editor-panel="files"
+        role="tab"
+        aria-selected="false"
+        aria-controls="editor-sidebar"
+      >
+        <.icon name="hero-folder" class="size-4" /> {gettext("editor.files")}
+      </button>
+      <button
+        type="button"
+        id="editor-panel-source"
+        class="is-active"
+        data-editor-panel="source"
+        role="tab"
+        aria-selected="true"
+        aria-controls="editor-source"
+      >
+        <.icon name="hero-code-bracket" class="size-4" /> {gettext("editor.source")}
+      </button>
+      <button
+        type="button"
+        id="editor-panel-preview"
+        data-editor-panel="preview"
+        role="tab"
+        aria-selected="false"
+        aria-controls="editor-preview"
+      >
+        <.icon name="hero-eye" class="size-4" /> {gettext("editor.preview")}
+      </button>
+    </nav>
+
     <%!-- Three-pane window --%>
     <div class="ts-editor__body">
       <div class="ts-window ts-editor__panes">
@@ -224,6 +278,8 @@
         <aside
           class="ts-side"
           id="editor-sidebar"
+          role="tabpanel"
+          aria-labelledby="editor-panel-files"
           phx-hook="LucideIcons"
         >
           <%!-- Shown by CSS while a file from the desktop hovers the window. --%>
@@ -233,19 +289,6 @@
               {gettext("editor.upload_drop")}
             </span>
           </div>
-          <button
-            type="button"
-            id="sidebar-find-file"
-            class="ts-side__find"
-            phx-click="open_palette"
-          >
-            <.icon name="hero-magnifying-glass" class="size-3.5" />
-            <span class="truncate">{gettext("editor.find_file")}</span>
-            <span class="ts-kbd ts-kbd--combo">
-              <span class="ts-mac">⌘</span><span class="ts-other">Ctrl</span>P
-            </span>
-          </button>
-
           <div class="ts-side__scroll">
             <div :if={pinned_files(@file_tree) != []}>
               <div class="ts-side__head ts-side__head--sub">{gettext("editor.pinned")}</div>
@@ -273,6 +316,7 @@
                   class="ts-btn ts-btn--outline ts-btn--sm ts-viewmenu__btn"
                   phx-click={JS.toggle(to: "#file-viewmenu")}
                   aria-label={gettext("editor.view.label")}
+                  title={gettext("editor.view.label")}
                 >
                   <.icon name="hero-arrows-right-left" class="size-3" />
                   {TypsterWeb.FileTree.view_label(@file_view_mode)}
@@ -282,6 +326,7 @@
                   phx-click="new_folder"
                   class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
                   aria-label={gettext("editor.new_folder")}
+                  title={gettext("editor.new_folder")}
                 >
                   <.icon name="hero-folder-plus" class="size-3" />
                 </button>
@@ -290,6 +335,7 @@
                   phx-click="new_file"
                   class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
                   aria-label={gettext("editor.new_file")}
+                  title={gettext("editor.new_file")}
                 >
                   <.icon name="hero-plus" class="size-3" />
                 </button>
@@ -439,7 +485,9 @@
                       name={if @assets_open, do: "hero-chevron-down", else: "hero-chevron-right"}
                       class="size-3"
                     />
-                    <span class="ts-filechip ts-filechip--folder" aria-hidden="true"></span>
+                    <span class="ts-tree__ficon" aria-hidden="true">
+                      <i data-lucide={if @assets_open, do: "folder-open", else: "folder"}></i>
+                    </span>
                     <span class="truncate flex-1">{Typster.Assets.reference_dir()}</span>
                   </button>
                 </div>
@@ -466,7 +514,7 @@
             <% end %>
           </div>
 
-          <div class="ts-side__outline">
+          <div :if={@outline_count > 0} class="ts-side__outline">
             <div class="ts-side__head">
               <span class="truncate">
                 {gettext("editor.outline")}<span
@@ -519,132 +567,185 @@
         </aside>
 
         <%!-- Source pane: tab bar + formatting toolbar + CodeMirror --%>
-        <section class="ts-source">
+        <section
+          class="ts-source"
+          id="editor-source"
+          role="tabpanel"
+          aria-labelledby="editor-panel-source"
+          aria-label={gettext("editor.source")}
+        >
           <.form id="dropped-upload-form" for={%{}} phx-change="validate_dropped" class="hidden">
             <.live_file_input upload={@uploads.dropped} />
           </.form>
-          <div class="ts-source__tabs" id="editor-tabs" phx-hook="LucideIcons">
-            <%= for file <- open_tabs(@file_tree, @open_file_ids) do %>
-              <% {folder, name} = split_path(file.path) %>
-              <% kind = TypsterWeb.FileTree.file_chip_kind(file.path) %>
-              <div
-                class={["ts-tab", @current_file && @current_file.id == file.id && "is-active"]}
-                phx-click="select_file"
-                phx-value-file-id={file.id}
-              >
-                <span :if={file.pinned} class="ts-tab__pin" title={gettext("editor.tree.pinned")}>
-                  <i data-lucide="pin" aria-hidden="true"></i>
-                </span>
-                <span class={["ts-filechip", "ts-filechip--#{kind}"]}>
-                  {TypsterWeb.FileTree.chip_glyph(kind)}
-                </span>
-                <span class="ts-tab__label">
-                  <span :if={folder} class="ts-tab__folder">{folder}/</span>{name}
-                </span>
-                <span
-                  class="ts-tab__close"
-                  phx-click="close_tab"
-                  phx-value-id={file.id}
-                  aria-label={gettext("editor.tab.close")}
-                >
-                  <.icon name="hero-x-mark" class="size-3" />
-                </span>
-              </div>
-            <% end %>
-            <div :if={@open_file_ids == []} class="ts-tab is-active ts-tab--empty">
-              {gettext("editor.no_file")}
+          <div
+            :if={@open_file_ids != [] || @current_file}
+            class="ts-source__chrome"
+            id="editor-source-chrome"
+          >
+            <div class="ts-source__tabs" id="editor-tabs" phx-hook="LucideIcons">
+              <%= for file <- open_tabs(@file_tree, @open_file_ids) do %>
+                <% {folder, name} = split_path(file.path) %>
+                <% kind = TypsterWeb.FileTree.file_chip_kind(file.path) %>
+                <div class={[
+                  "ts-tab",
+                  @current_file && @current_file.id == file.id && "is-active"
+                ]}>
+                  <button
+                    type="button"
+                    class="ts-tab__select"
+                    phx-click="select_file"
+                    phx-value-file-id={file.id}
+                    title={file.path}
+                    aria-label={file.path}
+                    aria-pressed={to_string(@current_file != nil && @current_file.id == file.id)}
+                  >
+                    <span
+                      :if={file.pinned}
+                      class="ts-tab__pin"
+                      title={gettext("editor.tree.pinned")}
+                    >
+                      <i data-lucide="pin" aria-hidden="true"></i>
+                    </span>
+                    <span class={["ts-filechip", "ts-filechip--#{kind}"]}>
+                      {TypsterWeb.FileTree.chip_glyph(kind)}
+                    </span>
+                    <span class="ts-tab__label">
+                      <span :if={folder} class="ts-tab__folder">{folder}/</span>{name}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    class="ts-tab__close"
+                    phx-click="close_tab"
+                    phx-value-id={file.id}
+                    aria-label={gettext("editor.tab.close_named", path: file.path)}
+                  >
+                    <.icon name="hero-x-mark" class="size-3" />
+                  </button>
+                </div>
+              <% end %>
             </div>
-          </div>
 
-          <div class="ts-formatbar">
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "bold"})}
-              aria-label={gettext("editor.format.bold")}
-              title={gettext("editor.format.bold")}
+            <%!-- Formatting: frequent marks scroll on narrow panes; Insert,
+                  soft wrap and Find stay pinned at the end so they are
+                  always reachable. --%>
+            <div
+              :if={@current_file}
+              id="editor-formatbar"
+              class="ts-formatbar"
+              phx-hook="LucideIcons"
+              role="toolbar"
+              aria-label={gettext("editor.source")}
             >
-              <i data-lucide="bold" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "italic"})}
-              aria-label={gettext("editor.format.italic")}
-              title={gettext("editor.format.italic")}
-            >
-              <i data-lucide="italic" aria-hidden="true"></i>
-            </button>
-            <span class="ts-formatbar__sep"></span>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "heading"})}
-              aria-label={gettext("editor.format.heading")}
-              title={gettext("editor.format.heading")}
-            >
-              <i data-lucide="heading" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "list"})}
-              aria-label={gettext("editor.format.list")}
-              title={gettext("editor.format.list")}
-            >
-              <i data-lucide="list" aria-hidden="true"></i>
-            </button>
-            <span class="ts-formatbar__sep"></span>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "math"})}
-              aria-label={gettext("editor.format.math")}
-              title={gettext("editor.format.math")}
-            >
-              <i data-lucide="sigma" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "link"})}
-              aria-label={gettext("editor.format.link")}
-              title={gettext("editor.format.link")}
-            >
-              <i data-lucide="link-2" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "table"})}
-              aria-label={gettext("editor.format.table")}
-              title={gettext("editor.format.table")}
-            >
-              <i data-lucide="table" aria-hidden="true"></i>
-            </button>
-            <span class="ts-formatbar__sep"></span>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "image"})}
-              aria-label={gettext("editor.format.image")}
-              title={gettext("editor.format.image")}
-            >
-              <i data-lucide="image" aria-hidden="true"></i>
-            </button>
-            <span class="ts-formatbar__sep"></span>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "search"})}
-              aria-label={gettext("editor.find")}
-              title={gettext("editor.find")}
-            >
-              <i data-lucide="search" aria-hidden="true"></i>
-            </button>
-            <span :if={@current_file} class="ts-formatbar__hint">
-              {@editor_language} · {@current_file.path}
-            </span>
+              <div class="ts-formatbar__scroll">
+                <% groups = [
+                  [
+                    {"bold", "bold", gettext("editor.format.bold"), "Meta+B Control+B"},
+                    {"italic", "italic", gettext("editor.format.italic"), "Meta+I Control+I"},
+                    {"code", "code", gettext("editor.format.code"), "Meta+E Control+E"},
+                    {"math", "sigma", gettext("editor.format.math"), nil}
+                  ],
+                  [
+                    {"heading", "heading", gettext("editor.format.heading"), nil},
+                    {"list", "list", gettext("editor.format.list"),
+                     "Meta+Shift+8 Control+Shift+8"},
+                    {"enum", "list-ordered", gettext("editor.format.enum"),
+                     "Meta+Shift+7 Control+Shift+7"}
+                  ],
+                  [
+                    {"link", "link-2", gettext("editor.format.link"), nil},
+                    {"comment", "square-slash", gettext("editor.format.comment"),
+                     "Meta+/ Control+/"}
+                  ]
+                ] %>
+                <%= for {group, gi} <- Enum.with_index(groups) do %>
+                  <span :if={gi > 0} class="ts-formatbar__sep"></span>
+                  <button
+                    :for={{cmd, icon, label, keys} <- group}
+                    type="button"
+                    id={"format-#{cmd}"}
+                    class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                    phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: cmd})}
+                    aria-label={label}
+                    aria-keyshortcuts={keys}
+                    title={label}
+                  >
+                    <i data-lucide={icon} aria-hidden="true"></i>
+                  </button>
+                <% end %>
+              </div>
+              <div class="ts-formatbar__end">
+                <button
+                  type="button"
+                  id="format-insert"
+                  class="ts-btn ts-btn--ghost ts-btn--sm ts-formatbar__menu"
+                  popovertarget="format-insert-menu"
+                  aria-haspopup="menu"
+                  title={gettext("editor.format.insert")}
+                >
+                  <i data-lucide="square-plus" aria-hidden="true"></i>
+                  <span class="ts-formatbar__menu-label">{gettext("editor.format.insert")}</span>
+                  <i data-lucide="chevron-down" aria-hidden="true"></i>
+                </button>
+                <div
+                  id="format-insert-menu"
+                  class="ts-pop"
+                  popover="auto"
+                  role="menu"
+                  data-anchor-pop
+                  data-align="end"
+                  aria-label={gettext("editor.format.insert")}
+                >
+                  <button
+                    :for={
+                      {cmd, icon, label} <- [
+                        {"table", "table", gettext("editor.insert.table")},
+                        {"figure", "image", gettext("editor.insert.figure")},
+                        {"equation", "sigma", gettext("editor.insert.equation")},
+                        {"footnote", "superscript", gettext("editor.insert.footnote")},
+                        {"citation", "quote", gettext("editor.insert.citation")},
+                        {"codeblock", "square-code", gettext("editor.insert.codeblock")},
+                        {"pagebreak", "separator-horizontal", gettext("editor.insert.pagebreak")}
+                      ]
+                    }
+                    type="button"
+                    id={"insert-#{cmd}"}
+                    role="menuitem"
+                    class="ts-pop__item"
+                    popovertarget="format-insert-menu"
+                    popovertargetaction="hide"
+                    phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: cmd})}
+                  >
+                    <i data-lucide={icon} aria-hidden="true"></i>
+                    <span>{label}</span>
+                  </button>
+                </div>
+                <span class="ts-formatbar__sep"></span>
+                <span id="wrap-toggle" phx-hook="WrapToggle" phx-update="ignore" class="contents">
+                  <button
+                    type="button"
+                    class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm ts-formatbar__toggle"
+                    phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "wrap"})}
+                    aria-pressed="true"
+                    aria-label={gettext("editor.wrap")}
+                    aria-keyshortcuts="Alt+Z"
+                    title={gettext("editor.wrap")}
+                  >
+                    <i data-lucide="text-wrap" aria-hidden="true"></i>
+                  </button>
+                </span>
+                <button
+                  type="button"
+                  class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
+                  phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "search"})}
+                  aria-label={gettext("editor.find")}
+                  aria-keyshortcuts="Meta+F Control+F"
+                  title={gettext("editor.find")}
+                >
+                  <i data-lucide="search" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
           </div>
 
           <div
@@ -665,14 +766,18 @@
           >
           </div>
           <div :if={!@current_file} class="ts-emptystate">
-            <div class="ts-emptystate__tile ts-serif">T</div>
             <h3 class="ts-emptystate__title">
               {gettext("editor.empty.title_lead")}
               <span class="ts-serif">{gettext("editor.empty.title_accent")}</span>
             </h3>
             <p class="ts-emptystate__sub">{gettext("editor.empty.sub")}</p>
             <div class="ts-emptystate__actions">
-              <button type="button" phx-click="new_file" class="ts-btn ts-btn--primary ts-btn--sm">
+              <button
+                type="button"
+                phx-click="new_file"
+                class="ts-btn ts-btn--primary ts-btn--sm"
+                data-editor-open-files
+              >
                 <.icon name="hero-plus" class="size-3" /> {gettext("editor.empty.new_file")}
               </button>
               <button
@@ -688,7 +793,13 @@
         </section>
 
         <%!-- Preview pane --%>
-        <section class="ts-preview">
+        <section
+          class="ts-preview"
+          id="editor-preview"
+          role="tabpanel"
+          aria-labelledby="editor-panel-preview"
+          aria-label={gettext("editor.preview")}
+        >
           <div class="ts-preview__bar">
             <span>{gettext("editor.preview")}</span>
             <%= cond do %>
@@ -709,30 +820,95 @@
                 <span class="ts-pill ts-pill--success">
                   <span class="ts-pill__dot"></span>{gettext("editor.compiled")}
                 </span>
-                <span :if={@preview_stats.ms} class="ts-preview__ms">{@preview_stats.ms}ms</span>
               <% true -> %>
                 <span class="ts-pill">
                   <span class="ts-pill__dot"></span>{gettext("editor.status_ready")}
                 </span>
             <% end %>
             <div class="ts-spacer" />
-            <div id="preview-zoom" phx-hook="PreviewZoom" phx-update="ignore" class="ts-seg">
-              <button type="button" data-zoom="out" aria-label={gettext("editor.zoom_out")}>
-                −
-              </button>
-              <button type="button" data-zoom="reset" id="zoom-level">100%</button>
-              <button type="button" data-zoom="in" aria-label={gettext("editor.zoom_in")}>
-                +
-              </button>
-            </div>
-            <button
-              type="button"
-              class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
-              phx-click={JS.dispatch("phx:editor-command", detail: %{cmd: "compile"})}
-              aria-label={gettext("editor.refresh")}
+            <%!-- Page jumps + zoom. Client-owned (phx-update="ignore"): the hook
+                  re-reads the pages after every compile. --%>
+            <div
+              id="preview-nav"
+              class="ts-pvnav"
+              phx-hook="PreviewNav"
+              phx-update="ignore"
+              data-store-key="typster:preview_zoom"
             >
-              <.icon name="hero-arrow-path" class="size-3.5" />
-            </button>
+              <div
+                class="ts-pvnav__pages"
+                role="group"
+                aria-label={gettext("editor.preview.pages")}
+                data-multipage-only
+                hidden
+              >
+                <button
+                  type="button"
+                  data-page="prev"
+                  disabled
+                  aria-label={gettext("editor.preview.prev_page")}
+                  title={gettext("editor.preview.prev_page")}
+                >
+                  <i data-lucide="chevron-up" aria-hidden="true"></i>
+                </button>
+                <span
+                  class="ts-pvnav__label"
+                  data-page-label
+                  data-template={
+                    gettext("editor.preview.page_of", page: "%{page}", count: "%{count}")
+                  }
+                >
+                  –
+                </span>
+                <button
+                  type="button"
+                  data-page="next"
+                  disabled
+                  aria-label={gettext("editor.preview.next_page")}
+                  title={gettext("editor.preview.next_page")}
+                >
+                  <i data-lucide="chevron-down" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span class="ts-pvnav__sep" data-multipage-only hidden></span>
+              <div class="ts-pvnav__zoom" role="group" aria-label={gettext("editor.preview.zoom")}>
+                <button
+                  type="button"
+                  data-zoom="out"
+                  aria-label={gettext("editor.zoom_out")}
+                  title={gettext("editor.zoom_out")}
+                >
+                  <i data-lucide="minus" aria-hidden="true"></i>
+                </button>
+                <button
+                  type="button"
+                  data-zoom="reset"
+                  id="zoom-level"
+                  class="ts-pvnav__label"
+                  data-zoom-label
+                  title={gettext("editor.zoom_reset")}
+                >
+                  100%
+                </button>
+                <button
+                  type="button"
+                  data-zoom="in"
+                  aria-label={gettext("editor.zoom_in")}
+                  title={gettext("editor.zoom_in")}
+                >
+                  <i data-lucide="plus" aria-hidden="true"></i>
+                </button>
+                <button
+                  type="button"
+                  data-zoom="fit"
+                  aria-pressed="false"
+                  aria-label={gettext("editor.zoom_fit")}
+                  title={gettext("editor.zoom_fit")}
+                >
+                  <i data-lucide="move-horizontal" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
             <button
               type="button"
               class="ts-btn ts-btn--ghost ts-btn--icon ts-btn--sm"
@@ -748,6 +924,8 @@
             phx-hook="Preview"
             phx-update="ignore"
             class="ts-preview__scroll"
+            tabindex="0"
+            aria-label={gettext("editor.preview.document")}
           >
             <div id="preview-placeholder" class="ts-preview__placeholder">
               <span style="color: var(--fg4);">
@@ -870,7 +1048,7 @@
               editor/compile facts pinned right (cursor, line endings,
               encoding, compile time, log). --%>
         <div class="ts-statusbar">
-          <span class="ts-statusbar__item">
+          <span class="ts-statusbar__item ts-statusbar__lang">
             <span class="ts-statusbar__dot"></span>{String.upcase(@editor_language)}
           </span>
           <%!-- Word count of the compiled document (what the reader sees),
@@ -898,13 +1076,9 @@
             Ln 1, Col 1
           </span>
           <span class="ts-statusbar__sep"></span>
-          <span class="ts-statusbar__item">LF</span>
-          <span class="ts-statusbar__sep"></span>
-          <span class="ts-statusbar__item">UTF-8</span>
-          <span :if={@compile_history != []} class="ts-statusbar__sep"></span>
           <span
             :if={@compile_history != []}
-            class="ts-statusbar__item"
+            class="ts-statusbar__item ts-statusbar__time"
             title={gettext("editor.status.compile_times")}
           >
             <span class="ts-spark">
@@ -921,7 +1095,7 @@
             </span>
             <span :if={@preview_stats && @preview_stats.ms}>{@preview_stats.ms}ms</span>
           </span>
-          <span class="ts-statusbar__sep"></span>
+          <span :if={@compile_history != []} class="ts-statusbar__sep"></span>
           <button
             type="button"
             class={["ts-statusbar__btn", @preview_error_count > 0 && "is-error"]}
@@ -947,132 +1121,162 @@
   <div
     :if={@show_palette}
     class="ts-overlay"
-    phx-click="close_palette"
-    phx-window-keydown="close_palette"
+    phx-window-keydown={JS.focus(to: ".ts-tb__omni") |> JS.push("close_palette")}
     phx-key="Escape"
   >
-    <div id="command-palette" phx-hook="Palette" class="ts-palette" phx-click="">
-      <div class="ts-palette__input">
-        <.icon name="hero-magnifying-glass" class="size-4" />
-        <input
-          id="palette-input"
-          name="query"
-          value={@palette_query}
-          phx-keyup="filter_palette"
-          phx-debounce="80"
-          placeholder={gettext("editor.palette.placeholder")}
-          autocomplete="off"
-        />
-        <span class="ts-kbd">ESC</span>
+    <.focus_wrap
+      id="command-palette"
+      class="ts-palette"
+      role="dialog"
+      aria-modal="true"
+      aria-label={gettext("editor.command_open")}
+      phx-click-away={JS.focus(to: ".ts-tb__omni") |> JS.push("close_palette")}
+    >
+      <div id="palette-controls" phx-hook="Palette">
+        <.form
+          for={@palette_form}
+          id="palette-search"
+          class="ts-palette__input"
+          phx-change="filter_palette"
+          phx-submit="filter_palette"
+        >
+          <.icon name="hero-magnifying-glass" class="size-4" />
+          <.input
+            id="palette-input"
+            field={@palette_form[:value]}
+            type="text"
+            class="w-full"
+            phx-debounce="80"
+            aria-label={gettext("editor.palette.placeholder")}
+            placeholder={gettext("editor.palette.placeholder")}
+            autocomplete="off"
+          />
+          <span class="ts-kbd">ESC</span>
+        </.form>
+        <% query = @palette_form[:value].value %>
+        <div class="ts-palette__list">
+          <p class="ts-palette__empty" role="status">{gettext("editor.palette.no_matches")}</p>
+          <div
+            :if={
+              palette_match?(query, gettext("editor.palette.compile")) or
+                palette_match?(query, gettext("editor.palette.settings")) or
+                (@current_file && palette_match?(query, gettext("editor.palette.wrap")))
+            }
+            class="ts-palette__group"
+          >
+            {gettext("editor.palette.suggested")}
+          </div>
+          <button
+            :if={palette_match?(query, gettext("editor.palette.compile"))}
+            type="button"
+            class="ts-palette__item"
+            phx-click={
+              JS.dispatch("phx:editor-command", detail: %{cmd: "compile"})
+              |> JS.push("close_palette")
+            }
+          >
+            <.icon name="hero-play" class="size-4" />
+            <span>{gettext("editor.palette.compile")}</span>
+            <span class="ts-kbd ts-kbd--combo">
+              <span class="ts-mac" aria-hidden="true"><i data-lucide="command"></i></span>
+              <span class="ts-other">Ctrl</span>
+              <i data-lucide="corner-down-left" aria-hidden="true"></i>
+            </span>
+          </button>
+          <button
+            :if={@current_file && palette_match?(query, gettext("editor.palette.wrap"))}
+            type="button"
+            id="palette-wrap"
+            class="ts-palette__item"
+            phx-click={
+              JS.dispatch("phx:editor-command", detail: %{cmd: "wrap"})
+              |> JS.push("close_palette")
+            }
+          >
+            <i data-lucide="text-wrap" class="size-4" aria-hidden="true"></i>
+            <span>{gettext("editor.palette.wrap")}</span>
+            <span class="ts-kbd ts-kbd--combo">
+              <span class="ts-mac">⌥</span><span class="ts-other">Alt</span> Z
+            </span>
+          </button>
+          <button
+            :if={palette_match?(query, gettext("editor.palette.settings"))}
+            type="button"
+            class="ts-palette__item"
+            phx-click={JS.navigate(~p"/users/settings")}
+          >
+            <.icon name="hero-cog-6-tooth" class="size-4" />
+            <span>{gettext("editor.palette.settings")}</span>
+          </button>
+
+          <div :if={palette_files(@file_tree, query) != []} class="ts-palette__group">
+            {gettext("editor.palette.files")}
+          </div>
+          <button
+            :for={file <- palette_files(@file_tree, query)}
+            type="button"
+            class="ts-palette__item"
+            phx-click={
+              JS.push("select_file", value: %{"file-id" => file.id})
+              |> JS.push("close_palette")
+            }
+          >
+            <.icon name="hero-document" class="size-4" />
+            <span title={file.path}>{file.path}</span>
+          </button>
+
+          <div
+            :if={palette_headings(@outline_items, query) != []}
+            class="ts-palette__group"
+          >
+            {gettext("editor.palette.headings")}
+          </div>
+          <button
+            :for={heading <- palette_headings(@outline_items, query)}
+            type="button"
+            class="ts-palette__item"
+            phx-click={
+              JS.dispatch("phx:editor-command", detail: %{cmd: "goto", line: heading.line})
+              |> JS.push("close_palette")
+            }
+          >
+            <.icon name="hero-hashtag" class="size-4" />
+            <span :if={heading.num != ""} class="ts-palette__dim">{heading.num}</span>
+            <span>{heading.text}</span>
+          </button>
+
+          <% inserts =
+            for {cmd, label, icon} <- [
+                  {"math", gettext("editor.palette.equation"), "hero-variable"},
+                  {"table", gettext("editor.palette.table"), "hero-table-cells"},
+                  {"link", gettext("editor.format.link"), "hero-link"},
+                  {"image", gettext("editor.format.image"), "hero-photo"},
+                  {"figure", gettext("editor.insert.figure"), "hero-photo"},
+                  {"footnote", gettext("editor.insert.footnote"),
+                   "hero-chat-bubble-bottom-center-text"},
+                  {"citation", gettext("editor.insert.citation"), "hero-bookmark"},
+                  {"codeblock", gettext("editor.insert.codeblock"), "hero-code-bracket"},
+                  {"pagebreak", gettext("editor.insert.pagebreak"), "hero-document-plus"}
+                ],
+                @current_file && palette_match?(query, label),
+                do: {cmd, label, icon} %>
+          <div :if={inserts != []} class="ts-palette__group">
+            {gettext("editor.palette.insert")}
+          </div>
+          <button
+            :for={{cmd, label, icon} <- inserts}
+            type="button"
+            class="ts-palette__item"
+            phx-click={
+              JS.dispatch("phx:editor-command", detail: %{cmd: cmd}) |> JS.push("close_palette")
+            }
+          >
+            <.icon name={icon} class="size-4" />
+            <span>{label}</span>
+          </button>
+        </div>
       </div>
-      <div class="ts-palette__list">
-        <div
-          :if={
-            palette_match?(@palette_query, gettext("editor.palette.compile")) or
-              palette_match?(@palette_query, gettext("editor.palette.settings"))
-          }
-          class="ts-palette__group"
-        >
-          {gettext("editor.palette.suggested")}
-        </div>
-        <button
-          :if={palette_match?(@palette_query, gettext("editor.palette.compile"))}
-          type="button"
-          class="ts-palette__item"
-          phx-click={
-            JS.dispatch("phx:editor-command", detail: %{cmd: "compile"})
-            |> JS.push("close_palette")
-          }
-        >
-          <.icon name="hero-play" class="size-4" />
-          <span>{gettext("editor.palette.compile")}</span>
-          <span class="ts-kbd ts-kbd--combo">
-            <span class="ts-mac" aria-hidden="true"><i data-lucide="command"></i></span>
-            <span class="ts-other">Ctrl</span>
-            <i data-lucide="corner-down-left" aria-hidden="true"></i>
-          </span>
-        </button>
-        <button
-          :if={palette_match?(@palette_query, gettext("editor.palette.settings"))}
-          type="button"
-          class="ts-palette__item"
-          phx-click={JS.navigate(~p"/users/settings")}
-        >
-          <.icon name="hero-cog-6-tooth" class="size-4" />
-          <span>{gettext("editor.palette.settings")}</span>
-        </button>
-
-        <div :if={palette_files(@file_tree, @palette_query) != []} class="ts-palette__group">
-          {gettext("editor.palette.files")}
-        </div>
-        <button
-          :for={file <- palette_files(@file_tree, @palette_query)}
-          type="button"
-          class="ts-palette__item"
-          phx-click={
-            JS.push("select_file", value: %{"file-id" => file.id})
-            |> JS.push("close_palette")
-          }
-        >
-          <.icon name="hero-document" class="size-4" />
-          <span>{file.path}</span>
-        </button>
-
-        <div
-          :if={palette_headings(@outline_items, @palette_query) != []}
-          class="ts-palette__group"
-        >
-          {gettext("editor.palette.headings")}
-        </div>
-        <button
-          :for={heading <- palette_headings(@outline_items, @palette_query)}
-          type="button"
-          class="ts-palette__item"
-          phx-click={
-            JS.dispatch("phx:editor-command", detail: %{cmd: "goto", line: heading.line})
-            |> JS.push("close_palette")
-          }
-        >
-          <.icon name="hero-hashtag" class="size-4" />
-          <span :if={heading.num != ""} class="ts-palette__dim">{heading.num}</span>
-          <span>{heading.text}</span>
-        </button>
-
-        <div
-          :if={
-            palette_match?(@palette_query, gettext("editor.palette.equation")) or
-              palette_match?(@palette_query, gettext("editor.palette.table"))
-          }
-          class="ts-palette__group"
-        >
-          {gettext("editor.palette.insert")}
-        </div>
-        <button
-          :if={palette_match?(@palette_query, gettext("editor.palette.equation"))}
-          type="button"
-          class="ts-palette__item"
-          phx-click={
-            JS.dispatch("phx:editor-command", detail: %{cmd: "math"})
-            |> JS.push("close_palette")
-          }
-        >
-          <.icon name="hero-variable" class="size-4" />
-          <span>{gettext("editor.palette.equation")}</span>
-        </button>
-        <button
-          :if={palette_match?(@palette_query, gettext("editor.palette.table"))}
-          type="button"
-          class="ts-palette__item"
-          phx-click={
-            JS.dispatch("phx:editor-command", detail: %{cmd: "table"})
-            |> JS.push("close_palette")
-          }
-        >
-          <.icon name="hero-table-cells" class="size-4" />
-          <span>{gettext("editor.palette.table")}</span>
-        </button>
-      </div>
-    </div>
+    </.focus_wrap>
   </div>
 
   <%!-- Share modal --%>
@@ -1083,19 +1287,29 @@
     phx-window-keydown="close_share"
     phx-key="Escape"
   >
-    <div class="share-shell" id="share-modal" phx-click="">
+    <.focus_wrap
+      class="share-shell"
+      id="share-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="share-title"
+      phx-click=""
+      phx-mounted={JS.focus(to: "#share-close")}
+      phx-remove={JS.focus(to: "#editor-share-button")}
+    >
       <div class="share-head">
         <div>
-          <div class="ttl">
-            {gettext("share.title")} <span class="proj">{@project.name}</span>
-          </div>
-          <div class="sub">{gettext("share.subtitle")}</div>
+          <h2 class="ttl" id="share-title">
+            {gettext("share.title")}
+            <span class="proj" title={@project.name}>{@project.name}</span>
+          </h2>
         </div>
-        <div style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+        <div class="share-head__actions">
           <span class="pro-badge subtle">{plan_label(@current_scope)}</span>
           <button
             type="button"
             class="x"
+            id="share-close"
             phx-click="close_share"
             aria-label={gettext("common.close")}
           >
@@ -1116,6 +1330,7 @@
           }
           type="button"
           class={["tab", @share_tab == id && "active"]}
+          aria-pressed={to_string(@share_tab == id)}
           phx-click="share_tab"
           phx-value-tab={id}
         >
@@ -1126,11 +1341,11 @@
         </button>
       </div>
 
-      <div class="share-body">
+      <div class="share-body" id={"share-body-#{@share_tab}"}>
         <%!-- People --%>
         <div :if={@share_tab == "people"}>
           <div class="share-section">
-            <div class="label">{gettext("share.people.invite")}</div>
+            <label class="label" for="share-invite-email">{gettext("share.people.invite")}</label>
             <.form
               for={@invite_form}
               id="invite-form"
@@ -1140,6 +1355,7 @@
               <div class="field">
                 <.icon name="hero-at-symbol" class="size-3.5" />
                 <input
+                  id="share-invite-email"
                   name="invite[email]"
                   type="email"
                   value={@invite_form[:email].value}
@@ -1148,11 +1364,15 @@
                   required
                 />
               </div>
-              <select name="invite[role]" class="role-select">
+              <select
+                name="invite[role]"
+                class="role-select"
+                aria-label={gettext("share.people.role_label")}
+              >
                 <option value="editor">{gettext("share.role.editor")}</option>
                 <option value="viewer">{gettext("share.role.viewer")}</option>
               </select>
-              <button type="submit" class="ts-btn ts-btn--primary" style="height: 36px;">
+              <button type="submit" class="ts-btn ts-btn--primary">
                 <.icon name="hero-paper-airplane" class="size-3" /> {gettext("share.people.send")}
               </button>
             </.form>
@@ -1165,7 +1385,7 @@
             </div>
             <div class="people-list">
               <div class="person-row">
-                <div class="av" style="background: var(--mk-pri);">
+                <div class="av owner">
                   {user_initials(@current_scope)}
                 </div>
                 <div class="meta">
@@ -1187,9 +1407,6 @@
                   <div class="n">{c.email}</div>
                   <div class="e">{collab_status(c)}</div>
                 </div>
-                <span :if={c.status == :pending} class="pending">
-                  {gettext("share.people.pending")}
-                </span>
                 <button
                   type="button"
                   class="role-select small"
@@ -1242,7 +1459,7 @@
           <% end %>
 
           <div class="share-section">
-            <div class="label">{gettext("share.link.perm_label")}</div>
+            <div id="share-permissions" class="label">{gettext("share.link.perm_label")}</div>
             <div class="perm-cards">
               <.perm_card
                 scope="read"
@@ -1261,16 +1478,12 @@
                 title={gettext("share.perm.output")}
                 desc={gettext("share.perm.output_desc")}
               />
-              <div
-                class={[
-                  "perm-card",
-                  "tone-write",
-                  !Features.can?(@current_scope, :share_write_scoped) && "gated",
-                  @share_write_preview && "active"
-                ]}
-                phx-click="share_scope"
-                phx-value-scope="write"
-              >
+              <div class={[
+                "perm-card",
+                "tone-write",
+                !Features.can?(@current_scope, :share_write_scoped) && "gated",
+                @share_write_preview && "active"
+              ]}>
                 <div class="ic">
                   <.icon
                     name={
@@ -1284,7 +1497,15 @@
                 </div>
                 <div class="body">
                   <div class="h">
-                    {gettext("share.perm.write")}
+                    <button
+                      type="button"
+                      class="perm-card__choose"
+                      phx-click="share_scope"
+                      phx-value-scope="write"
+                      aria-expanded={to_string(@share_write_preview)}
+                    >
+                      {gettext("share.perm.write")}
+                    </button>
                     <span
                       :if={!Features.can?(@current_scope, :share_write_scoped)}
                       class="pro-badge"
@@ -1322,39 +1543,48 @@
 
           <div class="share-section">
             <div class="label">{gettext("share.link.advanced")}</div>
-            <div
+            <button
+              type="button"
+              role="switch"
+              aria-checked={to_string(@share_link && @share_link.allow_download)}
               class={["toggle-row", @share_link && @share_link.allow_download && "on"]}
               phx-click="share_toggle_download"
             >
-              <div class="meta">
-                <div class="h">{gettext("share.adv.download")}</div>
-                <div class="d">{gettext("share.adv.download_sub")}</div>
-              </div>
-              <div class="switch"></div>
-            </div>
-            <div
+              <span class="meta">
+                <span class="h">{gettext("share.adv.download")}</span>
+                <span class="d">{gettext("share.adv.download_sub")}</span>
+              </span>
+              <span class="switch"></span>
+            </button>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={to_string(@share_link && @share_link.allow_fork)}
               id="share-toggle-fork"
               class={["toggle-row", @share_link && @share_link.allow_fork && "on"]}
               phx-click="share_toggle_fork"
             >
-              <div class="meta">
-                <div class="h">{gettext("share.adv.fork")}</div>
-                <div class="d">{gettext("share.adv.fork_sub")}</div>
-              </div>
-              <div class="switch"></div>
-            </div>
+              <span class="meta">
+                <span class="h">{gettext("share.adv.fork")}</span>
+                <span class="d">{gettext("share.adv.fork_sub")}</span>
+              </span>
+              <span class="switch"></span>
+            </button>
             <%= if Features.can?(@current_scope, :share_open_collaboration) do %>
-              <div
+              <button
+                type="button"
+                role="switch"
+                aria-checked={to_string(@share_link && @share_link.open_edit)}
                 id="share-toggle-open-edit"
                 class={["toggle-row", @share_link && @share_link.open_edit && "on"]}
                 phx-click="share_toggle_open_edit"
               >
-                <div class="meta">
-                  <div class="h">{gettext("share.adv.open_edit")}</div>
-                  <div class="d">{gettext("share.adv.open_edit_sub")}</div>
-                </div>
-                <div class="switch"></div>
-              </div>
+                <span class="meta">
+                  <span class="h">{gettext("share.adv.open_edit")}</span>
+                  <span class="d">{gettext("share.adv.open_edit_sub")}</span>
+                </span>
+                <span class="switch"></span>
+              </button>
             <% else %>
               <div class="toggle-row" id="share-toggle-open-edit-locked">
                 <div class="meta">
@@ -1366,57 +1596,27 @@
                 <div class="ic"><.icon name="hero-lock-closed" class="size-3.5" /></div>
               </div>
             <% end %>
-            <div :if={!Features.can?(@current_scope, :share_advanced_link)} class="locked-section">
-              <button type="button" class="lock-shield">
-                <.icon name="hero-lock-closed" class="size-3" /> {gettext("share.upgrade.unlock")}
-              </button>
-              <div class="locked-content">
-                <.toggle_row
-                  label={gettext("share.adv.signin")}
-                  sub={gettext("share.adv.signin_sub")}
-                  on
-                />
-                <.toggle_row
-                  label={gettext("share.adv.expires")}
-                  sub={gettext("share.adv.expires_sub")}
-                />
-                <.toggle_row
-                  label={gettext("share.adv.password")}
-                  sub={gettext("share.adv.password_sub")}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div class="share-section">
-            <div class="label">{gettext("share.link.activity")}</div>
-            <div class={[
-              "link-stats",
-              !Features.can?(@current_scope, :share_link_analytics) && "locked-stats"
-            ]}>
-              <div class="stat">
-                <div class="v">—</div>
-                <div class="l">{gettext("share.stats.opens")}</div>
-              </div>
-              <div class="stat">
-                <div class="v">—</div>
-                <div class="l">{gettext("share.stats.editors")}</div>
-              </div>
-              <div class="stat">
-                <div class="v">—</div>
-                <div class="l">{gettext("share.stats.created")}</div>
-              </div>
-            </div>
-            <div
-              :if={!Features.can?(@current_scope, :share_link_analytics)}
-              style="margin-top: 10px;"
+            <details
+              :if={
+                !Features.can?(@current_scope, :share_advanced_link) or
+                  !Features.can?(@current_scope, :share_link_analytics)
+              }
+              id="share-plan-details"
+              class="share-plan-details"
             >
-              <.upgrade_banner
-                compact
-                title={gettext("share.upgrade.stats_title")}
-                desc={gettext("share.upgrade.stats_desc")}
-              />
-            </div>
+              <summary>{gettext("share.plan.options")}</summary>
+              <ul :if={!Features.can?(@current_scope, :share_advanced_link)}>
+                <li>{gettext("share.adv.signin")}</li>
+                <li>{gettext("share.adv.expires")}</li>
+                <li>{gettext("share.adv.password")}</li>
+              </ul>
+              <p :if={!Features.can?(@current_scope, :share_link_analytics)}>
+                {gettext("share.upgrade.stats_desc")}
+              </p>
+              <a href={~p"/#pricing"} target="_blank" rel="noopener">
+                {gettext("share.upgrade.cta")}
+              </a>
+            </details>
           </div>
         </div>
 
@@ -1525,36 +1725,18 @@
 
           <div class="snippet-box">
             <div class="head">
-              <div class="langs">
-                <div
-                  :for={lang <- ~w(iframe react npm)}
-                  class={[
-                    "lang",
-                    @embed_lang == lang && "active",
-                    lang != "iframe" && "lang--soon"
-                  ]}
-                  phx-click="embed_lang"
-                  phx-value-lang={lang}
-                >
-                  {if(lang == "react", do: "React", else: lang)}<span
-                    :if={lang != "iframe"}
-                    class="lang-soon"
-                  >soon</span>
-                </div>
-              </div>
+              <span>iframe</span>
               <button
                 type="button"
                 class="copy"
                 id="embed-copy"
                 phx-hook="Clipboard"
-                data-clipboard={
-                  embed_snippet(@share_link, @current_file, @embed_cfg, @embed_lang)
-                }
+                data-clipboard={embed_snippet(@share_link, @current_file, @embed_cfg)}
               >
                 <.icon name="hero-clipboard-document" class="size-3" /> {gettext("common.copy")}
               </button>
             </div>
-            <pre>{embed_snippet(@share_link, @current_file, @embed_cfg, @embed_lang)}</pre>
+            <pre>{embed_snippet(@share_link, @current_file, @embed_cfg)}</pre>
           </div>
         </div>
 
@@ -1563,10 +1745,6 @@
           <div class="share-section">
             <div class="label">{gettext("share.export.label")}</div>
             <div class="export-hero">
-              <div class="file-thumb">
-                <div class="lines"><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="ext">PDF</div>
-              </div>
               <div class="info">
                 <div class="name">{Sharing.slug(@project)}.pdf</div>
                 <div class="meta">{gettext("share.export.meta")}</div>
@@ -1587,14 +1765,6 @@
           </div>
         </div>
       </div>
-
-      <div class="share-foot">
-        <a class="learn">{gettext("share.learn")}</a>
-        <span class="spacer"></span>
-        <button type="button" class="done" phx-click="close_share">
-          {gettext("common.done")}
-        </button>
-      </div>
-    </div>
+    </.focus_wrap>
   </div>
 </Layouts.app>

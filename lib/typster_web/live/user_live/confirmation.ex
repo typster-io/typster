@@ -22,6 +22,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
         <input type="hidden" name={@form[:token].name} value={@form[:token].value} />
         <button
           type="submit"
+          id="confirmation_remember_submit"
           name={@form[:remember_me].name}
           value="true"
           phx-disable-with={gettext("confirmation.confirming")}
@@ -31,8 +32,9 @@ defmodule TypsterWeb.UserLive.Confirmation do
         </button>
         <button
           type="submit"
+          id="confirmation_session_submit"
           phx-disable-with={gettext("confirmation.confirming")}
-          class="mk-btn mk-btn-outline"
+          class="mk-btn auth-secondary"
         >
           {gettext("confirmation.confirm_once")}
         </button>
@@ -41,7 +43,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
       <.form
         :if={@user.confirmed_at}
         for={@form}
-        id="login_form"
+        id="confirmation_login_form"
         phx-submit="submit"
         phx-mounted={JS.focus_first()}
         action={~p"/users/log-in"}
@@ -51,6 +53,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
         <%= if @current_scope do %>
           <button
             type="submit"
+            id="confirmation_reauth_submit"
             phx-disable-with={gettext("auth.logging_in")}
             class="mk-btn mk-btn-primary"
           >
@@ -59,6 +62,7 @@ defmodule TypsterWeb.UserLive.Confirmation do
         <% else %>
           <button
             type="submit"
+            id="confirmation_login_remember_submit"
             name={@form[:remember_me].name}
             value="true"
             phx-disable-with={gettext("auth.logging_in")}
@@ -68,22 +72,16 @@ defmodule TypsterWeb.UserLive.Confirmation do
           </button>
           <button
             type="submit"
+            id="confirmation_login_session_submit"
             phx-disable-with={gettext("auth.logging_in")}
-            class="mk-btn mk-btn-outline"
+            class="mk-btn auth-secondary"
           >
             {gettext("confirmation.log_in_once")}
           </button>
         <% end %>
       </.form>
 
-      <div :if={!@user.confirmed_at} class="mk-alert mk-alert-info">
-        <span class="mk-alert-icon">
-          <.icon name="hero-information-circle" class="size-4" />
-        </span>
-        <div class="mk-alert-body">
-          {gettext("confirmation.password_tip")}
-        </div>
-      </div>
+      <p :if={!@user.confirmed_at} class="auth-note">{gettext("confirmation.password_tip")}</p>
     </Layouts.auth>
     """
   end

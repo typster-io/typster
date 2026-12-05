@@ -9,14 +9,14 @@ defmodule TypsterWeb.UserLive.Registration do
     ~H"""
     <Layouts.auth flash={@flash} current_scope={@current_scope}>
       <h1>{gettext("registration.title_prefix")} <em>Typster</em></h1>
-      <p class="auth-subtitle">
-        {gettext("registration.have_account")}
-        <.link navigate={~p"/users/log-in"}>{gettext("auth.log_in")}</.link>
-      </p>
 
-      <Layouts.auth_oauth />
-
-      <.form for={@form} id="registration_form" phx-submit="save" phx-change="validate">
+      <.form
+        for={@form}
+        id="registration_form"
+        class="auth-primary"
+        phx-submit="save"
+        phx-change="validate"
+      >
         <.input
           field={@form[:email]}
           type="email"
@@ -28,6 +28,7 @@ defmodule TypsterWeb.UserLive.Registration do
           phx-mounted={JS.focus()}
         />
         <button
+          id="registration_submit"
           type="submit"
           class="mk-btn mk-btn-primary"
           phx-disable-with={gettext("registration.creating")}
@@ -35,6 +36,10 @@ defmodule TypsterWeb.UserLive.Registration do
           {gettext("registration.create_account")}
         </button>
       </.form>
+      <p class="auth-subtitle">
+        {gettext("registration.have_account")}
+        <.link navigate={~p"/users/log-in"}>{gettext("auth.log_in")}</.link>
+      </p>
     </Layouts.auth>
     """
   end

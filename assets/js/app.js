@@ -18,7 +18,7 @@
 // To load it, simply add a second `<link>` to your `root.html.heex` file.
 
 // Include phoenix_html to handle method=PUT/DELETE in forms and buttons.
-import { createIcons, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bell, Bold, BookText, CaseSensitive, ChartNoAxesColumn, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, CornerDownLeft, CircleX, CloudUpload, Command, Download, Eye, File, FileInput, FileText, Folder, FolderClosed, FolderOpen, GitBranch, GraduationCap, Heading, History, Image, Info, Italic, Link2, List, LogOut, Minus, Moon, NotebookPen, PenLine, Pin, PinOff, Play, Plus, ReceiptText, RefreshCw, Regex, Replace, ReplaceAll, Search, Settings, Share2, Sigma, Sparkles, SquareTerminal, Star, Sun, Table, Trash2, TriangleAlert, Type, Upload, Users, WholeWord, X as XIcon, Zap } from "lucide"
+import { createIcons, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bell, Bold, BookText, CaseSensitive, ChartNoAxesColumn, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleCheck, Code, CodeXml, Columns2, Copy, CornerDownLeft, CircleX, CloudUpload, Command, Download, Eye, File, FileInput, FileText, Files, Folder, FolderClosed, FolderOpen, GitBranch, GraduationCap, Heading, History, Image, Info, Italic, Link2, List, ListOrdered, LogOut, MoveHorizontal, Minus, Moon, NotebookPen, PenLine, Pin, PinOff, Play, Plus, Quote, ReceiptText, RefreshCw, Regex, Replace, ReplaceAll, Search, Settings, SeparatorHorizontal, Share2, Sigma, Sparkles, SquareCode, SquarePlus, SquareSlash, SquareTerminal, Star, Sun, Superscript, Table, TextWrap, Trash2, TriangleAlert, Type, Upload, Users, WholeWord, X as XIcon, Zap } from "lucide"
 import { siGithub, siGoogle } from "simple-icons"
 import "phoenix_html"
 // Establish Phoenix Socket and LiveView configuration.
@@ -28,6 +28,9 @@ import {hooks as colocatedHooks} from "phoenix-colocated/typster"
 import topbar from "../vendor/topbar"
 import * as Hooks from "./hooks"
 import { bootEmbed } from "./embed_boot"
+import { installPopoverAnchors } from "./popover_anchor"
+
+installPopoverAnchors()
 
 // Tag the document with the OS family so shortcut hints can show ⌘ on Apple
 // platforms and Ctrl everywhere else (CSS toggles `.ts-mac` / `.ts-other`).
@@ -46,7 +49,9 @@ const liveSocket = new LiveSocket("/live", Socket, {
     CodeMirror: Hooks.CodeMirror,
     Preview: Hooks.Preview,
     SaveStatus: Hooks.SaveStatus,
-    PreviewZoom: Hooks.PreviewZoom,
+    EditorPanelSwitcher: Hooks.EditorPanelSwitcher,
+    PreviewNav: Hooks.PreviewNav,
+    WrapToggle: Hooks.WrapToggle,
     CommandPalette: Hooks.CommandPalette,
     OutlineList: Hooks.OutlineList,
     Palette: Hooks.Palette,
@@ -81,81 +86,34 @@ window.liveSocket = liveSocket
 
 const Github = [["path", { d: siGithub.path, fill: "currentColor", stroke: "none" }]]
 const Google = [["path", { d: siGoogle.path, fill: "currentColor", stroke: "none" }]]
-const mkIconSet = { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bell, Bold, BookText, CaseSensitive, ChartNoAxesColumn, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, CornerDownLeft, CircleX, CloudUpload, Command, Download, Eye, File, FileInput, FileText, Folder, FolderClosed, FolderOpen, GitBranch, GraduationCap, Heading, History, Image, Info, Italic, Link2, List, LogOut, Minus, Moon, NotebookPen, PenLine, Pin, PinOff, Play, Plus, ReceiptText, RefreshCw, Regex, Replace, ReplaceAll, Search, Settings, Share2, Sigma, Sparkles, SquareTerminal, Star, Sun, Table, Trash2, TriangleAlert, Type, Upload, Users, WholeWord, X: XIcon, Zap, Github, Google }
+const mkIconSet = { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bell, Bold, BookText, CaseSensitive, ChartNoAxesColumn, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleCheck, Code, CodeXml, Columns2, Copy, CornerDownLeft, CircleX, CloudUpload, Command, Download, Eye, File, FileInput, FileText, Files, Folder, FolderClosed, FolderOpen, GitBranch, GraduationCap, Heading, History, Image, Info, Italic, Link2, List, ListOrdered, LogOut, MoveHorizontal, Minus, Moon, NotebookPen, PenLine, Pin, PinOff, Play, Plus, Quote, ReceiptText, RefreshCw, Regex, Replace, ReplaceAll, Search, Settings, SeparatorHorizontal, Share2, Sigma, Sparkles, SquareCode, SquarePlus, SquareSlash, SquareTerminal, Star, Sun, Superscript, Table, TextWrap, Trash2, TriangleAlert, Type, Upload, Users, WholeWord, X: XIcon, Zap, Github, Google }
 const mkIcons = (root = document) => {
   createIcons({ icons: mkIconSet, root })
   root.querySelectorAll("svg[data-lucide]").forEach((svg) => svg.removeAttribute("data-lucide"))
 }
+// In-page section links keep the same document, so dismiss their navigation popover.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.("#mk-mobile-links a")
+  if (link) link.closest("[popover]").hidePopover()
+})
+
+// Restore keyboard focus even in browsers that leave focus on the document
+// when a visitor clicks a button inside an open popover.
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || event.defaultPrevented) return
+  const menu = document.querySelector("#mk-mobile-links:popover-open, #tb-account-menu:popover-open")
+  if (!menu) return
+  menu.hidePopover()
+  document.querySelector(`[popovertarget="${menu.id}"]`)?.focus()
+  event.preventDefault()
+})
+
 window.mkIcons = mkIcons
 mkIcons()
 
-// ── Set theme explicitly (account-menu appearance segments) ───────────────
-// Mirrors toggleMkTheme's persistence ("phx:theme" + data-theme on <html>).
-// "system" clears the override so the OS preference wins.
-window.setMkTheme = (theme) => {
-  if (theme === "system") {
-    localStorage.removeItem("phx:theme");
-    document.documentElement.removeAttribute("data-theme");
-  } else {
-    localStorage.setItem("phx:theme", theme);
-    document.documentElement.setAttribute("data-theme", theme);
-  }
-};
-
-// ── Theme toggle (view-transition pour reveal) ────────────────────────────
-// The button "pours" the next theme into the page: a round-shaped clip-path
-// reveal grows from the toggle's center and drifts a touch downward so it
-// reads as liquid spreading by gravity. The outgoing layer is gently lifted
-// to feel displaced. While the pour is in flight, the button gains
-// `.is-pouring` and tilts like a teapot (CSS keyframes in `_nav.css`).
-window.toggleMkTheme = (btn) => {
-  const cur = document.documentElement.getAttribute("data-theme")
-    ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const next = cur === "dark" ? "light" : "dark";
-
-  const apply = () => {
-    localStorage.setItem("phx:theme", next);
-    document.documentElement.setAttribute("data-theme", next);
-  };
-
-  if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    apply(); return;
-  }
-  if (window.__mkPouring) return;
-  window.__mkPouring = true;
-
-  const r = btn.getBoundingClientRect();
-  const x = r.left + r.width / 2;
-  const y = r.top + r.height / 2;
-  const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-
-  btn.style.setProperty("--mk-pour-x", `${r.width / 2}px`);
-  btn.classList.add("is-pouring");
-  setTimeout(() => btn.classList.remove("is-pouring"), 900);
-
-  const t = document.startViewTransition(apply);
-  t.ready.then(() => {
-    // New theme pours in: round-shaped reveal anchored on the toggle, drifting
-    // downward through three keyframes for an organic spread.
-    //
-    // We deliberately do NOT animate the old layer (no scale/translate/fade):
-    // any transform on `::view-transition-old(root)` exposes the new layer
-    // beneath at the viewport edges, producing a visible opposite-color
-    // border during the transition.
-    document.documentElement.animate(
-      {
-        clipPath: [
-          `circle(0px at ${x}px ${y}px)`,
-          `circle(${endRadius * 0.18}px at ${x}px ${y + 4}px)`,
-          `circle(${endRadius}px at ${x}px ${y + 14}px)`,
-        ],
-        offset: [0, 0.22, 1],
-      },
-      { duration: 760, easing: "cubic-bezier(.65, 0, .15, 1)", pseudoElement: "::view-transition-new(root)" }
-    );
-  });
-  t.finished.finally(() => { window.__mkPouring = false; });
-};
+window.toggleMkTheme = () => {
+  window.setMkTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark")
+}
 
 // ── Nav scroll state ─────────────────────────────────────────────────────
 (function initNav() {
@@ -166,34 +124,16 @@ window.toggleMkTheme = (btn) => {
   update();
 })();
 
-// ── Marketing page animations ────────────────────────────────────────────
-(function initMotion() {
-  if (!('IntersectionObserver' in window)) return;
+document.querySelector(".mk-demo-tabs")?.addEventListener("click", (event) => {
+  const selected = event.target.closest(".mk-demo-tab")
+  if (!selected) return
 
-  // Enable motion styles only when JS is available (progressive enhancement)
-  document.body.classList.add('js-motion');
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  // Observe individual reveal elements
-  document.querySelectorAll('.mk-reveal').forEach(el => observer.observe(el));
-
-  // Observe staggered groups
-  document.querySelectorAll('.mk-reveal-group').forEach(el => {
-    // Assign --i CSS variable to each child for stagger delay
-    Array.from(el.children).forEach((child, i) => {
-      child.style.setProperty('--i', i);
-    });
-    observer.observe(el);
-  });
-})();
+  for (const button of event.currentTarget.querySelectorAll(".mk-demo-tab")) {
+    const active = button === selected
+    button.setAttribute("aria-pressed", String(active))
+    document.getElementById(button.getAttribute("aria-controls")).hidden = !active
+  }
+});
 
 // ── Floating notifications (toast) ───────────────────────────────────────
 (function initToasts() {

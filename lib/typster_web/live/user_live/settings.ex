@@ -8,37 +8,27 @@ defmodule TypsterWeb.UserLive.Settings do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
+    <Layouts.app flash={@flash} current_scope={@current_scope} active_page={:settings}>
       <main class="ts-main">
         <div class="ts-page ts-page--narrow">
           <header class="ts-pagehead">
-            <div>
-              <h1 class="ts-h1">{gettext("settings.title")}</h1>
-              <p class="ts-p ts-muted">
-                {gettext("settings.subtitle")}
-              </p>
-            </div>
+            <h1 class="ts-h1">{gettext("settings.title")}</h1>
           </header>
-
-          <section class="ts-card">
-            <div class="ts-card__h">
-              <h3 class="ts-h3">{gettext("settings.appearance.title")}</h3>
-              <p class="ts-p ts-muted">{gettext("settings.appearance.description")}</p>
-            </div>
-            <div class="ts-card__c">
+          <section class="ts-settings-section">
+            <h2 class="ts-h3">{gettext("settings.appearance.title")}</h2>
+            <div>
               <div class="ts-prefrow">
-                <div>
-                  <div class="ts-prefrow__label">{gettext("settings.appearance.theme")}</div>
-                  <div class="ts-prefrow__hint">{gettext("settings.appearance.theme_hint")}</div>
-                </div>
+                <span class="ts-prefrow__label">{gettext("settings.appearance.theme")}</span>
                 <Layouts.theme_toggle />
               </div>
               <div class="ts-prefrow">
-                <div>
-                  <div class="ts-prefrow__label">{gettext("settings.appearance.accent")}</div>
-                  <div class="ts-prefrow__hint">{gettext("settings.appearance.accent_hint")}</div>
-                </div>
-                <div class="ts-swatches" id="accent-swatches">
+                <span class="ts-prefrow__label">{gettext("settings.appearance.accent")}</span>
+                <div
+                  class="ts-swatches"
+                  id="accent-swatches"
+                  role="group"
+                  aria-label={gettext("settings.appearance.accent")}
+                >
                   <button
                     :for={{key, hex} <- accent_swatches()}
                     type="button"
@@ -47,8 +37,9 @@ defmodule TypsterWeb.UserLive.Settings do
                     phx-value-accent={key}
                     class={["ts-swatch", @current_scope.user.accent_color == key && "is-active"]}
                     style={"--sw: #{hex}"}
-                    aria-label={key}
+                    aria-label={accent_label(key)}
                     aria-pressed={to_string(@current_scope.user.accent_color == key)}
+                    title={accent_label(key)}
                   >
                   </button>
                 </div>
@@ -56,110 +47,102 @@ defmodule TypsterWeb.UserLive.Settings do
             </div>
           </section>
 
-          <.form
-            for={@email_form}
-            id="email_form"
-            phx-submit="update_email"
-            phx-change="validate_email"
+          <details
+            id="settings-email"
+            class="ts-settings-detail"
+            phx-mounted={JS.ignore_attributes("open")}
           >
-            <section class="ts-card">
-              <div class="ts-card__h">
-                <h3 class="ts-h3">{gettext("common.email")}</h3>
-                <p class="ts-p ts-muted">{gettext("settings.email.description")}</p>
-              </div>
-              <div class="ts-card__c">
-                <label class="ts-field">
-                  <span class="ts-field__label">{gettext("common.email")}</span>
-                  <.input
-                    field={@email_form[:email]}
-                    type="email"
-                    class="ts-input"
-                    autocomplete="username"
-                    required
-                  />
-                </label>
-              </div>
-              <div class="ts-card__f">
-                <button
-                  type="submit"
-                  class="ts-btn ts-btn--primary"
-                  phx-disable-with={gettext("settings.email.changing")}
-                >
-                  {gettext("settings.email.change")}
-                </button>
-              </div>
-            </section>
-          </.form>
-
-          <.form
-            for={@password_form}
-            id="password_form"
-            action={~p"/users/update-password"}
-            method="post"
-            phx-change="validate_password"
-            phx-submit="update_password"
-            phx-trigger-action={@trigger_submit}
-          >
-            <input
-              name={@password_form[:email].name}
-              type="hidden"
-              id="hidden_user_email"
-              autocomplete="username"
-              value={@current_email}
-            />
-            <section class="ts-card">
-              <div class="ts-card__h">
-                <h3 class="ts-h3">{gettext("common.password")}</h3>
-                <p class="ts-p ts-muted">
-                  {gettext("settings.password.description")}
+            <summary class="ts-disclosure">
+              <span>{gettext("common.email")}</span>
+              <span class="ts-setting-value">{@current_email}</span>
+              <.icon name="hero-chevron-right" class="size-4" />
+            </summary>
+            <.form
+              for={@email_form}
+              id="email_form"
+              phx-submit="update_email"
+              phx-change="validate_email"
+            >
+              <div class="ts-field">
+                <.input
+                  field={@email_form[:email]}
+                  type="email"
+                  class="ts-input"
+                  label={gettext("settings.email.address")}
+                  autocomplete="username"
+                  aria-describedby="email-change-hint"
+                  required
+                />
+                <p id="email-change-hint" class="ts-p ts-muted">
+                  {gettext("settings.email.description")}
                 </p>
               </div>
-              <div class="ts-card__c">
-                <label class="ts-field">
-                  <span class="ts-field__label">{gettext("settings.password.new_label")}</span>
-                  <.input
-                    field={@password_form[:password]}
-                    type="password"
-                    class="ts-input"
-                    autocomplete="new-password"
-                    required
-                  />
-                </label>
-                <label class="ts-field">
-                  <span class="ts-field__label">{gettext("settings.password.confirm_label")}</span>
-                  <.input
-                    field={@password_form[:password_confirmation]}
-                    type="password"
-                    class="ts-input"
-                    autocomplete="new-password"
-                  />
-                </label>
-              </div>
-              <div class="ts-card__f">
-                <button
-                  type="submit"
-                  class="ts-btn ts-btn--primary"
-                  phx-disable-with={gettext("common.saving")}
-                >
-                  {gettext("settings.password.save")}
-                </button>
-              </div>
-            </section>
-          </.form>
-
-          <section class="ts-card ts-card--danger">
-            <div class="ts-card__h">
-              <h3 class="ts-h3">{gettext("settings.danger.title")}</h3>
-              <p class="ts-p ts-muted">
-                {gettext("settings.danger.description")}
-              </p>
-            </div>
-            <div class="ts-card__f">
-              <button class="ts-btn ts-btn--destructive" disabled>
-                {gettext("settings.danger.delete_account")}
+              <button
+                type="submit"
+                class="ts-btn ts-btn--outline"
+                phx-disable-with={gettext("settings.email.changing")}
+              >
+                {gettext("settings.email.change")}
               </button>
-            </div>
-          </section>
+            </.form>
+          </details>
+          <details
+            id="settings-password"
+            class="ts-settings-detail"
+            phx-mounted={JS.ignore_attributes("open")}
+          >
+            <summary class="ts-disclosure">
+              <span>{gettext("common.password")}</span>
+              <.icon name="hero-chevron-right" class="size-4" />
+            </summary>
+            <.form
+              for={@password_form}
+              id="password_form"
+              action={~p"/users/update-password"}
+              method="post"
+              phx-change="validate_password"
+              phx-submit="update_password"
+              phx-trigger-action={@trigger_submit}
+            >
+              <input
+                name={@password_form[:email].name}
+                type="hidden"
+                id="hidden_user_email"
+                autocomplete="username"
+                value={@current_email}
+              />
+              <div class="ts-field">
+                <.input
+                  field={@password_form[:password]}
+                  type="password"
+                  class="ts-input"
+                  label={gettext("settings.password.new_label")}
+                  aria-describedby="password-length-hint"
+                  autocomplete="new-password"
+                  required
+                />
+                <p class="ts-p ts-muted" id="password-length-hint">
+                  {gettext("settings.password.length")}
+                </p>
+              </div>
+              <div class="ts-field">
+                <.input
+                  field={@password_form[:password_confirmation]}
+                  type="password"
+                  class="ts-input"
+                  label={gettext("settings.password.confirm_label")}
+                  autocomplete="new-password"
+                />
+              </div>
+              <button
+                type="submit"
+                class="ts-btn ts-btn--outline"
+                phx-disable-with={gettext("common.saving")}
+              >
+                {gettext("settings.password.save")}
+              </button>
+            </.form>
+          </details>
         </div>
       </main>
     </Layouts.app>
@@ -167,16 +150,22 @@ defmodule TypsterWeb.UserLive.Settings do
   end
 
   @accent_hexes %{
-    "indigo" => "#4f46e5",
+    "indigo" => "#504ba3",
     "violet" => "#7c3aed",
-    "sky" => "#0ea5e9",
-    "emerald" => "#10b981",
+    "sky" => "#0369a1",
+    "emerald" => "#047857",
     "rose" => "#e11d48"
   }
 
   defp accent_swatches do
     Enum.map(Typster.Accounts.User.accent_colors(), &{&1, Map.fetch!(@accent_hexes, &1)})
   end
+
+  defp accent_label("indigo"), do: gettext("settings.appearance.accent.indigo")
+  defp accent_label("violet"), do: gettext("settings.appearance.accent.violet")
+  defp accent_label("sky"), do: gettext("settings.appearance.accent.sky")
+  defp accent_label("emerald"), do: gettext("settings.appearance.accent.emerald")
+  defp accent_label("rose"), do: gettext("settings.appearance.accent.rose")
 
   @impl true
   def mount(%{"token" => token}, _session, socket) do

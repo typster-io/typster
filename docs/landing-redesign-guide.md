@@ -5,6 +5,16 @@ toward a more current, 2026-coded look **without compromising the academic
 positioning** of the product. Read alongside `docs/landing-style.md`, which
 documents the current visual language and is the source of truth for tokens.
 
+## Current direction
+
+Use a solid page surface, restrained indigo, and the existing Inter and Instrument Serif pairing.
+Let the editor mock and working examples carry the landing page. Group roadmap entries by timing.
+Keep document content and primary actions prominent in the workspace. Use labelled disclosures
+for template management and credential changes. Theme switches take effect immediately.
+
+The concepts below record the earlier redesign brief. Current component specifications live in
+`docs/landing-style.md`.
+
 ## Positioning anchor
 
 Typster is an **academic / research / technical-writing tool**. Peer set:

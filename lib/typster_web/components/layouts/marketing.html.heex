@@ -1,70 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang={Gettext.get_locale(TypsterWeb.Gettext)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
+    <link rel="icon" href={~p"/favicon.ico"} sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={~p"/images/typster-mark.svg"} />
+    <link rel="apple-touch-icon" href={~p"/images/apple-touch-icon.png"} />
     <.live_title
       default={gettext("landing.meta.title")}
       suffix=" · Typster"
     >
       {assigns[:page_title]}
     </.live_title>
-    <script>
-      (() => {
-        const key = "phx:theme";
-        const root = document.documentElement;
-
-        const getStoredTheme = () => {
-          try {
-            return localStorage.getItem(key);
-          } catch {
-            return null;
-          }
-        };
-
-        const storeTheme = (theme) => {
-          try {
-            if (theme === "system") {
-              localStorage.removeItem(key);
-            } else {
-              localStorage.setItem(key, theme);
-            }
-          } catch {}
-        };
-
-        const setTheme = (theme) => {
-          const next = theme === "light" || theme === "dark" ? theme : "system";
-
-          if (next === "system") {
-            root.removeAttribute("data-theme");
-          } else {
-            root.setAttribute("data-theme", next);
-          }
-
-          storeTheme(next);
-        };
-
-        setTheme(getStoredTheme());
-        window.addEventListener("storage", (e) => e.key === key && setTheme(e.newValue));
-        window.addEventListener("phx:set-theme", (e) => {
-          const source = e.target instanceof Element ? e.target.closest("[data-phx-theme]") : null;
-          setTheme(source && source.dataset.phxTheme);
-        });
-      })();
+    <script phx-track-static src={~p"/assets/js/theme.js"}>
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
     <script defer phx-track-static type="module" src={~p"/assets/js/app.js"}>
-    </script>
-    <script>
-      (() => {
-        window.mkSwitchTab = function(btn) {
-          const key = btn.dataset.tab;
-          document.querySelectorAll('.mk-demo-tab').forEach(t => t.classList.toggle('is-active', t === btn));
-          document.querySelectorAll('.mk-demo-panel').forEach(p => p.classList.toggle('is-active', p.dataset.panel === key));
-        };
-      })();
     </script>
   </head>
   <body class="mk-body">
@@ -73,7 +25,9 @@
         <a href="#features">{gettext("landing.nav.features")}</a>
         <a href="#pricing">{gettext("landing.nav.pricing")}</a>
         <a href="#faq">{gettext("landing.nav.faq")}</a>
-        <a href="https://typst.app/docs" target="_blank">{gettext("landing.nav.docs")}</a>
+        <a href="https://typst.app/docs" target="_blank" rel="noreferrer">
+          {gettext("landing.nav.docs")}
+        </a>
       </:nav_links>
     </.mk_nav>
     {@inner_content}

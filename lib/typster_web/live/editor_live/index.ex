@@ -80,14 +80,13 @@ defmodule TypsterWeb.EditorLive.Index do
      |> assign(:collapsed_dirs, MapSet.new())
      |> assign(:assets_open, true)
      |> assign(:show_palette, false)
-     |> assign(:palette_query, "")
+     |> assign(:palette_form, to_form(%{"value" => ""}))
      |> assign(:show_share, false)
      |> assign(:share_tab, "link")
      |> assign(:share_link, nil)
      |> assign(:share_analytics, nil)
      |> assign(:share_write_preview, false)
      |> assign(:embed_cfg, default_embed_cfg())
-     |> assign(:embed_lang, "iframe")
      |> assign(:share_collaborators, [])
      |> assign(:invite_form, to_form(%{"email" => "", "role" => "editor"}, as: :invite))
      |> stream(:outline, [])
@@ -255,7 +254,7 @@ defmodule TypsterWeb.EditorLive.Index do
 
   @impl true
   def handle_event("open_palette", _params, socket) do
-    {:noreply, assign(socket, show_palette: true, palette_query: "")}
+    {:noreply, assign(socket, show_palette: true, palette_form: to_form(%{"value" => ""}))}
   end
 
   @impl true
@@ -265,7 +264,7 @@ defmodule TypsterWeb.EditorLive.Index do
 
   @impl true
   def handle_event("filter_palette", %{"value" => query}, socket) do
-    {:noreply, assign(socket, :palette_query, query)}
+    {:noreply, assign(socket, :palette_form, to_form(%{"value" => query}))}
   end
 
   @impl true
@@ -275,7 +274,6 @@ defmodule TypsterWeb.EditorLive.Index do
      |> load_share()
      |> assign(:share_write_preview, false)
      |> assign(:embed_cfg, default_embed_cfg())
-     |> assign(:embed_lang, "iframe")
      |> assign(:show_share, true)}
   end
 
@@ -398,11 +396,6 @@ defmodule TypsterWeb.EditorLive.Index do
     {:noreply, assign(socket, :embed_cfg, cfg)}
   end
 
-  def handle_event("embed_lang", %{"lang" => lang}, socket) when lang in ~w(iframe react npm) do
-    {:noreply, assign(socket, :embed_lang, lang)}
-  end
-
-  @impl true
   def handle_event("share_invite", %{"invite" => %{"email" => email, "role" => role}}, socket) do
     scope = socket.assigns.current_scope
     project = socket.assigns.project
@@ -443,7 +436,11 @@ defmodule TypsterWeb.EditorLive.Index do
     file = Files.get_file!(scope, file_id)
 
     if Files.editable_file?(file) do
-      {:noreply, socket |> refresh_tree() |> open_file(file, "select")}
+      {:noreply,
+       socket
+       |> refresh_tree()
+       |> open_file(file, "select")
+       |> push_event("editor_panel", %{panel: "source"})}
     else
       {:noreply, put_flash(socket, :error, gettext("editor.flash.binary_asset"))}
     end
@@ -756,7 +753,8 @@ defmodule TypsterWeb.EditorLive.Index do
            language: editor_language(file),
            reason: "create"
          })
-         |> push_event("content_updated", %{content: content})}
+         |> push_event("content_updated", %{content: content})
+         |> push_event("editor_panel", %{panel: "source"})}
 
       {:error, changeset} ->
         message =
@@ -1024,25 +1022,16 @@ defmodule TypsterWeb.EditorLive.Index do
   defp join_dir("", name), do: name
   defp join_dir(dir, name), do: "#{dir}/#{name}"
 
-  # Top-bar breadcrumb: project name + folder path (no filename — the file lives
-  # on the tab and, in v3, on the breadcrumb row under the tabs). Last is active.
-  defp topbar_segments(project, current_file) do
-    folders =
-      case current_file do
-        %{path: path} ->
-          case Path.dirname(path) do
-            "." -> []
-            dir -> Path.split(dir)
-          end
-
-        _ ->
-          []
-      end
-
-    names = [project.name | folders]
-    count = length(names)
-    names |> Enum.with_index(1) |> Enum.map(fn {n, i} -> %{name: n, last: i == count} end)
+  # The project switcher already names the project and the active tab names the
+  # file, so the top bar only contributes the otherwise-hidden folder context.
+  defp topbar_segments(%{path: path}) do
+    case Path.dirname(path) do
+      "." -> []
+      dir -> Path.split(dir)
+    end
   end
+
+  defp topbar_segments(nil), do: []
 
   # The other people currently present in this project's editor (excludes self).
   defp present_collaborators(scope, project_id) do
@@ -1218,11 +1207,7 @@ defmodule TypsterWeb.EditorLive.Index do
   # The copyable snippet for the active language tab. The React and npm packages
   # aren't shipped yet, so those tabs show a playful "coming soon" placeholder
   # instead of a snippet that wouldn't work.
-  defp embed_snippet(_link, _entry, _cfg, lang) when lang in ~w(react npm) do
-    gettext("share.embed.coming_soon")
-  end
-
-  defp embed_snippet(link, entry, cfg, _iframe) do
+  defp embed_snippet(link, entry, cfg) do
     """
     <iframe
       src="#{embed_src(link, entry, cfg)}"
@@ -1245,18 +1230,20 @@ defmodule TypsterWeb.EditorLive.Index do
 
   defp perm_card(assigns) do
     ~H"""
-    <div
+    <button
+      type="button"
+      aria-pressed={to_string(@active)}
       class={["perm-card", "tone-#{@tone}", @active && "active"]}
       phx-click="share_scope"
       phx-value-scope={@scope}
     >
-      <div class="ic"><.icon name={@icon} class="size-4" /></div>
-      <div class="body">
-        <div class="h">{@title}<span :if={@badge} class="badge">{@badge}</span></div>
-        <div class="d">{@desc}</div>
-      </div>
-      <div class="radio"></div>
-    </div>
+      <span class="ic"><.icon name={@icon} class="size-4" /></span>
+      <span class="body">
+        <span class="h">{@title}<span :if={@badge} class="badge">{@badge}</span></span>
+        <span class="d">{@desc}</span>
+      </span>
+      <span class="radio"></span>
+    </button>
     """
   end
 
@@ -1272,23 +1259,9 @@ defmodule TypsterWeb.EditorLive.Index do
         <div class="h">{@title}</div>
         <div :if={@desc} class="d">{@desc}</div>
       </div>
-      <button type="button" class="cta">{gettext("share.upgrade.cta")}</button>
-    </div>
-    """
-  end
-
-  attr :label, :string, required: true
-  attr :sub, :string, default: nil
-  attr :on, :boolean, default: false
-
-  defp toggle_row(assigns) do
-    ~H"""
-    <div class={["toggle-row", @on && "on"]}>
-      <div class="meta">
-        <div class="h">{@label}</div>
-        <div :if={@sub} class="d">{@sub}</div>
-      </div>
-      <div class="switch"></div>
+      <a href={~p"/#pricing"} target="_blank" rel="noopener" class="cta">
+        {gettext("share.upgrade.cta")}
+      </a>
     </div>
     """
   end
@@ -1301,7 +1274,10 @@ defmodule TypsterWeb.EditorLive.Index do
   # A toggle chip in the embed Components group. Locked chips are Pro-gated.
   defp cfg_chip(assigns) do
     ~H"""
-    <div
+    <button
+      type="button"
+      aria-pressed={to_string(@on and !@locked)}
+      disabled={@locked}
       class={["cfg-chip", (@on and !@locked) && "on", @locked && "locked"]}
       phx-click="embed_toggle"
       phx-value-key={@key}
@@ -1311,7 +1287,7 @@ defmodule TypsterWeb.EditorLive.Index do
         <.icon :if={!@locked and @on} name="hero-check-solid" class="size-3.5" />
       </span>
       {@label}<span :if={@locked} class="pro-badge">PRO</span>
-    </div>
+    </button>
     """
   end
 
@@ -1323,15 +1299,18 @@ defmodule TypsterWeb.EditorLive.Index do
   defp cfg_seg(assigns) do
     ~H"""
     <div class="cfg-seg">
-      <div
+      <button
         :for={o <- @opts}
+        type="button"
+        aria-pressed={to_string(@value == o.v and !o[:locked])}
+        disabled={o[:locked]}
         class={["opt", (@value == o.v and !o[:locked]) && "active", o[:locked] && "locked"]}
         phx-click="embed_set"
         phx-value-key={@key}
         phx-value-val={o.v}
       >
         {o.label}<span :if={o[:locked]} class="pro-badge">PRO</span>
-      </div>
+      </button>
     </div>
     """
   end

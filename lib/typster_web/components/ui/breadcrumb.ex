@@ -1,6 +1,6 @@
 defmodule TypsterWeb.Components.UI.Breadcrumb do
   @moduledoc """
-  Breadcrumb component following the mira design system.
+  Breadcrumb component aligned with Typster theme tokens.
   """
   use Phoenix.Component
   import TypsterWeb.CoreComponents, only: [icon: 1]
@@ -25,7 +25,10 @@ defmodule TypsterWeb.Components.UI.Breadcrumb do
 
   def breadcrumb(assigns) do
     ~H"""
-    <nav class={["flex items-center space-x-1 text-sm", @class]} aria-label="Breadcrumb">
+    <nav
+      class={["flex items-center space-x-1 text-sm text-[var(--mk-fg3)]", @class]}
+      aria-label="Breadcrumb"
+    >
       {render_slot(@inner_block)}
     </nav>
     """
@@ -59,7 +62,7 @@ defmodule TypsterWeb.Components.UI.Breadcrumb do
       navigate={@navigate}
       patch={@patch}
       class={[
-        "transition-colors hover:text-gray-900 text-gray-600",
+        "text-[var(--mk-fg3)] transition-colors hover:text-[var(--mk-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mk-pri)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mk-bg)] motion-reduce:transition-none",
         @class
       ]}
     >
@@ -76,7 +79,7 @@ defmodule TypsterWeb.Components.UI.Breadcrumb do
 
   def breadcrumb_page(assigns) do
     ~H"""
-    <span class={["font-medium text-gray-900", @class]} aria-current="page">
+    <span class={["font-medium text-[var(--mk-fg)]", @class]} aria-current="page">
       {render_slot(@inner_block)}
     </span>
     """
@@ -87,7 +90,7 @@ defmodule TypsterWeb.Components.UI.Breadcrumb do
   """
   def breadcrumb_separator(assigns) do
     ~H"""
-    <.icon name="hero-chevron-right" class="w-4 h-4 text-gray-400 flex-shrink-0" />
+    <.icon name="hero-chevron-right" class="w-4 h-4 flex-shrink-0 text-[var(--mk-fg4)]" />
     """
   end
 end

@@ -1,6 +1,6 @@
 defmodule TypsterWeb.Components.UI.Dialog do
   @moduledoc """
-  Dialog (modal) component following the mira design system.
+  Dialog (modal) component aligned with Typster theme tokens.
   """
   use Phoenix.Component
   import TypsterWeb.CoreComponents, only: [icon: 1]
@@ -37,7 +37,7 @@ defmodule TypsterWeb.Components.UI.Dialog do
     <div
       id={@id}
       class={[
-        "relative z-50",
+        "fixed inset-0 z-50",
         !@open && "hidden"
       ]}
       role="dialog"
@@ -45,7 +45,7 @@ defmodule TypsterWeb.Components.UI.Dialog do
       aria-labelledby={"#{@id}-title"}
     >
       <div
-        class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+        class="fixed inset-0 bg-[var(--mk-scrim)] transition-opacity motion-reduce:transition-none"
         phx-click={@on_close}
       >
       </div>
@@ -54,9 +54,9 @@ defmodule TypsterWeb.Components.UI.Dialog do
         <div class="flex min-h-full items-center justify-center p-4">
           <div
             class={[
-              "relative w-full bg-white rounded-lg shadow-2xl",
+              "relative w-full rounded-lg border border-[var(--mk-bd)] bg-[var(--mk-bg)] text-[var(--mk-fg)] shadow-[var(--mk-sh-lg)]",
               dialog_size(@size),
-              "animate-in fade-in-0 zoom-in-95 duration-200",
+              "animate-in fade-in-0 duration-150 motion-reduce:animate-none",
               @class
             ]}
             phx-click-away={@on_close}
@@ -83,7 +83,7 @@ defmodule TypsterWeb.Components.UI.Dialog do
 
   def dialog_header(assigns) do
     ~H"""
-    <div class={["flex flex-col space-y-1.5 p-6 border-b border-gray-200", @class]}>
+    <div class={["flex flex-col space-y-1.5 border-b border-[var(--mk-bd)] p-6", @class]}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -92,13 +92,14 @@ defmodule TypsterWeb.Components.UI.Dialog do
   @doc """
   Renders the dialog title.
   """
+  attr :id, :string, default: nil
   attr :class, :string, default: ""
 
   slot :inner_block, required: true
 
   def dialog_title(assigns) do
     ~H"""
-    <h2 class={["text-lg font-semibold text-gray-900", @class]} id={@id && "#{@id}-title"}>
+    <h2 class={["text-lg font-semibold text-[var(--mk-fg)]", @class]} id={@id && "#{@id}-title"}>
       {render_slot(@inner_block)}
     </h2>
     """
@@ -113,7 +114,7 @@ defmodule TypsterWeb.Components.UI.Dialog do
 
   def dialog_description(assigns) do
     ~H"""
-    <p class={["text-sm text-gray-500", @class]}>
+    <p class={["text-sm text-[var(--mk-fg3)]", @class]}>
       {render_slot(@inner_block)}
     </p>
     """
@@ -143,7 +144,7 @@ defmodule TypsterWeb.Components.UI.Dialog do
 
   def dialog_footer(assigns) do
     ~H"""
-    <div class={["flex items-center justify-end gap-2 p-6 border-t border-gray-200", @class]}>
+    <div class={["flex items-center justify-end gap-2 border-t border-[var(--mk-bd)] p-6", @class]}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -159,7 +160,7 @@ defmodule TypsterWeb.Components.UI.Dialog do
     <button
       type="button"
       phx-click={@on_close}
-      class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-gray-900 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-gray-950 focus:ring-offset-2 disabled:pointer-events-none"
+      class="absolute right-4 top-4 rounded-sm text-[var(--mk-fg3)] opacity-70 transition-opacity hover:bg-[var(--mk-bg2)] hover:text-[var(--mk-fg)] hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-[var(--mk-pri)] focus:ring-offset-2 focus:ring-offset-[var(--mk-bg)] disabled:pointer-events-none motion-reduce:transition-none"
     >
       <.icon name="hero-x-mark" class="w-4 h-4" />
       <span class="sr-only">Close</span>

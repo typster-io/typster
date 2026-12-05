@@ -29,7 +29,7 @@ test.describe("Editor line-number gutter", () => {
     await expect(firstGutter(page)).toHaveCSS("text-align", "right")
   })
 
-  test("reserves room for 5 digits and holds steady up to 99999", async ({ page }) => {
+  test("reserves room for 3 digits and holds steady up to 999", async ({ page }) => {
     const cm = await openEditor(page, `Gutter Reserve ${Date.now()}`)
     await page.keyboard.type("one\ntwo\nthree")
     await page.waitForTimeout(150)
@@ -50,13 +50,15 @@ test.describe("Editor line-number gutter", () => {
       return w
     })
 
-    // Floor must fit 5 digits even though only single-digit numbers are shown.
+    // Floor must fit 3 digits even though only single-digit numbers are shown,
+    // and stays narrow: no room is held for a fourth.
     const reserve = await gutterWidth(page)
-    expect(reserve).toBeGreaterThanOrEqual(5 * digit)
+    expect(reserve).toBeGreaterThanOrEqual(3 * digit)
+    expect(reserve).toBeLessThan(4 * digit + 8)
 
     // Grow to 3-digit line numbers; the reserve must not shift, and numbers must
-    // not clip. (Past 99999 CM widens the gutter natively — min-width is a floor,
-    // not a cap — which is impractical to exercise with real keystrokes.)
+    // not clip. (Past 999 CM widens the gutter natively — min-width is a floor,
+    // not a cap.)
     await cm.click()
     await page.keyboard.type("\n".repeat(140))
     await page.waitForTimeout(200)

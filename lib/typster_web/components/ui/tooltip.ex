@@ -1,6 +1,6 @@
 defmodule TypsterWeb.Components.UI.Tooltip do
   @moduledoc """
-  Tooltip component following the mira design system.
+  Tooltip component aligned with Typster theme tokens.
   """
   use Phoenix.Component
 
@@ -34,10 +34,9 @@ defmodule TypsterWeb.Components.UI.Tooltip do
 
       <div
         class={[
-          "absolute z-50 px-3 py-2 text-sm text-gray-900 bg-white",
-          "rounded-md shadow-lg border border-gray-200",
-          "opacity-0 invisible group-hover:opacity-100 group-hover:visible",
-          "transition-all duration-200 pointer-events-none",
+          "absolute z-50 rounded-md border border-[var(--mk-bd)] bg-[var(--mk-bg)] px-3 py-2 text-sm text-[var(--mk-fg)] shadow-[var(--mk-sh-md)]",
+          "invisible pointer-events-none opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100",
+          "transition-opacity duration-150 motion-reduce:transition-none",
           "whitespace-nowrap",
           tooltip_position(@position),
           @class

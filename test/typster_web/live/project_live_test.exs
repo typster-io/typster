@@ -22,19 +22,69 @@ defmodule TypsterWeb.ProjectLiveTest do
     refute html =~ "Hidden Project"
   end
 
-  test "project index renders the filter segments and a serif heading", %{conn: conn} do
+  test "each project row shows a leading emoji or the first letter on a palette color",
+       %{conn: conn} do
+    user = Typster.AccountsFixtures.user_fixture()
+    conn = log_in_user(conn, user)
+    thesis = project_fixture(user, %{name: "  thesis"})
+    russian = project_fixture(user, %{name: "тест терминов"})
+    dated = project_fixture(user, %{name: "2026 notes"})
+    fox = project_fixture(user, %{name: "🦊 fox notes"})
+    flag = project_fixture(user, %{name: "🇷🇺 доклад"})
+    copyright = project_fixture(user, %{name: "© notes"})
+    digits = project_fixture(user, %{name: "2026"})
+
+    {:ok, view, _html} = live(conn, ~p"/projects")
+
+    assert has_element?(view, "#project-icon-#{thesis.id}[aria-hidden='true']", "T")
+    assert has_element?(view, "#project-icon-#{russian.id}", "Т")
+    assert has_element?(view, "#project-icon-#{dated.id}", "N")
+    assert has_element?(view, "#project-icon-#{fox.id}.ts-project-icon--emoji", "🦊")
+    assert has_element?(view, "#project-icon-#{flag.id}.ts-project-icon--emoji", "🇷🇺")
+    assert has_element?(view, "#project-icon-#{copyright.id}", "N")
+    refute has_element?(view, "#project-icon-#{copyright.id}.ts-project-icon--emoji")
+    refute has_element?(view, "#project-icon-#{thesis.id}.ts-project-icon--emoji")
+    assert has_element?(view, "#project-icon-#{digits.id}", "2")
+
+    for project <- [thesis, russian, dated, fox, flag, digits] do
+      [style] =
+        view
+        |> element("#project-icon-#{project.id}")
+        |> render()
+        |> LazyHTML.from_fragment()
+        |> LazyHTML.attribute("style")
+
+      assert style =~ ~r/^--ts-h: \d+; --ts-c: 0\.\d+$/
+    end
+
+    # The same project always gets the same color.
+    {:ok, again, _html} = live(conn, ~p"/projects")
+
+    assert render(element(again, "#project-icon-#{thesis.id}")) ==
+             render(element(view, "#project-icon-#{thesis.id}"))
+  end
+
+  test "an empty workspace offers project creation and shows sorting after the first project", %{
+    conn: conn
+  } do
     user = Typster.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
 
     {:ok, view, _html} = live(conn, ~p"/projects")
 
-    assert has_element?(view, "h1 .ts-serif")
+    refute has_element?(view, "#project-filter")
+    assert has_element?(view, "#projects-empty")
+    view |> element("#new-project-button") |> render_click()
+    view |> form("#new-project-form", %{"name" => "Research"}) |> render_submit()
+    assert has_element?(view, ".ts-list__title a", "Research")
     assert has_element?(view, "#filter-all.is-active")
     assert has_element?(view, "#filter-recent")
-    assert has_element?(view, "#filter-starred")
+    refute has_element?(view, "#filter-starred")
   end
 
-  test "filtering to starred shows the empty state", %{conn: conn} do
+  test "recent projects remain available and an unmatched search explains the empty state", %{
+    conn: conn
+  } do
     user = Typster.AccountsFixtures.user_fixture()
     conn = log_in_user(conn, user)
     project_fixture(user, %{name: "Visible Project"})
@@ -42,10 +92,27 @@ defmodule TypsterWeb.ProjectLiveTest do
     {:ok, view, _html} = live(conn, ~p"/projects")
     assert render(view) =~ "Visible Project"
 
-    view |> element("#filter-starred") |> render_click()
+    view |> element("#filter-recent") |> render_click()
+    assert has_element?(view, "#filter-recent[aria-pressed=true]")
+    assert has_element?(view, ".ts-list__title a", "Visible Project")
+    view |> element("#project-search") |> render_keyup(%{"value" => "Missing"})
 
     refute render(view) =~ "Visible Project"
-    assert has_element?(view, "#filter-starred.is-active")
+    assert has_element?(view, "#projects-empty", "No matching projects")
+  end
+
+  test "new project dialog keeps an invalid name visible with its field error", %{conn: conn} do
+    user = Typster.AccountsFixtures.user_fixture()
+    conn = log_in_user(conn, user)
+
+    {:ok, view, _html} = live(conn, ~p"/projects")
+    view |> element("#new-project-button") |> render_click()
+    view |> form("#new-project-form", %{name: " "}) |> render_submit()
+
+    assert has_element?(view, "#new-project-dialog")
+    assert has_element?(view, "#project_name[aria-invalid='true']")
+    assert has_element?(view, "#project_name[aria-describedby='project_name-errors']")
+    assert has_element?(view, "#project_name-errors")
   end
 
   describe "template library" do

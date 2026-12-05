@@ -1,6 +1,6 @@
 defmodule TypsterWeb.Components.UI.Badge do
   @moduledoc """
-  Badge component following the mira design system.
+  Badge component aligned with Typster theme tokens.
   """
   use Phoenix.Component
 
@@ -42,18 +42,15 @@ defmodule TypsterWeb.Components.UI.Badge do
   end
 
   defp badge_classes(variant) do
-    base_classes =
-      "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors"
-
-    variant_classes = %{
-      "default" => "border border-transparent bg-gray-900 text-gray-50 hover:bg-gray-900/80",
-      "secondary" => "border border-transparent bg-gray-100 text-gray-900 hover:bg-gray-200",
-      "outline" => "border border-gray-200 text-gray-950",
-      "destructive" => "border border-transparent bg-red-600 text-white hover:bg-red-700",
-      "success" => "border border-transparent bg-green-600 text-white hover:bg-green-700",
-      "warning" => "border border-transparent bg-yellow-500 text-white hover:bg-yellow-600"
+    variants = %{
+      "default" => "bg-[var(--mk-bg3)] text-[var(--mk-fg)]",
+      "secondary" => "mk-badge-default",
+      "outline" => "border border-[var(--mk-bd)] text-[var(--mk-fg2)]",
+      "destructive" => "mk-badge-error",
+      "success" => "mk-badge-success",
+      "warning" => "mk-badge-warning"
     }
 
-    [base_classes, variant_classes[variant]]
+    ["mk-badge", variants[variant]]
   end
 end

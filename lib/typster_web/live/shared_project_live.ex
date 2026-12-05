@@ -64,6 +64,7 @@ defmodule TypsterWeb.SharedProjectLive do
      |> assign(:embed?, embed?)
      |> assign(:embed_theme, embed_theme(params["theme"]))
      |> assign(:show_preview?, params["preview"] != "0")
+     |> assign(:show_tree?, params["tree"] != "0")
      |> assign(:mobile_pane, "preview")
      |> assign(:editable?, policy.editable)
      |> assign(:unbranded?, policy.unbranded)
@@ -107,7 +108,6 @@ defmodule TypsterWeb.SharedProjectLive do
     ~H"""
     <div class="mk-body share-public share-public--invalid" data-theme-scope>
       <div class="share-public__panel">
-        <div class="t-glyph t-glyph--lg ts-serif">T</div>
         <h1>{gettext("share.public.invalid_title")}</h1>
         <p>{gettext("share.public.invalid_sub")}</p>
         <a href={~p"/"} class="ts-btn ts-btn--primary ts-btn--sm">{gettext("share.public.home")}</a>
@@ -124,16 +124,105 @@ defmodule TypsterWeb.SharedProjectLive do
       data-theme={@embed_theme}
       data-theme-scope
     >
-      <div class={[
-        "embed-comp",
-        (show_source?(@scope_kind) and @show_preview?) && "embed-comp--split",
-        pane_switch?(assigns) && "embed-comp--pane-#{@mobile_pane}"
-      ]}>
+      <div
+        class={[
+          "embed-comp",
+          (show_source?(@scope_kind) and @show_preview?) && "embed-comp--split",
+          pane_switch?(assigns) && "embed-comp--pane-#{@mobile_pane}"
+        ]}
+        data-pane={embed_layout?(assigns) && "auto"}
+      >
         <div class="embed-bar">
-          <span class="t-glyph ts-serif">T</span>
-          <span class="slug truncate">{@project.name}</span>
-          <span :if={@entry} class="file truncate">· {@entry.path}</span>
+          <img class="t-glyph" src={~p"/images/typster-mark.svg"} alt="" aria-hidden="true" />
+          <span class="slug truncate" title={@project.name}>{@project.name}</span>
+          <%= if file_picker?(assigns) do %>
+            <button
+              type="button"
+              id="embed-file-button"
+              class="emb-file"
+              popovertarget="embed-files"
+              aria-haspopup="menu"
+              title={gettext("share.embed.files")}
+            >
+              <i data-lucide="file-text" aria-hidden="true"></i>
+              <span class="emb-file__name" data-embed-file-label>{@entry.path}</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div
+              id="embed-files"
+              class="ts-pop"
+              popover="auto"
+              role="menu"
+              data-anchor-pop
+              aria-label={gettext("share.embed.files")}
+            >
+              <button
+                :for={source <- @project_sources}
+                type="button"
+                role="menuitem"
+                class="ts-pop__item"
+                data-embed-file={source.path}
+                aria-current={to_string(source.path == @entry.path)}
+                popovertarget="embed-files"
+                popovertargetaction="hide"
+              >
+                <i data-lucide="file-text" aria-hidden="true"></i>
+                <span class="ts-pop__path">{source.path}</span>
+              </button>
+            </div>
+          <% else %>
+            <span :if={@entry} class="file truncate">· {@entry.path}</span>
+          <% end %>
           <span class="spacer"></span>
+          <%!-- Embed-only controls run client-side (embed_tools.js): the
+                iframe has no LiveView socket. --%>
+          <div
+            :if={embed_layout?(assigns)}
+            class="emb-seg"
+            role="group"
+            aria-label={gettext("share.embed.layout")}
+          >
+            <button
+              :for={
+                {pane, icon, label} <- [
+                  {"source", "code-xml", gettext("share.public.pane_source")},
+                  {"split", "columns-2", gettext("share.embed.pane_split")},
+                  {"preview", "file-text", gettext("share.public.pane_preview")}
+                ]
+              }
+              type="button"
+              data-embed-pane={pane}
+              aria-pressed="false"
+              aria-label={label}
+              title={label}
+            >
+              <i data-lucide={icon} aria-hidden="true"></i>
+            </button>
+          </div>
+          <button
+            :if={@embed? and show_source?(@scope_kind)}
+            type="button"
+            class="emb-act"
+            data-embed-copy
+            data-label={gettext("share.embed.copy")}
+            data-label-done={gettext("share.embed.copied")}
+            data-label-failed={gettext("share.embed.copy_failed")}
+            aria-label={gettext("share.embed.copy")}
+            title={gettext("share.embed.copy")}
+          >
+            <i data-lucide="copy" class="emb-act__idle" aria-hidden="true"></i>
+            <i data-lucide="check" class="emb-act__done" aria-hidden="true"></i>
+          </button>
+          <button
+            :if={@embed? and @show_preview? and @link.allow_download and @language == "typst"}
+            type="button"
+            class="emb-act"
+            data-embed-download
+            aria-label={gettext("share.embed.download")}
+            title={gettext("share.embed.download")}
+          >
+            <i data-lucide="download" aria-hidden="true"></i>
+          </button>
           <%!-- Copy is the visitor's main action when the owner allows it, so
                 it takes primary; when "Edit" is also granted, editing wins
                 primary and copy demotes to ghost. Anonymous visitors get the
@@ -183,9 +272,9 @@ defmodule TypsterWeb.SharedProjectLive do
           <span
             class={[
               "ro-pill",
-              scope_pill_tone(@scope_kind),
               @editable? && "ro-pill--edit",
-              (@can_fork? or @can_join?) && "ro-pill--compact"
+              (@can_fork? or @can_join?) && "ro-pill--compact",
+              @embed? && "ro-pill--embed"
             ]}
             title={if(@editable?, do: gettext("share.scope.sandbox"), else: scope_label(@scope_kind))}
           >
@@ -193,7 +282,7 @@ defmodule TypsterWeb.SharedProjectLive do
               name={if(@editable?, do: "hero-pencil-square", else: "hero-eye")}
               class="size-3"
             />
-            <span :if={not (@can_fork? or @can_join?)}>
+            <span :if={not (@can_fork? or @can_join?)} class="ro-pill__lbl">
               {if(@editable?, do: gettext("share.scope.sandbox"), else: scope_label(@scope_kind))}
             </span>
           </span>
@@ -239,7 +328,15 @@ defmodule TypsterWeb.SharedProjectLive do
           phx-window-keydown="close_fork"
           phx-key="escape"
         >
-          <div class="fk-modal" phx-click-away="close_fork">
+          <.focus_wrap
+            id="shared-fork-dialog"
+            class="fk-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="shared-fork-title"
+            phx-click-away="close_fork"
+            phx-remove={JS.focus(to: "#shared-fork-open")}
+          >
             <div
               :if={@fork_busy}
               id="shared-fork-progress"
@@ -249,7 +346,7 @@ defmodule TypsterWeb.SharedProjectLive do
             </div>
             <div class="fk-head">
               <div class="t">
-                <div class="ttl">{gettext("share.join.fork_title")}</div>
+                <h2 class="ttl" id="shared-fork-title">{gettext("share.join.fork_title")}</h2>
                 <div :if={@current_scope && @current_scope.user} class="sub">
                   {gettext("share.join.fork_sub")}
                 </div>
@@ -272,12 +369,15 @@ defmodule TypsterWeb.SharedProjectLive do
                 phx-submit="fork"
               >
                 <div class="fk-body">
-                  <div class="fk-label">{gettext("share.join.fork_name")}</div>
+                  <label class="fk-label" for={@fork_form[:name].id}>
+                    {gettext("share.join.fork_name")}
+                  </label>
                   <.input
                     field={@fork_form[:name]}
                     type="text"
                     class={if(@fork_error, do: "w-full input invalid", else: "w-full input")}
                     aria-invalid={to_string(@fork_error != nil)}
+                    aria-describedby={@fork_error && "shared-fork-error"}
                     phx-hook="SelectOnMount"
                     disabled={@fork_busy != nil}
                     autofocus
@@ -335,13 +435,7 @@ defmodule TypsterWeb.SharedProjectLive do
                 </div>
               </.form>
             <% else %>
-              <div class="fk-anon">
-                <div class="badge"><.icon name="hero-document-duplicate" class="size-5" /></div>
-                <div class="h">{gettext("share.fork.anon_title")}</div>
-                <div class="p">
-                  {gettext("share.fork.anon_body", name: @project.name)}
-                </div>
-              </div>
+              <p class="fk-anon">{gettext("share.fork.anon_body", name: @project.name)}</p>
               <div class="fk-anon-foot">
                 <%!-- Full page loads (not `navigate`): the auth pages store
                       `return_to` server-side, so after sign-in the visitor
@@ -361,9 +455,8 @@ defmodule TypsterWeb.SharedProjectLive do
                   {gettext("share.fork.anon_alt")}
                 </.link>
               </div>
-              <div class="fk-anon-note">{gettext("share.fork.anon_note")}</div>
             <% end %>
-          </div>
+          </.focus_wrap>
         </div>
 
         <section :if={show_source?(@scope_kind)} class="embed-source">
@@ -406,10 +499,93 @@ defmodule TypsterWeb.SharedProjectLive do
             phx-hook="Preview"
             phx-update="ignore"
             class="ts-preview__scroll"
+            tabindex="0"
+            aria-label={gettext("editor.preview.document")}
           >
             <div id="preview-placeholder" class="ts-preview__placeholder">
               <span class="ts-preview__placeholder-ic"><.icon name="hero-eye" class="size-8" /></span>
               <p>{gettext("editor.preview_placeholder")}</p>
+            </div>
+          </div>
+          <%!-- Page jumps + zoom, floating over the preview. The /p view drives
+                it through the PreviewNav hook; the socket-less embed mounts
+                it from embed_tools.js. --%>
+          <div
+            id="shared-preview-nav"
+            class="emb-pvtools ts-pvnav"
+            phx-hook={if(!@embed?, do: "PreviewNav")}
+            phx-update="ignore"
+            data-scroller="preview-container"
+          >
+            <div
+              class="ts-pvnav__pages"
+              role="group"
+              aria-label={gettext("editor.preview.pages")}
+              data-multipage-only
+              hidden
+            >
+              <button
+                type="button"
+                data-page="prev"
+                disabled
+                aria-label={gettext("editor.preview.prev_page")}
+                title={gettext("editor.preview.prev_page")}
+              >
+                <i data-lucide="chevron-up" aria-hidden="true"></i>
+              </button>
+              <span
+                class="ts-pvnav__label"
+                data-page-label
+                data-template={gettext("editor.preview.page_of", page: "%{page}", count: "%{count}")}
+              >
+                –
+              </span>
+              <button
+                type="button"
+                data-page="next"
+                disabled
+                aria-label={gettext("editor.preview.next_page")}
+                title={gettext("editor.preview.next_page")}
+              >
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+            </div>
+            <span class="ts-pvnav__sep" data-multipage-only hidden></span>
+            <div class="ts-pvnav__zoom" role="group" aria-label={gettext("editor.preview.zoom")}>
+              <button
+                type="button"
+                data-zoom="out"
+                aria-label={gettext("editor.zoom_out")}
+                title={gettext("editor.zoom_out")}
+              >
+                <i data-lucide="minus" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                data-zoom="reset"
+                class="ts-pvnav__label"
+                data-zoom-label
+                title={gettext("editor.zoom_reset")}
+              >
+                100%
+              </button>
+              <button
+                type="button"
+                data-zoom="in"
+                aria-label={gettext("editor.zoom_in")}
+                title={gettext("editor.zoom_in")}
+              >
+                <i data-lucide="plus" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                data-zoom="fit"
+                aria-pressed="false"
+                aria-label={gettext("editor.zoom_fit")}
+                title={gettext("editor.zoom_fit")}
+              >
+                <i data-lucide="move-horizontal" aria-hidden="true"></i>
+              </button>
             </div>
           </div>
         </section>
@@ -602,6 +778,17 @@ defmodule TypsterWeb.SharedProjectLive do
     not assigns.embed? and assigns.show_preview? and show_source?(assigns.scope_kind)
   end
 
+  # The embed's own layout switch: only when both panes can be shown.
+  defp embed_layout?(assigns) do
+    assigns.embed? and assigns.show_preview? and show_source?(assigns.scope_kind)
+  end
+
+  # The embed's file picker: a multi-file project whose owner kept the tree on.
+  defp file_picker?(assigns) do
+    assigns.embed? and assigns.show_tree? and show_source?(assigns.scope_kind) and
+      assigns.entry != nil and length(assigns.project_sources) > 1
+  end
+
   defp show_source?(:output), do: false
   defp show_source?(_), do: true
 
@@ -611,9 +798,6 @@ defmodule TypsterWeb.SharedProjectLive do
 
   # The "compiled output only" scope gets its own success tone in the bar pill;
   # read/full share the neutral baseline. (Overridden by --edit on Pro sandboxes.)
-  defp scope_pill_tone(:output), do: "ro-pill--output"
-  defp scope_pill_tone(_), do: nil
-
   defp entry_file(files) do
     Enum.find(files, &(&1.path == "main.typ")) ||
       Enum.find(files, &(Files.editor_language(&1.path) == "typst")) ||

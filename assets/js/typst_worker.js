@@ -211,6 +211,8 @@ export function initTypstWorker(hook) {
             if (placeholder) placeholder.style.display = "none"
 
             svgContainer.innerHTML = data.svg
+            // Preview navigation (zoom width, page counter) re-reads the pages.
+            window.dispatchEvent(new CustomEvent("typster:preview-rendered"))
 
             // Pair the SVG with its sources; a newer compile may still be in
             // flight, so only older entries are dropped.

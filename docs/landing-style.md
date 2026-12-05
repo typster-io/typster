@@ -7,14 +7,16 @@ and `lib/typster_web/controllers/page_html/home.html.heex` (sections).
 
 ## Theming
 
-Two themes selected via `data-theme` on `<html>` (`light` default, `dark`
-opt-in). User preference is stored in `localStorage["phx:theme"]` and
-applied by the head bootstrap before the stylesheet loads, preventing
-theme flash on first paint. Theme toggle uses the View Transitions API
-for a circular reveal centered on the toggle button.
+Marketing, authentication, the workspace, and the error page share the theme
+bootstrap in `assets/js/theme.js`. Before the stylesheet loads, it sets
+`data-theme` to the effective palette and `data-theme-preference` to the
+selected mode. System follows OS changes. Explicit choices persist in
+`localStorage["phx:theme"]`.
+The theme toggle uses the View Transitions API for a circular reveal centered
+on the button.
 
 ```html
-<html data-theme="dark">
+<html data-theme="dark" data-theme-preference="system">
 ```
 
 Both `:root` and `[data-theme="dark"]` define all `--mk-*` color/shadow
@@ -29,29 +31,28 @@ Defined as CSS custom properties on `:root` (light) and overridden under
 ### Brand
 | Token            | Light       | Dark        | Usage                       |
 | ---------------- | ----------- | ----------- | --------------------------- |
-| `--mk-pri`       | `#4f46e5`   | `#6366f1`   | Primary CTA, brand mark     |
-| `--mk-pri-h`     | `#4338ca`   | `#4f46e5`   | Primary hover               |
+| `--mk-pri`       | `#504ba3`   | `#aaa7ed`   | Primary CTA, brand mark     |
+| `--mk-pri-h`     | `#403b88`   | `#c3c0f4`   | Primary hover               |
+| `--mk-on-pri`    | `#fff`      | `#171719`   | Text on primary actions     |
 | `--mk-pri-50`    | `#eef2ff`   | rgba indigo | Pill background, soft chips |
 | `--mk-pri-100`   | `#e0e7ff`   |             | Pill border                 |
 
-The brand mark (`.mk-brand-mark`) fills its tile with an accent-aware
-diagonal gradient: `135deg, var(--mk-pri) → color-mix(--mk-pri-h, #000)`.
-It tracks the active accent (indigo/violet/sky/emerald/rose) and stays
-visible in both themes. This is the one place — alongside the CTA band —
-where the brand gradient appears; never apply it broadly.
+The brand mark uses the selected primary color and its contrasting foreground.
 
 ### Neutrals
 | Token         | Light       | Dark        | Usage                       |
 | ------------- | ----------- | ----------- | --------------------------- |
-| `--mk-fg`     | `#09090b`   | `#fafafa`   | Headings, primary text      |
+| `--mk-fg`     | `#232323`   | `#fafafa`   | Headings, primary text      |
 | `--mk-fg2`    | `#3f3f46`   | `#d4d4d8`   | Body, secondary text        |
-| `--mk-fg3`    | `#71717a`   | `#a1a1aa`   | Muted, captions             |
-| `--mk-fg4`    | `#a1a1aa`   | `#71717a`   | Disabled, hint              |
-| `--mk-bd`     | `#e4e4e7`   | `#27272a`   | Border default              |
+| `--mk-fg3`    | `#66666d`   | `#a1a1aa`   | Muted, captions             |
+| `--mk-fg4`    | `#6d6c73`   | `#92929a`   | Disabled, hint              |
+| `--mk-bd`     | `#e4e4e7`   | `#333337`   | Border default              |
 | `--mk-bd2`    | `#f4f4f5`   | `#1f1f23`   | Surface hover, separators   |
-| `--mk-bg`     | `#ffffff`   | `#0a0a0b`   | Card surface                |
-| `--mk-bg2`    | `#fafafa`   | `#111114`   | Tinted section bg           |
-| `--mk-bg3`    | `#f1f1f3`   | `#18181b`   | Inset surface (3rd tier)    |
+| `--mk-bg`     | `#fcfcfa`   | `#171719`   | Card surface                |
+| `--mk-bg2`    | `#f6f6f3`   | `#1d1d20`   | Tinted section bg           |
+| `--mk-bg3`    | `#f1f1f3`   | `#242428`   | Inset surface (3rd tier)    |
+
+Text fields and project search use `--mk-input-bd` for their resting boundary.
 
 ### Accent theming (`[data-accent]`)
 The product UI lets a user pick an accent. `_accent.css` overrides
@@ -61,46 +62,38 @@ descendant variants. The app applies it via `data-accent` on the `.ts-app`
 wrapper from `current_scope.user.accent_color`; dark mode wins on specificity
 because `data-theme` lives on `<html>` and `data-accent` on a descendant. The
 focus ring (`--ring`) derives from `--mk-pri` via `color-mix`, so it retints too.
+Collaborator avatars and remote cursor labels use `--mk-presence-ink` on the
+fixed presence palette. The owner chip follows the user’s accent.
 
 ### Page background
-- `html` and `body` share `#eef0f4` (light) / `#15131f` (dark) — solid
-  cool-gray base. `overscroll-behavior: none` is set to remove the
-  rubber-band seam between overscroll color and decorative layers.
+
+Use `--mk-bg` for the page and `--mk-bg2` for inset panels. The browser canvas uses the page color during overscroll.
 
 ### Accent code-token palette (mock editor)
-| Class              | Color       | Token role          |
-| ------------------ | ----------- | ------------------- |
-| `.mk-tok-comment`  | `#71717a`   | Slash-slash comment |
-| `.mk-tok-keyword`  | `#9333ea`   | `#set`, `#datetime` |
-| `.mk-tok-string`   | `#16a34a`   | String literals     |
-| `.mk-tok-heading`  | `#0369a1`   | `=`, `==` headings  |
-| `.mk-tok-em`       | `#dc2626`   | `*bold*`, `_em_`    |
+| Class             | Color token      | Role                     |
+| ----------------- | ---------------- | ------------------------ |
+| `.mk-tok-comment` | `--mk-fg3`       | Slash-slash comment      |
+| `.mk-tok-keyword` | `--mk-pri`       | `#set`, `#datetime`      |
+| `.mk-tok-string`  | `--mk-success-h` | String literals          |
+| `.mk-tok-heading` | `--mk-error-h`   | `=`, `==` headings        |
+| `.mk-tok-em`      | `--mk-info-h`    | `*bold*`, `_em_`         |
 
 ## Typography
 
-- **Family:** `Inter` (Google Fonts, weights 100–900) with system
-  fallback `system-ui, sans-serif`.
+- **Family:** Inter (weights 100–900) with a system sans fallback. Inter,
+  Instrument Serif, and JetBrains Mono load from local WOFF2 files under
+  `priv/static/fonts/`. Each family includes its license. The font faces in
+  `assets/css/_fonts.css` specify character ranges for browser subsetting.
 - **Base:** `14px / 1.5`, antialiased.
 - **Hero h1:** clamp-style sizing, weight `700`, tight line-height,
-  `<em>` rendered in brand color (no italic).
+  `<em>` set in brand-colored Instrument Serif italic.
 - **Section h2 (`.mk-section-h`):** large display weight on neutral fg.
-- **Eyebrow (`.mk-eyebrow`):** small uppercase tracking-wide muted text
-  above each section heading.
-- **Mono surfaces** (mock editor source) inherit OS monospace.
+- Section headings introduce each landing section directly.
+- **Mono surfaces** use JetBrains Mono with a system monospace fallback.
 
 ## Surface treatment
 
-Two persistent decorative layers inside `.mk-body`:
-
-1. **Solid base color** on `html` + `body` (matches overscroll exactly).
-2. **`.mk-body::after`** — fixed-position 800px-tall texture overlay:
-   - SVG `feTurbulence` fractal-noise tile (240×240, baseFrequency 0.85)
-   - Two `repeating-linear-gradient` brushed diagonals at 115° and 118°
-   - `mix-blend-mode: multiply` (light) / `screen` (dark)
-   - Linear-gradient mask fades the texture out by 800px
-
-No corner glows, no radial gradients — the original gradient hero was
-intentionally removed in favor of a calmer, brushed-silver field.
+Marketing, auth and workspace pages use solid surfaces. Login and registration center a single unboxed form. Rules separate content groups, and modal dialogs use a neutral scrim. Compiled pages retain their paper treatment.
 
 ## Layout
 
@@ -108,11 +101,7 @@ intentionally removed in favor of a calmer, brushed-silver field.
   symmetric horizontal padding.
 - **Sections:** `.mk-section` provides vertical rhythm with `~96px`
   padding. `.mk-section-tinted` fills with `--mk-bg2`.
-- **Floating navbar (`.mk-nav`):** `position: fixed; top: 14px`, pill
-  shape (`border-radius: 18px`), frosted glass via
-  `backdrop-filter: blur(20px) saturate(180%)`, semi-transparent white
-  fill, soft inset highlight + outer drop shadow. Adds `.is-scrolled`
-  class after 16px of scroll for elevated state.
+- **Navigation** uses a fixed, lightly bordered bar. Its surface becomes opaque on scroll. At 900px and below, links move into a native popover. The primary account action stays visible on phones.
 
 ## Components
 
@@ -126,56 +115,40 @@ intentionally removed in favor of a calmer, brushed-silver field.
   `--mk-ease-out` (`cubic-bezier(0.23, 1, 0.32, 1)`).
 - Disabled (`:disabled` / `[disabled]`): `opacity 0.45`, `cursor:
   not-allowed`; hover and active states are suppressed (gated on
-  `:not(:disabled)`). Used for not-yet-wired placeholders such as the
-  inactive OAuth buttons in the auth card.
+  `:not(:disabled)`).
 
-### Pill (`.mk-pill`)
-- Small rounded chip with brand-50 fill, brand-100 border,
-  brand-hover text. Used for "v1.0 · Public beta is live" tag.
-- Includes a `.mk-pill-dot` 6px brand-color dot.
+### Hero and editor mock
 
-### Hero mockup (`.mk-art`/`.mk-mock`)
-Three-pane editor mock: traffic-light bar, file sidebar, source code
-with line numbers and syntax tokens, PDF preview. Shadow:
-`var(--mk-sh-2xl)` (deep ambient drop). Card `border-radius` ~12px,
-`border: 1px var(--mk-bd)`.
+The hero has one writing action. Release and free-plan details sit below it.
+The mock shows files, Typst source and paper on desktop. At 900px it drops
+the file sidebar. At 600px it stacks a source excerpt above the paper.
 
-### Stats band (`.mk-stats`)
-4-column grid, large numerals (`.mk-stat-n`), muted labels. Numerals
-mix solid weight with `<span>`-wrapped suffixes for hierarchy
-(e.g. `2,400`, `~200ms`).
+### Product facts, features and workflow
 
-### How-it-works (`.mk-hiw-steps`)
-3 columns, each step with monospace `01/02/03` numeral, title, copy.
-
-### Feature grid (`.mk-feat-grid`)
-3×2 cards (`.mk-feat`), each with `.mk-feat-icon` (40px square in
-brand-50 fill, brand-color stroke, 20px SVG inside).
-
-### Keyboard band (`.mk-kb-band`)
-2-column grid of shortcut rows; `<kbd class="mk-kb-key">` chips for
-keys with subtle shadow + border.
+`.mk-proof-grid` presents four product facts in a compact line. Features pair a title with a description. The shortcut disclosure lists editor commands using the visitor’s platform modifier.
 
 ### Snippet switcher (`.mk-demo-section`)
-Tab bar (`.mk-demo-tab`) over a fixed-height (`420px`) split panel
-showing source ↔ rendered PDF side-by-side. JS `mkSwitchTab` toggles
-`.is-active` between panels; height is fixed to prevent layout jumps.
+Four buttons select a snippet and expose the selection through `aria-pressed`.
+The 420px desktop panel pairs scrollable source with its rendered page. At
+900px and below the page sits beneath the source. At 480px and below the buttons form two rows.
 
-### Use cases (`.mk-usecase-grid`)
-5 cards with emoji icons and short copy. Looser, more conversational
-section.
+### Use cases and roadmap
+
+`.mk-writing-list` and `.mk-roadmap-list` use ruled rows. Roadmap entries share a timing label within each group.
 
 ### Pricing (`.mk-price-grid`)
-3 columns. Featured tier (`.mk-price-featured`) gains a "Most popular"
-flag, brand-tinted border, and bolder shadow.
+
+Shared grid rows align plan names, descriptions, prices, actions and feature
+lists. Rules separate columns and a tint marks the featured plan. Plans
+stack at 900px.
 
 ### FAQ (`.mk-faq`)
-Native `<details>` accordion, custom `+`/`−` icon, hairline borders,
-generous vertical padding.
+The whole question row toggles its native `<details>` disclosure. Its plus icon
+rotates when the answer opens. The whole row shows keyboard focus.
 
 ### Badge / Status chip (`.mk-badge`)
 
-Small inline status label. Pill-shaped by default.
+Small inline status label with a softly rounded fill.
 
 ```html
 <span class="mk-badge mk-badge-success">
@@ -183,11 +156,12 @@ Small inline status label. Pill-shaped by default.
 </span>
 ```
 
-- **Base:** `.mk-badge` — pill, `11px`, 500 weight, 1px border.
+- **Base:** `.mk-badge` — rounded fill, `11px`, 500 weight.
 - **Sizes:** `.mk-badge-sm` (10px), `.mk-badge-lg` (12px).
 - **`.mk-badge-dot`** — 5px dot in `currentColor` for live-indicator patterns.
 - **Variants:** `-default`, `-primary`, `-accent`, `-success`, `-warning`, `-error`, `-info`.
-  All variants use semantic `--mk-*-50` background, full color for text, `--mk-*-bd` border.
+  Soft status badges use the tinted background and border. Solid status badges
+  use the status foreground as their fill and `--mk-on-pri` for their text.
 
 ### Inline alert (`.mk-alert`)
 
@@ -229,7 +203,7 @@ close() // call to dismiss
 ```
 
 - **`type`:** `'default'` | `'success'` | `'warning'` | `'error'` | `'info'`
-- **Appearance:** frosted glass (`backdrop-filter`), matches nav style, semantic left-border accent.
+- Toasts use the theme’s surface, a status-colored indicator and a single shadow.
 - **`mk-toast-progress`** — 2px bottom bar that depletes over `duration`; hidden when `prefers-reduced-motion`.
 - **Stack:** `.mk-toast-stack` is appended to `<body>` on first call; `aria-live="polite"` for screen readers.
 - Respects `prefers-reduced-motion` — animations disabled.
@@ -263,20 +237,17 @@ mkDialogOpen(document.getElementById('my-dialog'))
 mkDialogClose(document.getElementById('my-dialog'))
 ```
 
-- **Base backdrop:** `.mk-dialog-backdrop` — fixed, blurred overlay, flex-centered.
+- **Base backdrop:** `.mk-dialog-backdrop` — fixed neutral scrim, flex-centered.
 - **Sizes:** `.mk-dialog-sm` (360px), default (480px), `.mk-dialog-lg` (640px), `.mk-dialog-xl` (800px).
 - **`data-dismiss-on-backdrop`** — clicking the backdrop closes the dialog.
 - **Title `<em>`** renders in Instrument Serif italic + `--mk-pri`, matching the hero/auth pattern.
 - **`.mk-dialog-footer`** — right-aligned actions; `.mk-dialog-footer-left` for left-aligned.
 - **`.mk-dialog-danger`** — danger variant: error-colored title.
-- Mobile: bottom-sheet slide-up (full width, square bottom corners).
-
-### CTA band (`.mk-cta-band`)
-Full-width brand-color block with white headline + light button.
+- Mobile dialogs align to the lower edge and use the full width.
 
 ### Footer (`.mk-foot`)
-4-column layout: brand block + 3 link columns. Compact bottom row with
-copyright and tagline.
+
+The footer groups the brand, resource links and copyright. Registration is available in the header, hero and pricing.
 
 ## Product UI (`.ts-*`)
 
@@ -290,25 +261,42 @@ italic accent. Key shared primitives added with the product-UI redesign:
 | `.ts-serif`       | Instrument Serif italic accent (mirrors landing `<em>`)   |
 | `.ts-seg`         | Segmented control (theme/filter switches)                 |
 | `.ts-pill`        | Status pill (`--accent`/`--success`/`--error` variants)   |
-| `.ts-window`      | Rounded chrome wrapping the 3-pane editor                 |
-| `.ts-formatbar`   | WYSIWYG formatting toolbar row (separate from tabs)        |
-| `.ts-outline`     | Live document outline (parsed headings); pinned to the sidebar foot in `.ts-side__outline`, the heading under the cursor gets `.is-active` |
-| `.ts-side__find`  | Flat "Find file ⌘P" row at the top of the sidebar that opens the palette |
+| `.ts-window`      | Shared container for files, source and preview                 |
+| `.ts-formatbar`   | Formatting row for the open file: `__scroll` holds bold, italic, inline code, inline math, heading (cycles `=`→`==`→`===`→plain), bullet and numbered list, link and comment (lists and comments toggle on every selected line); `__end` pins Insert, soft wrap and Find so they stay reachable on phones. Shortcuts: ⌘/Ctrl B, I, E, /, Shift+8, Shift+7; Alt+Z wraps. It gets its own row below the tabs when the source pane is under 44rem |
+| `.ts-pop`         | Anchored popover menu (`popover` + `data-anchor-pop`, placed by `popover_anchor.js` through `--pop-left`/`--pop-top`; `data-align="end"` right-aligns). Items are `.ts-pop__item`; arrow keys move between them, `aria-current` marks the chosen one. Used by the format bar's Insert menu and the embed file picker |
+| `.ts-formatbar__toggle` | Soft-wrap toggle (`aria-pressed`, accent tint when on). Wrap is on by default and stored in `localStorage["typster:wrap"]`; read-only views always wrap |
+| `.ts-pvnav`       | Preview page jumps ("2 / 5", prev/next, PageUp/PageDown/Home/End on the focused preview) and zoom (`preview_nav.js`). 100% is the printed size; the default fits the pane up to 100%; the fit button fills the pane width. Zoom sets the paper's width, not a transform. Page controls show only for multi-page documents. Editor zoom is stored in `localStorage["typster:preview_zoom"]` |
+| `.ts-outline`     | Appears below the file tree when the file has headings. The heading under the cursor gets `.is-active` |
+| `.ts-tb__omni` | Opens the command palette for files, headings and editor actions. Ctrl/⌘P and Ctrl/⌘K also open it. |
+| `.ts-tree__item` | File tree row: a 1px bordered box, transparent at rest, grey on hover, accent fill and accent border for the open file. Rows inside a folder draw one 1px guide per level under the ancestors' chevrons (`--depth`, set by `FileTree`); folders carry a folder / folder-open icon |
 | `.ts-tree__badge` | Red error count on a file row (from compile diagnostics)  |
 | `.ts-tree__dir--assets` | Virtual `assets/` folder row: a toggle button plus the upload label |
 | `.ts-side__foot`  | Pinned "Upload file" row under the outline: opens the picker for every file type the project takes and auto-uploads; hidden under 600px of height |
-| `.ts-side__dropzone` | Overlay covering the sidebar while a desktop file hovers anywhere over the editor (the shell is the drop target, `.ts-editor.phx-drop-target-active`): translucent accent hatching, dashed frame, "Drop to add" pill; the rest goes under `--mk-scrim` via `.ts-editor::after`; pointer-events none |
+| `.ts-side__dropzone` | Overlay covering the sidebar while a desktop file hovers anywhere over the editor (the shell is the drop target, `.ts-editor.phx-drop-target-active`): accent tint and a "Drop to add" label; the rest goes under `--mk-scrim` via `.ts-editor::after`; pointer-events none |
 | `_editor_compact.css` | Viewport fit: `.ts-app` is clipped so the editor never scrolls as a page (only the sidebar lists, CodeMirror, preview and drawer body scroll); the chrome tightens under 760px and again under 600px of height |
-| `.ts-statusbar`   | Editor status bar (Ln/Col, language, ⌘K hint)             |
-| `.ts-project-icon`| Serif-italic project initial tile (`--ts-icon` hue)       |
+| `.ts-statusbar`   | Editor language, cursor position, document counts and compile log. One line on phones: the language and compile time drop out under 560px |
+| `.ts-savestat`    | Save state in the top bar: a dot plus a "Saved"/"Saving…" label; the label becomes screen-reader-only under 1100px |
+| `.ts-list__row` | Project name links to the editor; the link's `::after` covers the row, so the tile and the empty space open the project too (actions and the shared badge sit above it). Rows tint on hover. Edit time, file count and shared status identify the project. |
+| `.ts-project-icon` | 40px tile leading each project row: a leading emoji as itself, upright in the system emoji font (`--emoji`); otherwise the name's first letter (else its first digit, else `·`), capitalised, in Instrument Serif italic, with Cormorant 600 italic for Cyrillic. © and ® count as text. Flat fill from a 16-color palette in `ProjectLive.Index` (`--ts-h`, `--ts-c`), hashed from the project id so a rename keeps the color. Eight pale tiles carry a dark letter, eight `--deep` tiles a white one, so neighbouring hues still differ in lightness; yellows and limes are pale only so dark mode never turns them olive. Each theme sets the tile and letter lightness |
 | `.ts-swatch`      | Settings accent swatch (`--sw` hue)                       |
-| `.ts-emptystate`  | Serif "blank page" empty state                            |
-| `.ts-card--action`| Clickable action card (templates / import), `.ts-cards` row |
-| `.ts-tpl-panel`   | Template library on the projects page: rows plus a dropzone; the new-project dialog offers them under "Start from". The editor sidebar no longer lists templates |
+| `.ts-emptystate`  | Blank-page prompt with actions to start a file or open a template                            |
+| `.ts-settings-section` | Always-visible appearance controls with labelled theme options and color swatches |
+| `.ts-tpl-panel`   | Template disclosure on the projects page, with saved files and an upload target; the new-project dialog offers them under "Start from". The editor sidebar no longer lists templates |
 | `.ts-dragghost`   | Drag image for a sidebar row: chip, name, snippet to insert |
 | `.ts-preview__flash` | Accent band (`--mk-pri-100` fill, `--mk-pri` outline) flashed over the rendered run holding the editor caret; placed by JS via `--flash-*` custom properties, fades out on its own (see `docs/preview-sync.md`) |
 | `.ts-prefrow`     | Settings preference row (label + control)                 |
 | `.ts-cm-search`   | Custom CodeMirror find & replace panel (`_codemirror.css`) |
+
+### Compact screens and dialogs
+
+- Project search and sorting appear once a project exists and remain available when a search returns zero results. The template library opens from its summary. The creation dialog keeps keyboard focus inside and returns it to its opener. File and project actions are reachable by keyboard and touch.
+- The compact editor switches between Files, Source, and Preview. The file tree, CodeMirror, and the rendered paper stay mounted when switching panes. The account popover exposes appearance and navigation, and Escape returns focus to the avatar.
+- The command palette highlights the active result and shows a localized message when a query has no matches.
+- At 640px and below, sharing uses the viewport width with a small gutter. The header and four tab buttons stay visible while the body scrolls. Paid link options sit in a disclosure. The Embed tab offers a copyable iframe. The invitation and PDF export actions wrap onto their own rows.
+- Public links offer a Source/Preview switch on phones.
+- The embed (`/embed/:token`, no LiveView socket) wires its bar from `embed_tools.js`: a Source/Split/Preview switch (`.emb-seg`, `data-pane` on `.embed-comp`; `auto` is split on wide frames and preview-only at 640px and below), a file picker for multi-file projects (`.emb-file` + `.ts-pop`, hidden by `tree=0`; it changes the source pane only, the preview stays on the entry document), copy source (`.emb-act`, `data-state="copied"`) and Download PDF when the link allows downloads. Page jumps and zoom float over the preview (`.emb-pvtools`, also on `/p`).
+- Email and password settings open independently below appearance. The email summary displays the current address.
+- Login starts with an email link. Switching to password keeps the address and shows the session preference. Registration offers email signup.
 
 ### Find & replace panel (`.ts-cm-search`)
 Custom CodeMirror search panel supplied by `cm_search_panel.js` via
@@ -357,20 +345,9 @@ with the sources; how it works and where it is approximate is in
 
 ## Motion
 
-- **Scroll-revealed elements:** any node with `.mk-reveal` (or children
-  of `.mk-reveal-group`) starts hidden (`opacity 0`, `translateY 12px`)
-  and animates in on `IntersectionObserver` intersection. Group children
-  receive a `--i` index var for staggered delay.
-- **Theme transition (pour):** the toggle button "pours" the next theme
-  into the page. A round-shaped `clip-path` reveal grows from the
-  button's center on `::view-transition-new(root)` (760ms,
-  `cubic-bezier(.65, 0, .15, 1)`) and drifts ~14px downward so it reads
-  as liquid spreading by gravity rather than a flat ripple. Only the
-  new layer is animated — the outgoing layer is left static so its
-  edges don't expose the incoming color as a stray border. While the
-  pour is in flight, the toggle gains `.is-pouring` and tilts like a
-  teapot (`@keyframes mk-pour-tilt`); a `__mkPouring` flag suppresses
-  re-entry until the transition resolves.
+- Landing sections are visible immediately. FAQ and shortcut disclosures animate their open indicators.
+- The theme toggle applies and stores the next preference on each press.
+
 - **Easing curves:**
   - `--mk-ease`: `cubic-bezier(.4, 0, .2, 1)` (standard)
   - `--mk-ease-out`: `cubic-bezier(0.23, 1, 0.32, 1)` (overshoot-out)
@@ -444,8 +421,8 @@ Defined as `--mk-sp-*` on `:root` for consistent spacing across components.
 | ----------------- | --------------------------------------- |
 | `--mk-sh-sm`      | Subtle (kbd chips, small chips)         |
 | `--mk-sh-md`      | Cards, mid-elevation surfaces           |
-| `--mk-sh-lg`      | Pricing cards, raised surfaces          |
-| `--mk-sh-2xl`     | Hero editor mock, max elevation         |
+| `--mk-sh-lg`      | Raised surfaces          |
+| `--mk-sh-2xl`     | Highest overlay elevation         |
 
 ## Radii
 
@@ -459,12 +436,10 @@ Defined as `--mk-sp-*` on `:root` for consistent spacing across components.
 
 - `color-scheme: light/dark` declared on `<html>` so native form
   controls and scrollbars match the active theme.
-- All interactive elements maintain visible focus rings via UA defaults
-  + the `:focus-visible` polyfill behavior.
-- Reduced-motion users get static gradients and instant theme switches.
+- Use a visible `:focus-visible` ring on links, buttons, and keyboard controls.
+  Dialogs contain tab focus and return it to the opener when dismissed.
+- Reduced motion suppresses overlay and notification fades.
 
 ## Static preview
 
-`preview-export/index.html` is a self-contained snapshot of the page
-(no Phoenix runtime needed) for design review. It bundles a copy of
-the compiled `app.css`. Open it directly in a browser.
+`preview-export/index.html` is an offline English snapshot with its own stylesheet and fonts. Theme, navigation, FAQ and example controls work from disk. Account and locale links open the local app on port 4000.

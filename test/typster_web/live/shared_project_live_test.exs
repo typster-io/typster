@@ -105,6 +105,60 @@ defmodule TypsterWeb.SharedProjectLiveTest do
     end
   end
 
+  describe "/embed/:token controls" do
+    test "renders the layout switch, copy, download and the preview tools",
+         %{conn: conn, link: link} do
+      {:ok, view, _html} = live(conn, ~p"/embed/#{link.token}")
+
+      assert has_element?(view, ".embed-comp[data-pane='auto']")
+
+      for pane <- ~w(source split preview) do
+        assert has_element?(view, ".emb-seg [data-embed-pane='#{pane}']")
+      end
+
+      assert has_element?(view, "[data-embed-copy]")
+      assert has_element?(view, "[data-embed-download]")
+      assert has_element?(view, "#shared-preview-nav [data-zoom='fit']")
+      # A single-file project has no file picker.
+      refute has_element?(view, "#embed-file-button")
+    end
+
+    test "lists every file in the picker of a multi-file project, unless tree=0",
+         %{conn: conn, link: link, project: project, owner: owner} do
+      file_fixture(project, owner, %{path: "chapters/intro.typ", content: "== Intro"})
+
+      {:ok, view, _html} = live(conn, ~p"/embed/#{link.token}")
+      assert has_element?(view, "#embed-file-button [data-embed-file-label]", "main.typ")
+      assert has_element?(view, "#embed-files [data-embed-file='chapters/intro.typ']")
+      assert has_element?(view, "#embed-files [data-embed-file='main.typ'][aria-current='true']")
+
+      {:ok, view, _html} = live(conn, ~p"/embed/#{link.token}?#{[tree: 0]}")
+      refute has_element?(view, "#embed-file-button")
+    end
+
+    test "hides download when the link forbids it and source tools on output scope",
+         %{conn: conn, scope: scope, link: link} do
+      {:ok, link} = Sharing.update_link(scope, link, %{allow_download: false})
+      {:ok, view, _html} = live(conn, ~p"/embed/#{link.token}")
+      refute has_element?(view, "[data-embed-download]")
+      assert has_element?(view, "[data-embed-copy]")
+
+      {:ok, link} = Sharing.update_link(scope, link, %{scope: :output})
+      {:ok, view, _html} = live(conn, ~p"/embed/#{link.token}")
+      refute has_element?(view, "[data-embed-copy]")
+      refute has_element?(view, ".emb-seg")
+      refute has_element?(view, ".embed-comp[data-pane]")
+    end
+
+    test "the /p page has the preview tools but not the embed-only controls",
+         %{conn: conn, link: link} do
+      {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")
+      assert has_element?(view, "#shared-preview-nav[phx-hook='PreviewNav']")
+      refute has_element?(view, ".emb-seg")
+      refute has_element?(view, "[data-embed-copy]")
+    end
+  end
+
   describe "read-only client hook events" do
     test "tolerates preview hook pushes without crashing", %{conn: conn, link: link} do
       {:ok, view, _html} = live(conn, ~p"/p/shared?#{[key: link.token]}")

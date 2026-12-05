@@ -9,9 +9,7 @@
   display: grid;
   place-items: center;
   padding: 32px 20px;
-  background:
-    radial-gradient(120% 80% at 50% -10%, color-mix(in oklab, var(--mk-pri) 12%, transparent), transparent 60%),
-    var(--mk-bg);
+  background: var(--mk-bg);
   color: var(--mk-fg);
   font-family: "Inter", system-ui, sans-serif;
 }
@@ -22,32 +20,10 @@
   text-align: center;
 }
 
-.ts-404__glyph {
-  width: 44px;
-  height: 44px;
-  margin: 0 auto 18px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: linear-gradient(180deg, var(--mk-pri) 0%, var(--mk-pri-h) 100%);
-  color: #fff;
-  font-size: 26px;
-  line-height: 1;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 8px 24px -8px color-mix(in oklab, var(--mk-pri) 60%, transparent);
-}
-
-.ts-404__kicker {
-  margin: 0;
-  font: 600 11px "Inter", system-ui, sans-serif;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--mk-fg3);
-}
-
 .ts-404__code {
-  font-size: clamp(96px, 22vw, 168px);
-  line-height: 0.9;
-  margin: 6px 0 2px;
+  font-size: clamp(80px, 18vw, 132px);
+  line-height: 0.92;
+  margin: 0 0 8px;
   font-weight: 400;
   letter-spacing: -0.02em;
   /* Solid (not gradient-clipped text): `background-clip: text` needs a
@@ -97,7 +73,7 @@
   white-space: pre-wrap;
 }
 .ts-404__err .e { color: var(--mk-error); font-weight: 600; }
-.ts-404__err .m { color: var(--mk-fg4); }
+.ts-404__err .m { color: var(--mk-fg3); }
 .ts-404__err .h { color: var(--mk-info); font-weight: 600; }
 
 .ts-404__cta {
@@ -105,4 +81,8 @@
   gap: 10px;
   justify-content: center;
   flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .ts-404__cta .mk-btn { min-height: 44px; justify-content: center; }
 }

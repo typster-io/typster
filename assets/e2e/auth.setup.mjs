@@ -28,7 +28,7 @@ setup('authenticate', async ({ page }) => {
     await page.goto(new URL(link).pathname)
     // The link page may sign in on its own; otherwise press its first button.
     const signedIn = page.waitForURL((url) => !url.pathname.startsWith('/users/log-in'), { timeout: 10_000 })
-    await Promise.race([signedIn, page.locator('#confirmation_form button, #login_form button').first().click().catch(() => {})])
+    await Promise.race([signedIn, page.locator('#confirmation_form button, #confirmation_login_form button').first().click().catch(() => {})])
     await signedIn
     await page.goto('/projects')
     await page.waitForURL(/\/projects/, { timeout: 10_000 })

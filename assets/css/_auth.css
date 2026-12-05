@@ -10,65 +10,37 @@
   align-items: center;
   justify-content: center;
   padding: 94px 16px 40px; /* 14px nav offset + 56px nav + 24px gap */
-  overflow: hidden;
 }
-
-/* Ambient accent glow behind the card (static, decorative) */
-.auth-main::before,
-.auth-main::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  background: var(--mk-pri);
-  filter: blur(60px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.auth-main::before { width: 460px; height: 460px; top: -160px; left: -120px; opacity: 0.10; }
-.auth-main::after { width: 520px; height: 520px; right: -100px; bottom: -200px; opacity: 0.07; }
-[data-theme="dark"] .auth-main::before { opacity: 0.16; }
-[data-theme="dark"] .auth-main::after { opacity: 0.12; }
 
 .auth-card {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 400px;
-  background: var(--mk-bg);
-  border: 1px solid var(--mk-bd);
-  border-radius: var(--mk-r-lg);
-  padding: 36px 40px 40px;
-  box-shadow: var(--mk-sh-lg);
-  box-sizing: border-box;
+  width: min(100%, 352px);
+  overflow-wrap: anywhere;
 }
 
-/* OAuth buttons (inactive placeholders) */
-.auth-oauth { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
-.auth-oauth .mk-btn svg,
-.auth-oauth .mk-btn i { width: 16px; height: 16px; }
-
-/* Heading — Inter 700 body + Instrument Serif italic for the brand name */
+/* Heading — Inter 600 heading + Instrument Serif italic for the brand name */
 .auth-card h1 {
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 30px;
+  font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.15;
   color: var(--mk-fg);
-  margin: 0 0 8px;
+  margin: 0 0 var(--mk-sp-6);
 }
 
 /* `.auth-card h1 em` (Instrument Serif accent) lives in `_typography.css`. */
 
 .auth-subtitle {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--mk-fg3);
   margin: 0 0 24px;
   line-height: 1.5;
 }
 
-.auth-subtitle a { color: var(--mk-pri); text-decoration: none; }
+.auth-card form ~ .auth-subtitle { margin: var(--mk-sp-6) 0 0; text-align: center; }
+.auth-card .auth-secondary { background: transparent; color: var(--mk-fg2); }
+.auth-subtitle a { color: var(--mk-pri); text-decoration: underline; text-underline-offset: 3px; }
 .auth-subtitle a:hover { text-decoration: underline; }
+.auth-subtitle a:focus-visible { text-underline-offset: 3px; }
 
 /* Neutralize DaisyUI fieldset/label inside auth card */
 .auth-card .fieldset { padding: 0; border: none; margin-bottom: 14px; }
@@ -79,7 +51,7 @@
   width: 100%;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid var(--mk-bd);
+  border: 1px solid var(--mk-input-bd);
   border-radius: var(--mk-r-sm);
   background: var(--mk-bg);
   color: var(--mk-fg);
@@ -96,37 +68,18 @@
   box-shadow: 0 0 0 3px var(--mk-pri-50);
 }
 
-.auth-input[readonly] { opacity: 0.55; cursor: not-allowed; }
+.auth-input[readonly] { background: var(--mk-bg2); color: var(--mk-fg3); }
 
-/* Input sits one step darker than the card for depth */
-[data-theme="dark"] .auth-input { background: #16161f; }
+.auth-input--error { border-color: var(--mk-error); }
+.auth-input--error:focus { border-color: var(--mk-error); box-shadow: 0 0 0 3px var(--mk-error-50); }
 
-.auth-input--error { border-color: #ef4444; }
-.auth-input--error:focus { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.1); }
-
-/* Auth divider */
-.auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 18px 0;
-  font-size: 11px;
-  color: var(--mk-fg4);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.auth-divider::before,
-.auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--mk-bd); }
-
-/* Auth info alert — uses .mk-alert.mk-alert-info */
-.mk-alert { margin-bottom: 18px; }
-.mk-alert a { color: currentColor; text-decoration: underline; }
-
-/* Auth buttons */
-.auth-card .mk-btn { width: 100%; justify-content: center; }
-.auth-card form .mk-btn + .mk-btn { margin-top: 8px; }
-.auth-card form > .mk-btn { margin-top: 4px; }
+/* A single submit action and a quieter link to the other sign-in method. */
+.auth-card .mk-btn { width: 100%; justify-content: center; min-height: 44px; }
+.auth-card form .mk-btn + .mk-btn { margin-top: var(--mk-sp-2); }
+.auth-card .label:has(input[type="checkbox"]) { display: flex; align-items: center; gap: var(--mk-sp-2); }
+.auth-method { display: block; margin-top: var(--mk-sp-4); text-align: center; color: var(--mk-fg2); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.auth-note { margin: var(--mk-sp-5) 0 0; color: var(--mk-fg3); font-size: 13px; line-height: 1.5; }
+.auth-note a, .auth-method:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .auth-input { transition: none; }

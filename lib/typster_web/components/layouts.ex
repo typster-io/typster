@@ -26,7 +26,7 @@ defmodule TypsterWeb.Layouts do
   def auth(assigns) do
     ~H"""
     <div class="mk-body auth-page">
-      <.mk_nav current_scope={@current_scope} />
+      <.mk_nav current_scope={@current_scope} auth_page />
       <main class="auth-main">
         <div class="auth-card">
           {render_slot(@inner_block)}
@@ -38,50 +38,45 @@ defmodule TypsterWeb.Layouts do
   end
 
   @doc """
-  Inactive social-login buttons for the auth card, followed by an
-  "or with email" divider. OAuth is not wired up yet, so the buttons are
-  intentionally disabled (visual placeholders).
-  """
-  def auth_oauth(assigns) do
-    ~H"""
-    <div class="auth-oauth">
-      <button
-        type="button"
-        class="mk-btn mk-btn-outline"
-        disabled
-        title={gettext("auth.oauth.soon")}
-      >
-        <i data-lucide="google" aria-hidden="true"></i> {gettext("auth.oauth.google")}
-      </button>
-      <button
-        type="button"
-        class="mk-btn mk-btn-outline"
-        disabled
-        title={gettext("auth.oauth.soon")}
-      >
-        <i data-lucide="github" aria-hidden="true"></i> {gettext("auth.oauth.github")}
-      </button>
-    </div>
-    <div class="auth-divider">{gettext("auth.oauth.or_email")}</div>
-    """
-  end
-
-  @doc """
   Shared floating nav used by marketing, auth, and app layouts.
   Pass a `:nav_links` slot to render the section-link bar.
   Set `app_mode` to true on authenticated app pages to show only the logout CTA.
   """
   attr :current_scope, :map, default: nil
   attr :app_mode, :boolean, default: false
+  attr :auth_page, :boolean, default: false
   slot :nav_links
 
   def mk_nav(assigns) do
     ~H"""
     <header class="mk-nav">
-      <a href={~p"/"} class="mk-brand">
-        <div class="mk-brand-mark">T</div>
+      <a href={~p"/"} class="mk-brand" aria-label="Typster">
+        <img class="mk-brand-mark" src={~p"/images/typster-mark.svg"} alt="" aria-hidden="true" />
         <span>Typster</span>
       </a>
+      <button
+        :if={@nav_links != []}
+        type="button"
+        class="mk-nav-menu"
+        popovertarget="mk-mobile-links"
+        aria-label={gettext("nav.menu")}
+      >
+        <.icon name="hero-bars-3" class="size-5" />
+      </button>
+      <nav :if={@nav_links != []} popover="auto" id="mk-mobile-links" aria-label={gettext("nav.menu")}>
+        {render_slot(@nav_links)}
+        <%= if !@app_mode do %>
+          <%= if @current_scope && @current_scope.user do %>
+            <.link class="mk-nav-menu-account" href={~p"/users/log-out"} method="delete">
+              {gettext("auth.log_out")}
+            </.link>
+          <% else %>
+            <.link class="mk-nav-menu-account" href={~p"/users/log-in"}>
+              {gettext("auth.log_in")}
+            </.link>
+          <% end %>
+        <% end %>
+      </nav>
       <nav :if={@nav_links != []} class="mk-nav-links">
         {render_slot(@nav_links)}
       </nav>
@@ -91,43 +86,47 @@ defmodule TypsterWeb.Layouts do
             ~p"/locale/#{if Gettext.get_locale(TypsterWeb.Gettext) == "ru", do: "en", else: "ru"}"
           }
           class="mk-btn mk-btn-ghost mk-btn-sm"
-          aria-label="Switch language"
+          aria-label={gettext("editor.topbar.language")}
         >
           {if Gettext.get_locale(TypsterWeb.Gettext) == "ru", do: "EN", else: "RU"}
         </.link>
         <button
           class="mk-btn mk-btn-ghost mk-btn-sm mk-theme-toggle"
-          onclick="toggleMkTheme(this)"
+          onclick="toggleMkTheme()"
           aria-label={gettext("layout.theme.toggle")}
         >
-          <i data-lucide="moon" class="mk-icon-moon" aria-hidden="true"></i>
-          <i data-lucide="sun" class="mk-icon-sun" aria-hidden="true"></i>
+          <.icon name="hero-moon" class="mk-icon-moon size-4" />
+          <.icon name="hero-sun" class="mk-icon-sun size-4" />
         </button>
-        <%= if @app_mode do %>
+        <%= if @current_scope && @current_scope.user do %>
+          <a :if={!@app_mode} href={~p"/projects"} class="mk-btn mk-btn-ghost mk-btn-sm">
+            {gettext("nav.my_projects")}
+          </a>
           <.link
-            :if={@current_scope && @current_scope.user}
             href={~p"/users/log-out"}
             method="delete"
-            class="mk-btn mk-btn-ghost mk-btn-sm"
+            class={[
+              "mk-btn mk-btn-ghost mk-btn-sm",
+              @nav_links != [] && !@app_mode && "mk-nav-account"
+            ]}
           >
             {gettext("auth.log_out")}
           </.link>
         <% else %>
-          <%= if @current_scope && @current_scope.user do %>
-            <a href={~p"/projects"} class="mk-btn mk-btn-ghost mk-btn-sm">
-              {gettext("nav.my_projects")}
-            </a>
-            <.link href={~p"/users/log-out"} method="delete" class="mk-btn mk-btn-ghost mk-btn-sm">
-              {gettext("auth.log_out")}
-            </.link>
-          <% else %>
-            <.link href={~p"/users/log-in"} class="mk-btn mk-btn-ghost mk-btn-sm">
-              {gettext("auth.log_in")}
-            </.link>
-            <.link href={~p"/users/register"} class="mk-btn mk-btn-primary mk-btn-sm">
-              {gettext("auth.sign_up")}
-            </.link>
-          <% end %>
+          <.link
+            :if={!@auth_page && !@app_mode}
+            href={~p"/users/log-in"}
+            class="mk-btn mk-btn-ghost mk-btn-sm mk-nav-account"
+          >
+            {gettext("auth.log_in")}
+          </.link>
+          <.link
+            :if={!@auth_page && !@app_mode}
+            href={~p"/users/register"}
+            class="mk-btn mk-btn-primary mk-btn-sm"
+          >
+            {gettext("auth.sign_up")}
+          </.link>
         <% end %>
       </div>
     </header>
@@ -154,6 +153,8 @@ defmodule TypsterWeb.Layouts do
     default: nil,
     doc: "the current [scope](https://hexdocs.pm/phoenix/scopes.html)"
 
+  attr :active_page, :atom, default: nil
+
   attr :nav, :boolean,
     default: true,
     doc:
@@ -166,8 +167,14 @@ defmodule TypsterWeb.Layouts do
     <div class="ts-app" data-accent={accent_color(@current_scope)}>
       <.mk_nav :if={@nav} app_mode={true} current_scope={@current_scope}>
         <:nav_links>
-          <.link navigate={~p"/projects"}>{gettext("nav.projects")}</.link>
-          <.link :if={@current_scope && @current_scope.user} navigate={~p"/users/settings"}>
+          <.link navigate={~p"/projects"} aria-current={@active_page == :projects && "page"}>
+            {gettext("nav.projects")}
+          </.link>
+          <.link
+            :if={@current_scope && @current_scope.user}
+            navigate={~p"/users/settings"}
+            aria-current={@active_page == :settings && "page"}
+          >
             {gettext("nav.settings")}
           </.link>
         </:nav_links>
@@ -217,30 +224,21 @@ defmodule TypsterWeb.Layouts do
   """
   def theme_toggle(assigns) do
     ~H"""
-    <div class="ts-toggle">
+    <div class="ts-toggle" role="group" aria-label={gettext("settings.appearance.theme")}>
       <button
+        :for={
+          {value, label} <- [
+            {"system", gettext("layout.theme.system")},
+            {"light", gettext("layout.theme.light")},
+            {"dark", gettext("layout.theme.dark")}
+          ]
+        }
+        type="button"
         class="ts-toggle__btn"
         phx-click={JS.dispatch("phx:set-theme")}
-        data-phx-theme="system"
-        aria-label={gettext("layout.theme.system")}
+        data-phx-theme={value}
       >
-        <.icon name="hero-computer-desktop-micro" class="size-3.5" />
-      </button>
-      <button
-        class="ts-toggle__btn"
-        phx-click={JS.dispatch("phx:set-theme")}
-        data-phx-theme="light"
-        aria-label={gettext("layout.theme.light")}
-      >
-        <.icon name="hero-sun-micro" class="size-3.5" />
-      </button>
-      <button
-        class="ts-toggle__btn"
-        phx-click={JS.dispatch("phx:set-theme")}
-        data-phx-theme="dark"
-        aria-label={gettext("layout.theme.dark")}
-      >
-        <.icon name="hero-moon-micro" class="size-3.5" />
+        {label}
       </button>
     </div>
     """

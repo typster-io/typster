@@ -12,7 +12,7 @@
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   height: 44px;
   padding: 0 8px 0 10px;
   border-bottom: 1px solid var(--mk-bd);
@@ -26,14 +26,13 @@
    and small, even glyphs. Small decorative chevrons sit a touch tighter. */
 .ts-tb svg { width: 14px; height: 14px; stroke-width: 1.6; }
 .ts-tb .ts-tb__proj svg,
-.ts-tb .ts-tb__avatar svg,
-.ts-tb .ts-tb__branch-glyph { width: 12px; height: 12px; }
+.ts-tb .ts-tb__avatar svg { width: 12px; height: 12px; }
 
 /* ── Project switcher ─────────────────────────────────────────────────────── */
 .ts-tb__proj {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   height: 28px;
   padding: 0 8px 0 5px;
   border: 1px solid transparent;
@@ -50,15 +49,8 @@
 .ts-tb__proj-glyph {
   width: 20px;
   height: 20px;
-  display: grid;
-  place-items: center;
-  border-radius: 5px;
-  background: linear-gradient(180deg, var(--mk-pri) 0%, var(--mk-pri-h) 100%);
-  color: #fff;
-  font: 700 11px "Inter", system-ui, sans-serif;
-  line-height: 1;
+  display: block;
   flex-shrink: 0;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 1px 2px rgba(0, 0, 0, 0.18);
 }
 .ts-tb__proj svg { color: var(--mk-fg3); }
 
@@ -70,22 +62,6 @@
   background: var(--mk-bd);
   flex-shrink: 0;
 }
-
-/* ── Back / forward nav buttons ───────────────────────────────────────────── */
-.ts-tb__navbtn {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--mk-fg2);
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.18s var(--mk-ease), color 0.18s var(--mk-ease);
-}
-.ts-tb__navbtn:hover { background: var(--mk-bg2); color: var(--mk-fg); }
 
 /* ── Breadcrumb ───────────────────────────────────────────────────────────── */
 .ts-tb__crumb {
@@ -147,24 +123,6 @@
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--mk-error) 18%, transparent);
 }
 
-/* ── Branch chip ──────────────────────────────────────────────────────────── */
-.ts-tb__branch {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 22px;
-  padding: 0 7px;
-  border: 1px solid var(--mk-bd);
-  border-radius: 5px;
-  background: var(--mk-bg2);
-  color: var(--mk-fg2);
-  font: 500 11px var(--tb-mono);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.ts-tb__branch-glyph { color: var(--mk-fg3); }
-.ts-tb__branch-ahead { color: var(--mk-success); font-weight: 600; }
-
 /* ── Omnibox (center search / command field) ──────────────────────────────── */
 .ts-tb__omni {
   flex: 1 1 auto;
@@ -177,13 +135,13 @@
   padding: 0 10px;
   border: 1px solid var(--mk-bd);
   border-radius: 7px;
-  background: var(--mk-bg2);
+  background: transparent;
   color: var(--mk-fg3);
   font: 13px "Inter", system-ui, sans-serif;
   cursor: text;
   transition: background 0.18s var(--mk-ease), border-color 0.18s var(--mk-ease);
 }
-.ts-tb__omni:hover { background: var(--mk-bg); border-color: var(--tb-bd-strong); }
+.ts-tb__omni:hover { background: var(--mk-bg2); border-color: var(--tb-bd-strong); }
 .ts-tb__omni svg { color: var(--mk-fg3); flex-shrink: 0; }
 .ts-tb__omni-ph {
   flex: 1;
@@ -220,24 +178,24 @@
   gap: 6px;
   height: 28px;
   padding: 0 11px;
-  border: 0;
+  border: 1px solid var(--mk-pri);
   border-radius: 7px;
   background: var(--mk-pri);
-  color: #fff;
+  color: var(--mk-on-pri);
   font: 600 12.5px "Inter", system-ui, sans-serif;
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
-  transition: filter 0.18s var(--mk-ease), background 0.18s var(--mk-ease);
+  transition: background 0.18s var(--mk-ease), border-color 0.18s var(--mk-ease);
 }
-.ts-tb__compile:hover { filter: brightness(1.08); }
+.ts-tb__compile:hover { background: var(--mk-pri-h); border-color: var(--mk-pri-h); }
 .ts-tb__compile svg { display: block; }
 
 .ts-tb__compile.is-compiling {
   background: color-mix(in oklab, var(--mk-pri) 78%, var(--mk-fg3));
   cursor: progress;
 }
-.ts-tb__compile.is-compiling:hover { filter: none; }
+.ts-tb__compile.is-compiling:hover { background: color-mix(in oklab, var(--mk-pri) 78%, var(--mk-fg3)); }
 .ts-tb__compile.is-success { background: var(--mk-success); }
 .ts-tb__compile.is-warn { background: var(--mk-warning); }
 .ts-tb__compile.is-error { background: var(--mk-error); }
@@ -245,15 +203,11 @@
 .ts-tb__compile-spin {
   width: 12px;
   height: 12px;
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
-  border-top-color: #fff;
+  border: 1.5px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-top-color: currentColor;
   border-radius: 50%;
   animation: ts-tb-spin 0.6s linear infinite;
   flex-shrink: 0;
-}
-.ts-tb__compile-ms {
-  font: 500 11px var(--tb-mono);
-  opacity: 0.82;
 }
 .ts-tb__compile-count {
   font: 600 10.5px var(--tb-mono);
@@ -286,7 +240,7 @@
   margin-left: -6px;
   border: 2px solid var(--mk-bg);
   border-radius: 50%;
-  color: #fff;
+  color: var(--mk-presence-ink);
   font: 600 9.5px "Inter", system-ui, sans-serif;
   cursor: pointer;
 }
@@ -300,11 +254,7 @@
   border: 1.5px solid var(--mk-bg);
   border-radius: 50%;
   background: var(--mk-success);
-  animation: ts-tb-pulse 1.8s var(--mk-ease) infinite;
-}
-@keyframes ts-tb-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--mk-success) 55%, transparent); }
-  50%      { box-shadow: 0 0 0 3px color-mix(in oklab, var(--mk-success) 0%, transparent); }
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--mk-success) 18%, transparent);
 }
 
 /* ── Right cluster ────────────────────────────────────────────────────────── */
@@ -320,8 +270,8 @@
   gap: 2px;
   padding: 2px;
   border: 1px solid var(--mk-bd);
-  border-radius: 8px;
-  background: var(--mk-bg2);
+  border-radius: 7px;
+  background: transparent;
 }
 .ts-tb__util button {
   display: grid;
@@ -335,7 +285,7 @@
   cursor: pointer;
   transition: background 0.18s var(--mk-ease), color 0.18s var(--mk-ease);
 }
-.ts-tb__util button:hover { background: var(--mk-bg); color: var(--mk-fg); }
+.ts-tb__util button:hover { background: var(--mk-bg2); color: var(--mk-fg); }
 .ts-tb__lang {
   width: auto;
   padding: 0 8px;
@@ -346,6 +296,7 @@
 /* ── Account avatar + dropdown ────────────────────────────────────────────── */
 .ts-tb__acct { position: relative; flex-shrink: 0; }
 .ts-tb__avatar {
+  anchor-name: --editor-account;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -373,18 +324,28 @@
 .ts-tb__avatar svg { color: var(--mk-fg3); }
 
 .ts-tb__menu {
-  position: absolute;
-  top: 38px;
-  right: 0;
-  width: 240px;
+  position: fixed;
+  inset: 48px 8px auto auto;
+  margin: 0;
+  width: min(260px, calc(100vw - 16px));
+  max-height: calc(100dvh - 56px);
+  overflow: auto;
   padding: 6px;
   border: 1px solid var(--mk-bd);
   border-radius: 10px;
   background: var(--mk-bg);
-  box-shadow: var(--mk-sh-lg);
+  box-shadow: var(--mk-sh-md);
   z-index: 50;
 }
+@supports (top: anchor(bottom)) {
+  .ts-tb__menu {
+    position-anchor: --editor-account;
+    top: calc(anchor(bottom) + 6px);
+    right: anchor(right);
+  }
+}
 .ts-tb__menu-who {
+  overflow-wrap: anywhere;
   padding: 8px 10px 10px;
   margin-bottom: 4px;
   border-bottom: 1px solid var(--mk-bd);
@@ -405,6 +366,7 @@
 }
 .ts-tb__menu-seg {
   flex: 1;
+  min-height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -419,7 +381,7 @@
   transition: background 0.18s var(--mk-ease), color 0.18s var(--mk-ease);
 }
 .ts-tb__menu-seg:hover { color: var(--mk-fg); }
-.ts-tb__menu-seg.is-active {
+.ts-tb__menu-seg[aria-pressed="true"] {
   background: var(--mk-pri-50);
   color: var(--mk-pri);
   border-color: color-mix(in oklab, var(--mk-pri) 30%, transparent);

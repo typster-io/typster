@@ -111,3 +111,26 @@ test.describe('Fork flow — make a copy on /p/:slug', () => {
     await expect(page.locator('#flash-info')).toContainText('yours now')
   })
 })
+
+test('all four sharing tasks fit on a small phone and restore keyboard focus', async ({ page }) => {
+  await createProjectAndOpenEditor(page, 'Manuscript with a long project name')
+  const share = page.locator('#editor-share-button')
+  await share.click()
+  await page.setViewportSize({ width: 320, height: 650 })
+  const modal = page.getByRole('dialog', { name: /Share/ })
+  await expect(modal.locator('#share-close')).toBeFocused()
+  for (const tab of ['people', 'embed', 'export', 'link']) {
+    const trigger = modal.locator(`.share-tabs [phx-value-tab="${tab}"]`)
+    await expect(trigger).toBeInViewport({ ratio: 1 })
+    await trigger.click()
+    await expect(trigger).toHaveAttribute('aria-pressed', 'true')
+    expect(await modal.locator('.share-body').evaluate(body => body.scrollWidth - body.clientWidth)).toBeLessThanOrEqual(1)
+  }
+  const permission = modal.locator('button[phx-value-scope="output"]')
+  await permission.focus()
+  await page.keyboard.press('Space')
+  await expect(permission).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press('Escape')
+  await expect(modal).toBeHidden()
+  await expect(share).toBeFocused()
+})

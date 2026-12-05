@@ -53,6 +53,8 @@ test.describe('Editor search panel', () => {
     await page.getByRole('button', { name: 'Find & replace' }).click()
     await expect(panel).toBeVisible()
     await expect(find).toBeFocused()
+    await expect(panel.locator('.ts-cm-search__row')).toHaveCount(2)
+    await expect(panel.locator('.ts-cm-search__row--replace')).toBeVisible()
 
     // Case-insensitive "foo" matches all four (foo, foo, foo, Foo).
     await find.fill('foo')

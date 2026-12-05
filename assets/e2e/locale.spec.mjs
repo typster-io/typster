@@ -13,12 +13,14 @@ test.describe('Locale switching', () => {
     await page.waitForFunction(() => window.liveSocket?.isConnected?.(), null, { timeout: 10_000 })
 
     // Default locale is English; the toggle offers switching to Russian.
-    const toggle = page.getByRole('link', { name: 'Switch language' })
+    const toggle = page.locator('.mk-nav-cta a[href^="/locale/"]')
+    await expect(toggle).toHaveAccessibleName('Language')
     await expect(toggle).toHaveText('RU')
 
     // Switch to Russian — a full navigation: GET /locale/ru -> redirect back.
     await toggle.click()
     await expect(toggle).toHaveText('EN')
+    await expect(toggle).toHaveAccessibleName('Язык')
 
     // The revert happened on connect, so re-confirm after the socket joins and
     // any connected re-render has settled. With the bug this flips back to 'RU'.
@@ -31,4 +33,37 @@ test.describe('Locale switching', () => {
     await page.waitForFunction(() => window.liveSocket?.isConnected?.(), null, { timeout: 10_000 })
     await expect(toggle).toHaveText('RU')
   })
+})
+
+for (const locale of ['en', 'ru']) {
+  test(`compact navigation reaches a landing section by keyboard in ${locale}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 })
+    await page.goto(`/locale/${locale}`)
+    const trigger = page.locator('[popovertarget="mk-mobile-links"]')
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    const menu = page.locator('#mk-mobile-links')
+    await expect(menu).toBeVisible()
+    const pricing = menu.locator('a[href="#pricing"]')
+    await pricing.focus()
+    await page.keyboard.press('Enter')
+    await expect(menu).toBeHidden()
+    await expect(page).toHaveURL(/#pricing$/)
+    await expect(page.locator('.mk-nav-cta a[href="/users/register"]')).toBeInViewport({ ratio: 1 })
+  })
+}
+
+test('switching sign-in methods keeps the address and exposes one submit action', async ({ page }) => {
+  await page.goto('/users/log-in')
+  await page.waitForFunction(() => window.liveSocket?.isConnected?.())
+  const form = page.locator('#login-form')
+  await expect(form.locator('input[type=email]')).toHaveCount(1)
+  await page.locator('#login-email').fill('reader@example.org')
+  await page.locator('#login-method').click()
+  await expect(page.locator('#login-password')).toBeVisible()
+  await expect(page.locator('#login-email')).toHaveValue('reader@example.org')
+  await expect(form.getByRole('button')).toHaveCount(1)
+  await page.locator('#login-method').click()
+  await expect(page.locator('#login-password')).toHaveCount(0)
+  await expect(page.locator('#login-email')).toHaveValue('reader@example.org')
 })
